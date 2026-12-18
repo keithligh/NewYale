@@ -48,7 +48,7 @@
 
 **「新耶魯」（`NewYale`）以「我手寫我口」為核心，由碼表去遷就每位香港人，而非要人遷就碼表：**
 
-- **只包容，不簡化：** 不強行將全港習慣削足適履為單一「正統」標準，也不靠零碎人手補丁，而是透過系統化淨室音韻規則融會各大香港常用拼法，同時保持整份碼表輕巧精煉（`2,380` 個拼鍵 · `27,050` 個單字 · `170,973` 項鍵字對應）。
+- **只包容，不簡化：** 不強行將全港習慣削足適履為單一「正統」標準，也不靠零碎人手補丁，而是透過系統化淨室音韻規則融會各大香港常用拼法，同時保持整份碼表輕巧精煉（`2,488` 個拼鍵 · `27,050` 個單字 · `179,651` 項鍵字對應）。
 - **為 KeyKeyWin 動態學習而生：** 多習慣拼法會自然共用純 `a–z` 拼鍵；配合姊妹輸入法引擎 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 的離線本地 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），無論起初用哪種拼法都即時搵到目標字，而且愈打愈自動排到第一位。
 - **香港日常拼法優先；LSHK 粵拼殿後兼容：** 由於現實中較少香港人以學院派粵拼（`Jyutping`）作日常輸入，且其 `j- = /j/` 規則（如 <kbd>jau</kbd> 有、<kbd>jan</kbd> 人、<kbd>ji</kbd> 依）會與耶魯及港式英文 `j-`（<kbd>jau</kbd> 就/走、<kbd>jan</kbd> 真、<kbd>ji</kbd> 知/志）正面衝突，故「新耶魯」將 LSHK 粵拼及教院學術 `j-` 設為**最低優先層級**。無衝突的純粵拼鍵（<kbd>zi</kbd>、<kbd>zeon</kbd>、<kbd>heoi</kbd>、<kbd>keoi</kbd>、<kbd>ceot</kbd>）完全保留自然首頁排序，碰撞 `j-` 鍵則始終讓耶魯與日常港式拼法穩佔首頁。
 
@@ -64,7 +64,8 @@
 
 | 目標漢字 | 全部可即時打出該字的常見香港拼法（初始順位） | 融會拼法傳統 |
 | :---: | :--- | :--- |
-| **關** | <kbd>gwaan</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>kwan</kbd> <sub>#2</sub> &nbsp;·&nbsp; <kbd>kwaan</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>guan</kbd> <sub>#1</sub> | 耶魯 · 歐德理／香港證件 · 1888 標準／Meyer–Wempe · 廣東拼法 |
+| **關** | <kbd>gwaan</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>kwan</kbd> <sub>#2</sub> &nbsp;·&nbsp; <kbd>gwan</kbd> <sub>#2</sub> &nbsp;·&nbsp; <kbd>kwaan</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>guan</kbd> <sub>#1</sub> | 耶魯 · 歐德理／香港證件 · 單 `a` · 1888 標準／Meyer–Wempe · 廣東拼法 |
+| **好 / 高 / 都 / 大 / 想** | <kbd>ho</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>go</kbd> <sub>#6</sub> &nbsp;·&nbsp; <kbd>do</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>dai</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>shueng</kbd> <sub>#1</sub> | 劉錫祥／日常單 `-o`（`[ou]`）、單 `a`（`[aː]`）與 `-ueng` 習慣 |
 | **我** | <kbd>ngo</kbd> · <kbd>or</kbd> · <kbd>ngoh</kbd> · <kbd>ngor</kbd> · <kbd>oh</kbd> <sub>#1 · 完全一致的 `156` 個候選字序</sub> | 完全等效同義鍵組 |
 | **俊** | <kbd>jeun</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>chun</kbd> <sub>#2</sub> &nbsp;·&nbsp; <kbd>jun</kbd> <sub>#2</sub> &nbsp;·&nbsp; <kbd>dzoen</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>zeon</kbd> <sub>#1</sub> | 耶魯 · 港式證件 · 劉錫祥 · 教院 · 純粵拼 |
 | **磡 / 姚 / 新 / 蔡** | <kbd>hom</kbd> <sub>#9</sub> &nbsp;·&nbsp; <kbd>iu</kbd> <sub>#6</sub> &nbsp;·&nbsp; <kbd>sun</kbd> <sub>#1</sub> &nbsp;·&nbsp; <kbd>choy</kbd> <sub>#10</sub> | 1888 標準／Meyer–Wempe `-om`、零聲母 `i-`、港式 `[ɐ]`、姓氏 `-oy` |
@@ -80,11 +81,11 @@
 | **柏** | <kbd>pak</kbd> <sub>#10 / 172</sub> | <kbd>paak</kbd> <sub>#5 / 62</sub> | <kbd>paak</kbd> <sub>#5 / 62</sub> | <kbd>paak</kbd> <sub>#5 / 62</sub> |
 | **志** | <kbd>chi</kbd> <sub>#7 / 627</sub> | <kbd>ji</kbd> <sub>#5 / 740</sub> | <kbd>ji</kbd> <sub>#5 / 740</sub> | <kbd>zi</kbd> <sub>#5 / 383</sub> |
 | **家** | <kbd>ka</kbd> <sub>#1 / 106</sub> | <kbd>ga</kbd> <sub>#1 / 88</sub> | <kbd>ga</kbd> <sub>#1 / 88</sub> | <kbd>gaa</kbd> <sub>#1 / 88</sub> |
-| **賓** | <kbd>pan</kbd> <sub>#10 / 257</sub> | <kbd>ban</kbd> <sub>#3 / 113</sub> | <kbd>ban</kbd> <sub>#3 / 113</sub> | <kbd>ban</kbd> <sub>#3 / 113</sub> |
+| **賓** | <kbd>pan</kbd> <sub>#10 / 257</sub> | <kbd>ban</kbd> <sub>#8 / 150</sub> | <kbd>ban</kbd> <sub>#8 / 150</sub> | <kbd>ban</kbd> <sub>#8 / 150</sub> |
 | **傑** | <kbd>kit</kbd> <sub>#3 / 148</sub> | <kbd>git</kbd> <sub>#2 / 94</sub> | <kbd>git</kbd> <sub>#2 / 94</sub> | <kbd>git</kbd> <sub>#2 / 94</sub> |
 | **俊** | <kbd>chun</kbd> <sub>#2 / 323</sub> | <kbd>jeun</kbd> <sub>#1 / 131</sub> | <kbd>jun</kbd> <sub>#2 / 207</sub> | <kbd>zeon</kbd> <sub>#1 / 131</sub> |
 
-- **額外實測：** 「關」於廣東拼法 <kbd>guan</kbd> 排 `#1 / 109`、於 1888 標準／Meyer–Wempe <kbd>kwaan</kbd> 亦排 `#1 / 29`。
+- **額外實測：** 「關」於廣東拼法 <kbd>guan</kbd> 排 `#1 / 109`、於 1888 標準／Meyer–Wempe <kbd>kwaan</kbd> 排 `#1 / 29`、於日常濁聲母單 `a` 習慣 <kbd>gwan</kbd> 亦排 `#2 / 130`。
 - **完全等效同義鍵組：** <kbd>ngo</kbd>、<kbd>or</kbd>、<kbd>ngoh</kbd>、<kbd>ngor</kbd> 與 <kbd>oh</kbd> 輸出完全一致的 `156` 個候選字及排序（`我哦餓阿鵝屙娥柯臥蛾傲俄熬獒嗷...`）。
 - **道地香港字與多音節合文：** 原生支援常見 HKSCS 第二平面漢字（`𨋢` <kbd>lip</kbd>、`邨` <kbd>tsuen</kbd>/<kbd>chyun</kbd>/<kbd>cyun</kbd>、`埗` <kbd>po</kbd>/<kbd>bou</kbd>）及單字多音節合文（`呎` <kbd>yingchek</kbd>/<kbd>chek</kbd>、`嗧` <kbd>galeun</kbd>/<kbd>kalun</kbd>），絕無私用區（PUA）豆腐亂碼。
 
@@ -120,8 +121,8 @@
 | 優先序 | 拼法傳統／合成層 | 覆蓋範圍與特色 | 日常實例 |
 | :---: | :--- | :--- | :--- |
 | **1** | **粵語耶魯拼音（`Yale`）** | 無聲調標準耶魯、顯式長音 `aa` 別名（<kbd>gaa</kbd>、<kbd>baa</kbd>、<kbd>maa</kbd>、<kbd>saa</kbd>、<kbd>waa</kbd>）及陽聲調（4–6 調）`-h` 標記 | <kbd>gwaan</kbd> 關 · <kbd>paak</kbd> 柏 · <kbd>ji</kbd> 志 · <kbd>ga</kbd>/<kbd>gaa</kbd> 家 · <kbd>ban</kbd> 賓 · <kbd>git</kbd>/<kbd>giht</kbd> 傑 · <kbd>jeun</kbd> 俊 · <kbd>ngoh</kbd> 我 · <kbd>haih</kbd> 係 · <kbd>yuhn</kbd> 元 · <kbd>yuht</kbd> 月 · <kbd>mh</kbd> 唔 · <kbd>ngh</kbd> 吳 |
-| **2** | **劉錫祥拼音（`Sidney Lau`）** | 香港廣播界常見 `-oh`、`-euh`/`-eu`、`-oo`/`-ooi`/`-oon`/`-oot`（含無 `w-` 寫法）、`-ui`/`-un`/`-ut`、`-ue`/`-uen`/`-uet` 及習慣 `-u` | <kbd>boh</kbd> 波 · <kbd>doh</kbd> 多 · <kbd>goh</kbd> 哥/個 · <kbd>gwoh</kbd> 過 · <kbd>loh</kbd> 羅 · <kbd>heuh</kbd> 靴 · <kbd>goo</kbd> 古 · <kbd>booi</kbd> 杯 · <kbd>gooi</kbd> 攰 · <kbd>boon</kbd> 本 · <kbd>goon</kbd> 觀 · <kbd>ooi</kbd> 會 · <kbd>oon</kbd> 碗 · <kbd>oot</kbd> 活 · <kbd>dui</kbd> 對 · <kbd>jui</kbd> 最 · <kbd>jun</kbd> 俊 · <kbd>chut</kbd> 出 · <kbd>jue</kbd>/<kbd>ju</kbd> 豬/主/住 · <kbd>juen</kbd> 轉 · <kbd>juet</kbd> 絕 · <kbd>yuen</kbd> 完/元 · <kbd>yuet</kbd> 月 |
-| **3** | **香港傳統人名／地名與英式習慣（淨室考證）** | 融會去音符歐德理／波爾系（`aa/a` 合併作 `a`、`p/t/k/kw/ch/ts/s/sh`、`kwun` 觀）與 1888 標準羅馬字／1935 & 1947 Meyer–Wempe 系（長 `aa*`、`oeh`、舌根／喉音 `-om`/`-op`、零聲母 `i/iu/im/in/ip/it/ue/uen/uet/un` 與 `oo/ooi/oon/oot`），加上常見證件／英式韻母（`-un/-ut/-en/-eng`、`-oy`、`-um`、`-up`、`-ow`、`-oo`、`-or`、`-aw`、`-ay`、`-ew`/`-iew`、`-ick`、`-eah`、`-ur`、`-eong`/`-oeng`、`-ee`） | <kbd>kwan</kbd>/<kbd>kwaan</kbd> 關 · <kbd>pak</kbd>/<kbd>paak</kbd> 柏/百/白 · <kbd>kaai</kbd> 街 · <kbd>taai</kbd> 大 · <kbd>shaan</kbd> 山 · <kbd>chi</kbd> 志 · <kbd>ka</kbd> 家 · <kbd>pan</kbd>/<kbd>pun</kbd> 賓 · <kbd>kit</kbd> 傑 · <kbd>chun</kbd> 俊/陳/真 · <kbd>kwun</kbd> 觀/君 · <kbd>hom</kbd> 磡/含 · <kbd>hop</kbd> 合 · <kbd>kom</kbd> 甘/柑 · <kbd>iu</kbd> 姚 · <kbd>ip</kbd> 葉 · <kbd>un</kbd> 元/袁 · <kbd>hoeh</kbd> 靴 · <kbd>sun</kbd> 新 · <kbd>kut</kbd> 吉 · <kbd>heng</kbd> 恆/杏 · <kbd>yick</kbd> 益/易 · <kbd>cheah</kbd> 謝 · <kbd>tsz</kbd>/<kbd>tze</kbd> 慈/子 · <kbd>sze</kbd>/<kbd>sz</kbd> 施/司 · <kbd>choy</kbd>/<kbd>tsoy</kbd> 蔡 · <kbd>yum</kbd> 任/飲 · <kbd>lum</kbd> 林 · <kbd>shum</kbd> 岑 · <kbd>yow</kbd> 丘/邱 · <kbd>soo</kbd> 蘇 · <kbd>or</kbd> 柯/我 · <kbd>law</kbd> 羅 · <kbd>may</kbd> 美 · <kbd>yew</kbd> 姚 · <kbd>leong</kbd> 梁 · <kbd>young</kbd> 楊 · <kbd>yee</kbd> 怡/意 · <kbd>dee</kbd>/<kbd>d</kbd> 啲 |
+| **2** | **劉錫祥拼音（`Sidney Lau`）** | 香港廣播界常見 `-oh`（`[ɔː]`）與單 `-o`（`[ou]`）、`-euh`/`-eu`、`-oo`/`-ooi`/`-oon`/`-oot`（含無 `w-` 寫法）、`-ui`/`-un`/`-ut`、`-ue`/`-uen`/`-uet` 及習慣 `-u` | <kbd>ho</kbd> 好 · <kbd>go</kbd> 高/告 · <kbd>do</kbd> 都/到 · <kbd>bo</kbd> 部/報 · <kbd>jo</kbd> 做/早 · <kbd>boh</kbd> 波 · <kbd>doh</kbd> 多 · <kbd>goh</kbd> 哥/個 · <kbd>gwoh</kbd> 過 · <kbd>loh</kbd> 羅 · <kbd>heuh</kbd> 靴 · <kbd>goo</kbd> 古 · <kbd>booi</kbd> 杯 · <kbd>gooi</kbd> 攰 · <kbd>boon</kbd> 本 · <kbd>goon</kbd> 觀 · <kbd>ooi</kbd> 會 · <kbd>oon</kbd> 碗 · <kbd>oot</kbd> 活 · <kbd>dui</kbd> 對 · <kbd>jui</kbd> 最 · <kbd>jun</kbd> 俊 · <kbd>chut</kbd> 出 · <kbd>jue</kbd>/<kbd>ju</kbd> 豬/主/住 · <kbd>juen</kbd> 轉 · <kbd>juet</kbd> 絕 · <kbd>yuen</kbd> 完/元 · <kbd>yuet</kbd> 月 |
+| **3** | **香港傳統人名／地名與英式習慣（淨室考證）** | 融會去音符歐德理／波爾系（`aa/a` 合併作 `a`、`p/t/k/kw/ch/ts/s/sh`、`kwun` 觀）與 1888 標準羅馬字／1935 & 1947 Meyer–Wempe 系（長 `aa*`、`oeh`、舌根／喉音 `-om`/`-op`、零聲母 `i/iu/im/in/ip/it/ue/uen/uet/un` 與 `oo/ooi/oon/oot`），加上日常香港濁聲母單 `a`（`gwan`、`dai`、`dan`、`ban`、`bak`、`bau`）、`-ueng`/`-uek` 拼寫習慣、聲學 `[oŋ]/[ok]`（`-ong`/`-ok`）、路牌 `-uck`/`-ock` 及英式／港式口語韻母（`-un/-ut/-en/-eng`、`-oy`、`-um`、`-up`、`-ow`、`-oo`、`-or`、`-aw`、`-ay`、`-ew`/`-iew`、`-ick`、`-eah`/`-ea`、`-ur`/`-er`、`-eong`/`-oeng`、`-ee`） | <kbd>kwan</kbd>/<kbd>kwaan</kbd>/<kbd>gwan</kbd> 關 · <kbd>pak</kbd>/<kbd>paak</kbd>/<kbd>bak</kbd> 柏/百/白 · <kbd>dai</kbd>/<kbd>taai</kbd> 大 · <kbd>gai</kbd>/<kbd>kaai</kbd> 街 · <kbd>dan</kbd> 但/蛋 · <kbd>ban</kbd> 班/辦 · <kbd>bat</kbd> 八 · <kbd>bau</kbd> 包 · <kbd>shueng</kbd> 想 · <kbd>chueng</kbd>/<kbd>jueng</kbd> 張 · <kbd>lueng</kbd> 兩 · <kbd>yueng</kbd> 樣/楊 · <kbd>hueng</kbd> 香 · <kbd>dong</kbd> 東 · <kbd>gong</kbd> 工 · <kbd>long</kbd> 龍 · <kbd>hong</kbd> 紅 · <kbd>jong</kbd> 中 · <kbd>yong</kbd> 用 · <kbd>fok</kbd> 服/福 · <kbd>lok</kbd> 六 · <kbd>dok</kbd> 讀 · <kbd>ok</kbd> 屋 · <kbd>tuck</kbd> 德 · <kbd>lock</kbd> 樂 · <kbd>jer</kbd> 啫 · <kbd>chea</kbd>/<kbd>cheah</kbd> 謝 · <kbd>shaan</kbd> 山 · <kbd>chi</kbd> 志 · <kbd>ka</kbd> 家 · <kbd>pan</kbd>/<kbd>pun</kbd> 賓 · <kbd>kit</kbd> 傑 · <kbd>chun</kbd> 俊/陳/真 · <kbd>kwun</kbd> 觀/君 · <kbd>hom</kbd> 磡/含 · <kbd>hop</kbd> 合 · <kbd>kom</kbd> 甘/柑 · <kbd>iu</kbd> 姚 · <kbd>ip</kbd> 葉 · <kbd>un</kbd> 元/袁 · <kbd>hoeh</kbd> 靴 · <kbd>sun</kbd> 新 · <kbd>kut</kbd> 吉 · <kbd>heng</kbd> 恆/杏 · <kbd>yick</kbd> 益/易 · <kbd>tsz</kbd>/<kbd>tze</kbd> 慈/子 · <kbd>sze</kbd>/<kbd>sz</kbd> 施/司 · <kbd>choy</kbd>/<kbd>tsoy</kbd> 蔡 · <kbd>yum</kbd> 任/飲 · <kbd>lum</kbd> 林 · <kbd>shum</kbd> 岑 · <kbd>yow</kbd> 丘/邱 · <kbd>soo</kbd> 蘇 · <kbd>or</kbd> 柯/我 · <kbd>law</kbd> 羅 · <kbd>may</kbd> 美 · <kbd>yew</kbd> 姚 · <kbd>leong</kbd> 梁 · <kbd>young</kbd> 楊 · <kbd>yee</kbd> 怡/意 · <kbd>dee</kbd>/<kbd>d</kbd> 啲 |
 | **4** | **教院拼音（`EduHK / ILE`，非 `j*`）** | `dz-`/`ts-` 聲母、`-oey`/`-oen`/`-oet` 及 `-y`/`-yn`/`-yt`（學術 `j- = /j/` 鍵歸入第 6 層） | <kbd>dzoeng</kbd> 張 · <kbd>tsoeng</kbd> 長 · <kbd>hoey</kbd> 去 · <kbd>soey</kbd> 水 · <kbd>dzoen</kbd> 俊 · <kbd>tsoet</kbd> 出 · <kbd>sy</kbd> 書 · <kbd>syn</kbd> 孫 · <kbd>syt</kbd> 雪 · <kbd>y</kbd> 魚 · <kbd>yn</kbd> 元 · <kbd>yt</kbd> 月 |
 | **5** | **廣東／普通話拼音習慣粵拼** | 圓唇聲母 `gw/kw → gu/ku`（兼 `aa → a`、`-ong → -ong/-ang`）、`c/s → q/x`（配 `i*`/`yu*`）及 `-aau/-au → -ao` | <kbd>guan</kbd> 關 · <kbd>guang</kbd> 廣 · <kbd>gua</kbd> 瓜 · <kbd>kuai</kbd> 葵 · <kbd>qi</kbd> 次 · <kbd>qing</kbd> 青 · <kbd>xi</kbd> 思 · <kbd>xu</kbd> 書 · <kbd>bao</kbd> 包 · <kbd>mao</kbd> 貓 · <kbd>gao</kbd> 搞 · <kbd>chao</kbd> 炒 · <kbd>zao</kbd> 走 |
 | **Layer A** | **單步香港口語 `懶音` 合併** | 單步聲母合併（`n ↔ l`、`ng ↔ ∅` 配 `a/o/e`、`m ↔ ng`、`gw/kw ↔ g/k` 配 `o`）及單步韻尾合併（`-ng ↔ -n`、`-k ↔ -t`），不連環遞歸 | <kbd>lei</kbd>/<kbd>li</kbd>/<kbd>lee</kbd> 你 · <kbd>laam</kbd>/<kbd>lam</kbd> 男/南 · <kbd>lui</kbd> 女 · <kbd>o</kbd>/<kbd>or</kbd> 我 · <kbd>au</kbd>/<kbd>ow</kbd> 牛 · <kbd>up</kbd> 噏 · <kbd>ngoi</kbd> 愛 · <kbd>ngon</kbd> 安 · <kbd>ng</kbd> 唔 · <kbd>gok</kbd>/<kbd>kok</kbd> 國 · <kbd>gong</kbd> 廣 · <kbd>go</kbd>/<kbd>gor</kbd>/<kbd>kor</kbd> 過 · <kbd>han</kbd> 恒 · <kbd>saan</kbd> 生 · <kbd>min</kbd> 明 · <kbd>sin</kbd> 成 · <kbd>sit</kbd> 識 · <kbd>dat</kbd> 得 |
@@ -135,7 +136,7 @@
   <img src="docs/assets/architecture-overview-zh.svg" alt="新耶魯淨室雙層音韻合成與四層零交錯排序架構" width="100%" />
 </p>
 
-`build_newyale_cin.py` 摒棄零碎特例表與無節制笛卡兒乘積，以清晰可重現的淨室管線將全表精準控制在 KeyKeyWin `250,000` 項上限之內（實測 `170,973` 項）：
+`build_newyale_cin.py` 摒棄零碎特例表與無節制笛卡兒乘積，以清晰可重現的淨室管線將全表精準控制在 KeyKeyWin `250,000` 項上限之內（實測 `179,651` 項）：
 
 - **Layer A × Layer B 有界雙層合成：** 單步口語 `懶音`（聲母橫跨所有 Layer B 轉換器；韻尾 `-ng ↔ -n` 與 `-k ↔ -t` 僅作用於非粵拼主拼鍵）絕不連環擴展；多音節單字合文（`呎`、`吋`、`嗧`、`瓩`）只在單一方案內作純方案組合，避免跨系統混拼雜訊。
 - **顯式四層零交錯排序：** 每個 `(key, char)` 候選項以 `(tier, score)` 決定先後，確保日常香港及耶魯常用字（`Tier 0`）在全部 **15 個碰撞 `j-` 鍵**上嚴格領先退居其後的 LSHK 粵拼（`Tier 1`），且罕用擴展平面字（`Tier 2`／`Tier 3`）永不倒插常用字前。
@@ -150,7 +151,7 @@
 | :---: | :--- | :--- |
 | **`0`** | 非粵拼常用字（BMP）與常見 HKSCS（耶魯、劉錫祥、香港傳統、教院非 `j*`、廣東拼法、Layer A 懶音） | 永遠穩佔首頁及所有共用鍵上粵拼之前的常用字順位 |
 | **`1`** | LSHK 粵拼、教院學術 `j- = /j/` 與純粵拼合文的 BMP 及常見 HKSCS 字 | 嚴格緊隨所有 `tier 0` 常用字之後且零交錯；無衝突純粵拼鍵（`zi`、`zeon`、`heoi`、`keoi`、`ceot`、`caang`、`ceng`、`cong`）保留自然首頁排序 |
-| **`2`** | 非粵拼罕用擴展平面字（`COMMON_HK_HKSCS_CHARS` 以外之 CJK Ext A／Plane-2+） | 橫跨全表 `2,380` 個鍵嚴格置於常用字之後（`0` 宗倒置） |
+| **`2`** | 非粵拼罕用擴展平面字（`COMMON_HK_HKSCS_CHARS` 以外之 CJK Ext A／Plane-2+） | 橫跨全表 `2,488` 個鍵嚴格置於常用字之後（`0` 宗倒置） |
 | **`3`** | 粵拼／學術 `j-` 罕用擴展平面字 | 嚴格置於 `tier 2` 罕用字之後且零交錯 |
 
 - **全部 15 個碰撞 `j-` 鍵（`ji`、`jau`、`jan`、`jat`、`jiu`、`je`、`jyu`、`jyun`、`jyut`、`joeng`、`joek`、`jing`、`jin`、`jung`、`juk`）：** 耶魯與日常港式常用字嚴格領先全部粵拼常用字。於 `14` 個 `tier 0` 常用字少於 `256` 個的碰撞鍵中，殿後粵拼常用字仍完整留在 KeyKeyWin `256` 候選 `Space` 翻頁視窗內；`ji` 鍵則由 `274` 個正統非粵拼 `zi` 常用字先行、`依` 緊隨其後（`#275`），而 `依` 於 `yi` 及 `yee` 保持 `#1`。
@@ -170,8 +171,8 @@
 | **輸入法名稱** | `NewYale`（`en`）· `新耶魯`（`zh-HK` / `zh-TW`）· `新耶鲁`（`zh-CN`） |
 | **對應引擎** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（內建為 `新耶魯`，亦可於通用 `.cin` 碼表自行匯入） |
 | **編碼與指令** | UTF-8（無 BOM）、LF（`\n`）、`%selkey 1234567890`、`%auto_compose true`、`%max_keystroke 12`、`%keyname` 嚴格限定 `a..z`（無數字鍵衝突或 `%endkey`） |
-| **收字與鍵數** | `2,380` 個獨立拼鍵 · `27,050` 個不重複單字（含常見 HKSCS 第二平面漢字及多音節單字合文）· `170,973` 項鍵字對應 · 最長拼鍵 `9` 字母 |
-| **檔案大小與 SHA-256** | `1,487,210` 位元組（`~1.42 MiB`）· `3e5a66617c50d1a6db0d93a8628a4c3ff7699a4586f89abaa05b48295c1bce41` |
+| **收字與鍵數** | `2,488` 個獨立拼鍵 · `27,050` 個不重複單字（含常見 HKSCS 第二平面漢字及多音節單字合文）· `179,651` 項鍵字對應 · 最長拼鍵 `9` 字母 |
+| **檔案大小與 SHA-256** | `1,565,885` 位元組（`~1.49 MiB`）· `d34777cfd60d0b83ee0c385420c54c74d6db1da0f556a0d9c9a9bdf9829477d1` |
 | **授權架構** | 建置程式、淨室轉換器與測試：**MIT** · 輸出 `NewYale.cin`：**MIT** 編纂架構 / **CC-BY-4.0** 改作素材 |
 
 </details>
@@ -193,7 +194,7 @@
 完整上游鳴謝、SHA-256 校驗碼與授權防火牆排除清單請參閱 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 及 `NewYale.cin` 檔頭 `#` 註釋。
 
 <details>
-<summary><strong>十九至二十世紀原典文獻與中大／教大同行評審學術參考</strong></summary>
+<summary><strong>十九至二十世紀原典文獻與粵語音韻語言學研究參考</strong></summary>
 
 <br />
 
@@ -203,11 +204,14 @@
   - James Dyer Ball／波爾（1883；1888 年二版），*Cantonese Made Easy*（香港：China Mail Office）。
   - Bernard F. Meyer & Theodore F. Wempe（1935；1947 年三版），*The Student's Cantonese-English Dictionary*（香港／紐約 Maryknoll）。
   - Sidney Lau／劉錫祥（1977），*A Practical Cantonese-English Dictionary*（香港）。
-- **香港歷史語言學同行評審研究（香港中文大學與香港教育大學）：**
+- **香港粵語音韻與歷史語言學研究：**
   - 片岡新（Shin Kataoka）＆ 李燕萍（Cream Lee）（2008），*"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*，*Hong Kong Journal of Applied Linguistics* 11(1): 79–98。
   - 片岡新（Shin Kataoka）（2014），〈「香港政府粵語拼音」：一個亂中有序的系統〉，《中國語文通訊》93(1): 9–25，香港中文大學中國文化研究所吳多泰中國語文研究中心；以及片岡新（2022）中大歷史傳教士粵語文獻專著（涵蓋歐德理 1877 與波爾 1883–1907）。
   - 鄭兆邦（Cheng Siu-pong）（2014），〈港澳兩地的政府粵語拼音〉，《中國語文通訊》93(1): 27–38，香港中文大學。
   - 香港教育大學（EduHK）語文教育中心，《三種粵語拼音方案對照表（耶魯、劉錫祥、Meyer–Wempe）》。
+  - Robert S. Bauer & Paul K. Benedict（1997），*Modern Cantonese Phonology*（Berlin / New York: Mouton de Gruyter），考證粵語 `[ou]`、`[oŋ]`（`-ung`）與 `[ok]`（`-uk`）之實際聲學音值。
+  - Ruth Wetters（2021），*"“Kong Girl Phonetics”: Loose Cantonese Romanization in the 2019 Hong Kong Protest Movement"*，*Sino-Platonic Papers* No. 317（Department of East Asian Languages and Civilizations, University of Pennsylvania；SOAS, University of London）。
+  - 劉擇明（Chaak Ming Lau）＆ Hilário de Sousa（2022），*"The Influence of Orthographic Repertoire on Written Cantonese across Different Jurisdictions"*，第 35 屆巴黎東亞語言學會議（`JLAO35`）「東亞書寫系統接觸」工作坊論文，巴黎法國國立社會科學高等研究院東亞語言研究所（CRLAO, EHESS，2022 年 7 月 7–9 日）。
 
 </details>
 

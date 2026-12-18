@@ -92,7 +92,7 @@
 
     <rect x="782" y="248" width="284" height="78" rx="10" fill="#0F172A"/>
     <text x="924" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">NewYale.cin → KeyKeyWin</text>
-    <text x="924" y="293" text-anchor="middle" font-size="10.8" font-weight="600" fill="#6EE7B7">2,380 鍵 · 27,050 字 · 170,973 候選項</text>
+    <text x="924" y="293" text-anchor="middle" font-size="10.8" font-weight="600" fill="#6EE7B7">2,488 鍵 · 27,050 字 · 179,651 候選項</text>
     <text x="924" y="312" text-anchor="middle" font-size="10.5" fill="#CBD5E1">離線 SQLite WAL 動態詞頻學習，越打越順手</text>
   </g>
 </svg>

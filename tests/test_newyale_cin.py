@@ -461,7 +461,7 @@ class TestNewYaleCin(unittest.TestCase):
     def test_seven_benchmark_characters_across_schemes(self) -> None:
         entries = self.parsed["entries"]
         benchmarks = [
-            ("關", ("kwan", "gwaan")),
+            ("關", ("kwan", "gwaan", "gwan")),
             ("柏", ("pak", "paak")),
             ("志", ("chi", "ji", "zi")),
             ("家", ("ka", "ga", "gaa")),
@@ -549,6 +549,25 @@ class TestNewYaleCin(unittest.TestCase):
             # 1-step HK spoken lazy-sounds (懶音) — codas (-ng<->-n, -k<->-t)
             ("han", "恒"), ("saan", "生"), ("min", "明"),
             ("sin", "成"), ("sit", "識"), ("dat", "得"),
+            # Sidney Lau / everyday HK single -o for [ou] across voiced & voiceless initials
+            ("ho", "好"), ("go", "高"), ("go", "告"), ("do", "都"), ("do", "到"),
+            ("bo", "部"), ("bo", "報"), ("bo", "保"), ("jo", "做"), ("jo", "早"),
+            # Voiced-initial single-a collapse ([aː] -> a*)
+            ("gwan", "關"), ("dai", "大"), ("gai", "街"), ("gai", "解"),
+            ("dan", "但"), ("dan", "單"), ("dan", "蛋"), ("ban", "班"), ("ban", "辦"),
+            ("bat", "八"), ("bak", "白"), ("bak", "百"), ("bau", "包"),
+            ("dam", "啖"), ("dap", "答"), ("gan", "間"),
+            # Habitual -ueng / -uek metathesis
+            ("shueng", "想"), ("sueng", "想"), ("chueng", "張"), ("chueng", "長"),
+            ("jueng", "張"), ("lueng", "兩"), ("yueng", "樣"), ("yueng", "楊"),
+            ("hueng", "香"), ("yuek", "約"), ("juek", "着"),
+            # Acoustic [oŋ]/[ok] (-ong/-ok) & HK street-sign -ck codas
+            ("dong", "東"), ("gong", "工"), ("gong", "公"), ("long", "龍"),
+            ("hong", "紅"), ("jong", "中"), ("yong", "用"),
+            ("fok", "服"), ("fok", "福"), ("lok", "六"), ("dok", "讀"), ("ok", "屋"),
+            ("tuck", "德"), ("lock", "樂"), ("kwock", "郭"),
+            # Kongish spoken rimes (-er, -ea)
+            ("jer", "啫"), ("chea", "謝"),
         ]
         for key, ch in cases:
             with self.subTest(key=key, char=ch):
@@ -612,7 +631,7 @@ class TestNewYaleCin(unittest.TestCase):
 
         # 1. All 7 benchmark characters stay on Page 1 (#1..#10, 0-based index < 10).
         page1_benchmarks = [
-            ("kwan", "關"), ("gwaan", "關"), ("guan", "關"),
+            ("kwan", "關"), ("gwaan", "關"), ("gwan", "關"), ("guan", "關"),
             ("pak", "柏"), ("paak", "柏"),
             ("chi", "志"), ("ji", "志"), ("zi", "志"),
             ("ka", "家"), ("ga", "家"), ("gaa", "家"),
@@ -660,6 +679,29 @@ class TestNewYaleCin(unittest.TestCase):
         han_vals = entries.get("han", [])
         self.assertLess(hang_vals.index("恒"), 10, "Expected 恒 on Page 1 under 'hang'")
         self.assertLess(han_vals.index("恒"), 30, "Expected 恒 in top 30 under coda-merged 'han'")
+
+        # 5. Everyday HK single -o ([ou]), voiced single-a ([aː]), -ueng, [oŋ]/[ok], -ck & Kongish rimes land on Page 1.
+        everyday_page1 = [
+            ("ho", "好"), ("go", "高"), ("do", "都"), ("do", "到"),
+            ("bo", "部"), ("bo", "報"), ("jo", "做"), ("jo", "早"),
+            ("dai", "大"), ("gai", "街"), ("dan", "但"), ("ban", "班"),
+            ("bat", "八"), ("bak", "白"), ("bak", "百"), ("bau", "包"),
+            ("shueng", "想"), ("chueng", "張"), ("jueng", "張"),
+            ("lueng", "兩"), ("yueng", "樣"), ("hueng", "香"),
+            ("dong", "東"), ("gong", "工"), ("long", "龍"), ("hong", "紅"),
+            ("jong", "中"), ("yong", "用"), ("fok", "服"), ("fok", "福"),
+            ("lok", "六"), ("dok", "讀"), ("ok", "屋"),
+            ("tuck", "德"), ("lock", "樂"), ("jer", "啫"), ("chea", "謝"),
+        ]
+        for key, ch in everyday_page1:
+            vals = entries.get(key, [])
+            with self.subTest(everyday_page1_key=key, char=ch):
+                self.assertIn(ch, vals)
+                self.assertLess(
+                    vals.index(ch),
+                    10,
+                    f"Expected everyday HK {ch} on Page 1 under {key!r}, got #{vals.index(ch) + 1}",
+                )
 
     def test_jyutping_demoted_last_behind_yale_and_hk_habits(self) -> None:
         entries = self.parsed["entries"]
@@ -880,15 +922,16 @@ class TestNewYaleCin(unittest.TestCase):
             with self.subTest(eduhk_j_key=key, char=ch):
                 self.assertIn(ch, entries.get(key, []), f"{ch} missing from EduHK key {key!r}")
 
-        # 5. Pure-Jyutping keys preserve natural Page-1 rankings.
+        # 5. Pure-Jyutping keys preserve natural Page-1 rankings (including `zo` untouched by Tier-0 `ou -> o`).
         for key, ch in (
-            ("zi", "志"), ("zeon", "俊"), ("heoi", "去"), ("keoi", "佢"),
+            ("zi", "志"), ("zeon", "俊"), ("zo", "咗"), ("heoi", "去"), ("keoi", "佢"),
             ("ceot", "出"), ("zoeng", "張"), ("coeng", "長"),
         ):
             vals = entries.get(key, [])
             with self.subTest(pure_jp_key=key, char=ch):
                 self.assertIn(ch, vals, f"{ch} missing from pure-Jyutping key {key!r}")
                 self.assertLess(vals.index(ch), 10, f"Expected {ch} on Page 1 under {key!r}")
+        self.assertEqual(entries["zo"].index("咗"), 0, "Expected pure-Jyutping 'zo' to keep 咗 at #1")
 
         # 6. Yale / HK `y-` keys keep their natural Page-1 rankings.
         for key, ch in (
@@ -1013,8 +1056,14 @@ class TestNewYaleCin(unittest.TestCase):
         quick_example_checks = (
             ("gwaan", "關", 1, "<kbd>gwaan</kbd> <sub>#1</sub>"),
             ("kwan", "關", 2, "<kbd>kwan</kbd> <sub>#2</sub>"),
+            ("gwan", "關", 2, "<kbd>gwan</kbd> <sub>#2</sub>"),
             ("kwaan", "關", 1, "<kbd>kwaan</kbd> <sub>#1</sub>"),
             ("guan", "關", 1, "<kbd>guan</kbd> <sub>#1</sub>"),
+            ("ho", "好", 1, "<kbd>ho</kbd> <sub>#1</sub>"),
+            ("go", "高", 6, "<kbd>go</kbd> <sub>#6</sub>"),
+            ("do", "都", 1, "<kbd>do</kbd> <sub>#1</sub>"),
+            ("dai", "大", 1, "<kbd>dai</kbd> <sub>#1</sub>"),
+            ("shueng", "想", 1, "<kbd>shueng</kbd> <sub>#1</sub>"),
             ("jeun", "俊", 1, "<kbd>jeun</kbd> <sub>#1</sub>"),
             ("chun", "俊", 2, "<kbd>chun</kbd> <sub>#2</sub>"),
             ("jun", "俊", 2, "<kbd>jun</kbd> <sub>#2</sub>"),

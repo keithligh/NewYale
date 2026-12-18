@@ -513,6 +513,7 @@ def jyutping_to_sidney_lau_keys(base: str) -> list[tuple[str, float]]:
     fin_map: dict[str, list[tuple[str, float]]] = {
         "aa": [("a", 0.0)],
         "o": [("oh", 0.0), ("o", 0.0)],
+        "ou": [("o", 0.0)],
         "u": [("oo", 0.0), ("u", 0.0)],
         "ui": [("ooi", 0.0), ("ui", 0.0)],
         "un": [("oon", 0.0), ("un", 0.0)],
@@ -741,16 +742,33 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
         ),
         "at": (("ut", -0.35),),       # kut 吉 (Kut Shing St), put 畢, shut/sut 實, yut 日
         "ang": (("eng", -0.40),),     # heng 恆/恒/杏 (Heng On / Heng Fa Chuen), teng 鄧, tseng/cheng 曾
+        "ak": (("uck", -0.40),),      # tuck 得/德 (Po Tuck St), luck 勒, chuck 側
         "au": (("ow", -0.25),),       # yow 丘/邱, chow 周, kow 九, low 劉, how 侯, ow 歐/牛
+        "aai": (
+            ("ai", -0.25),            # dai 大/帶/戴 (Dai Fat St), gai 解/街, bai 擺/拜
+            ("ay", -0.30),            # day 大, tay 太, gay 街, fay 快
+        ),
+        "aau": (("au", -0.25),),      # bau 包/飽, gau 搞/教/交
+        "aam": (("am", -0.25),),      # dam 啖/膽/擔, gam 減/監
+        "aan": (("an", -0.25),),      # dan 但/單/蛋, ban 班/版/辦, gwan 關, gan 揀/間, jan 讚
+        "aang": (("ang", -0.25),),    # bang 棚, gang 耕
+        "aap": (("ap", -0.25),),      # dap 答/踏, gap 夾/甲
+        "aat": (("at", -0.25),),      # bat 八, dat 達, gwat 刮
+        "aak": (("ak", -0.25),),      # bak 白/百, gak 格/隔, jak 窄/責
         "ou": (("oo", -0.25),),       # soo 蘇, loo 盧, too/doo 杜/都, koo 高, moo 毛, oo 澳
         "o": (
             ("or", -0.25),            # or 柯/哦/屙 (plus 我/餓/鵝 via Layer A ng-<->∅- & equivalence)
             ("aw", -0.35),            # law 羅, haw 何, jaw 咗, gaw 哥, ngaw 我
         ),
-        "e": (("eah", -0.35),),       # cheah 謝
+        "ok": (("ock", -0.40),),      # lock 落/樂/駱, hock 學, kwock 郭
+        "ung": (("ong", -0.45),),     # acoustic [oŋ] (Bauer & Benedict 1997): dong 東, gong 工/公, long 龍, hong 紅, jong 中, yong 用
+        "uk": (("ok", -0.45),),       # acoustic [ok] (Bauer & Benedict 1997): fok 服/福, lok 六/綠, dok 讀/獨, ok 屋
+        "e": (
+            ("eah", -0.35),           # cheah 謝
+            ("ea", -0.35),            # chea 車/謝 (Wetters 2021; Lau & de Sousa 2022)
+        ),
         "ei": (("ay", -0.30),),       # may 美, kay 琪, gay 基, fay 飛, lay 嚟, day 哋, way 偉
         "ai": (("ay", -0.30),),       # lay 嚟, tay 睇, way 偉, say 細, kay 啟
-        "aai": (("ay", -0.30),),      # day 大, tay 太, gay 街, fay 快
         "ik": (("ick", -0.35),),      # yick 益/易/奕, chick, shick, lick
         "iu": (
             ("ew", -0.30),            # yew 姚, chew 趙, jew 照, lew 廖, sew 蕭
@@ -759,12 +777,17 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
         "oe": (
             ("oeh", -0.25),           # hoeh 靴, koeh 鋸, toeh 朵 (1935/1947 Meyer-Wempe & HK code book)
             ("ur", -0.30),            # hur 靴, gur 鋸, dur 朵
+            ("er", -0.35),            # jer 啫, her 靴 (Wetters 2021; Lau & de Sousa 2022)
         ),
         "oeng": (
             ("eong", -0.25),          # cheong 張/昌, leong 梁, yeong 楊, heong 香
             ("oeng", -0.25),          # choeng 張, tsoeng 將, shoeng 上, yoeng 楊, koeng 強
+            ("ueng", -0.30),          # shueng/sueng 想, chueng/jueng 張/長, lueng 兩/梁, yueng 羊/樣/楊, hueng 香/向
         ),
-        "oek": (("oek", -0.25),),     # choek 著, tsoek 爵, shoek 削, yoek 約, koek 卻
+        "oek": (
+            ("oek", -0.25),           # choek 著, tsoek 爵, shoek 削, yoek 約, koek 卻
+            ("uek", -0.30),           # yuek 約/若, juek 着/雀, luek 略
+        ),
         "i": (("ee", -0.30),),        # dee 啲, see 詩/思, chee/jee 志/知, yee 怡/意
     }
     variants = habitual_final_variants.get(fin)
