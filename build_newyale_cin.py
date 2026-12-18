@@ -6,6 +6,9 @@ Clean-room, reproducible builder for `NewYale.cin` (`新耶魯`) — a multi-hab
 Hong Kong Cantonese `.cin` input table for KeyKeyWin (`EngineRust/src/cin.rs`,
 `engine.rs`, `CinHelper.cs`).
 
+Created by Keith Li — https://www.linkedin.com/in/keithlihk/ | https://keithli.com
+Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)
+
 Uses a two-layer accommodation pipeline plus exact key-equivalence unification so
 Hong Kong users can find their intended character regardless of personal
 romanisation habit:
@@ -25,6 +28,7 @@ romanisation habit:
   - Exact key-equivalence unification for configured sibling-key groups
     (`ngo`, `or`, `ngoh`, `ngor`, `oh`).
 
+Copyright (c) 2026 Keith Li — MIT License (see `LICENSE`).
 License (generator, phonological rules, and compilation): MIT License (see `LICENSE`).
 Upstream data inputs (pinned by 40-hex Git commit SHA and verified by SHA-256):
   1. `yuetyam/jyutping` (`CC0-1.0`) — `jyutping.txt`
@@ -1295,9 +1299,12 @@ def render_cin_bytes(
         "%gen_inp",
         "#",
         "# NewYale.cin — 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin",
+        "# Created by Keith Li, follow me on LinkedIn (https://www.linkedin.com/in/keithlihk/) or https://keithli.com",
+        "# Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)",
         "#",
         "# License & Attribution Notice:",
-        "#   - Generator, clean-room phonological rules, and compilation: MIT License.",
+        "#   - Generator, clean-room phonological rules, and compilation:",
+        "#     Copyright (c) 2026 Keith Li (MIT License).",
         "#     (Downstream redistribution of NewYale.cin as Adapted Material remains",
         "#     subject to the CC-BY-4.0 attribution terms below.)",
         "#   - Baseline Hong Kong character hygiene constants adapted from keithligh/KeyKeyWin",

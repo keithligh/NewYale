@@ -237,6 +237,34 @@ class TestNewYaleCin(unittest.TestCase):
             self.assertNotIn(b_low, readme_low, f"Disallowed branding found in README.md: {brand}")
             self.assertNotIn(b_low, before_sec4_low, f"Disallowed branding found above §4: {brand}")
 
+        # Mandatory Keith Li creator credit, links, and sister-project reference across all surfaces
+        readme_top = readme_text.split("\n---\n", 1)[0]
+        creator_surfaces = (
+            ("README.md (top)", readme_top),
+            ("THIRD_PARTY_NOTICES.md", before_sec4),
+            ("build_newyale_cin.py", builder_src),
+            ("NewYale.cin header", comments_text),
+        )
+        required_creator_tokens = (
+            "Keith Li",
+            "https://www.linkedin.com/in/keithlihk/",
+            "https://keithli.com",
+            "https://github.com/keithligh/KeyKeyWin",
+        )
+        for surface_name, text in creator_surfaces:
+            with self.subTest(creator_surface=surface_name):
+                self.assertIn(
+                    "created by",
+                    text.lower(),
+                    f"Missing 'created by' creator credit in {surface_name}",
+                )
+                for token in required_creator_tokens:
+                    self.assertIn(
+                        token,
+                        text,
+                        f"Missing required creator attribution {token!r} in {surface_name}",
+                    )
+
     def test_keykeywin_cin_format_conformance(self) -> None:
         directives = self.parsed["directives"]
         self.assertEqual(directives.get("%ename"), "NewYale")

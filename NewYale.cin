@@ -1,9 +1,12 @@
 %gen_inp
 #
 # NewYale.cin — 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin
+# Created by Keith Li, follow me on LinkedIn (https://www.linkedin.com/in/keithlihk/) or https://keithli.com
+# Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)
 #
 # License & Attribution Notice:
-#   - Generator, clean-room phonological rules, and compilation: MIT License.
+#   - Generator, clean-room phonological rules, and compilation:
+#     Copyright (c) 2026 Keith Li (MIT License).
 #     (Downstream redistribution of NewYale.cin as Adapted Material remains
 #     subject to the CC-BY-4.0 attribution terms below.)
 #   - Baseline Hong Kong character hygiene constants adapted from keithligh/KeyKeyWin

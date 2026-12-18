@@ -2,6 +2,8 @@
 
 A clean-room, deterministic, license-firewalled single-character Cantonese `.cin` input table (**`新耶魯`** / **`NewYale`**), designed as a sister project for **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** on Windows 11.
 
+NewYale (`新耶魯`) created by **Keith Li**, follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com) · Sister project: **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**
+
 Every Hong Kong Cantonese speaker spells words their own way—Cantonese Yale, traditional Hong Kong personal and place-name spellings, Sidney Lau, casual English-style spellings, EduHK/ILE, Guangdong-influenced spellings, and everyday spoken lazy sounds (`懶音`)—often mixing habits from character to character and typing plain `a..z` letters without tone numbers. **`NewYale.cin`** unites those practical spelling habits in one balanced, compact table so everyone finds the character they want, while **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**'s live `%auto_compose` popup and dynamic usage-frequency learning (`use_dynamic_frequency = true`) automatically promote your personal choices to the front.
 
 | Property | Value |
@@ -10,7 +12,7 @@ Every Hong Kong Cantonese speaker spells words their own way—Cantonese Yale, t
 | **Target Engine** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (bundled natively as `新耶魯` / `耶`, or importable under Generic `.cin` tables) |
 | **Table Format** | UTF-8 (without BOM), LF (`\n`), `%selkey 1234567890`, `%auto_compose true`, `%max_keystroke 12`, `%keyname` strictly `a..z` (no digits or `%endkey`) |
 | **Coverage** | `2,278` distinct keys · `27,050` unique single characters (including common HKSCS Plane-2 glyphs and multi-syllable single-character ligatures) · `160,070` `(key, char)` pairs · max key length `9` |
-| **Artifact Size & Integrity** | `1,391,838` bytes (`~1.33 MiB`) · SHA-256 `f771916ba352172d14e82f93db35c7efc5b65ec9060aecd1e649077e0eabe164` |
+| **Artifact Size & Integrity** | `1,392,052` bytes (`~1.33 MiB`) · SHA-256 `673397fba36cd5a9ebd5cc3533c6a777789e246a214f995da6c8136f6f81e887` |
 | **Licensing** | Generator, phonological rules, and tests: **MIT** · Generated `NewYale.cin`: **MIT** compilation / **CC-BY-4.0** Adapted Material |
 
 ---
