@@ -1,21 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="184" height="24" viewBox="0 0 184 24" role="img" aria-label="License: MIT / CC-BY-4.0">
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="26" viewBox="0 0 216 26" role="img" aria-label="License: MIT / CC-BY-4.0">
   <title>License: MIT / CC-BY-4.0</title>
-  <defs>
-    <linearGradient id="bg-license" x2="0" y2="100%">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#000000" stop-opacity=".12"/>
-    </linearGradient>
-    <clipPath id="clip-license">
-      <rect width="184" height="24" rx="6" fill="#fff"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#clip-license)">
-    <rect width="68" height="24" fill="#1E293B"/>
-    <rect x="68" width="116" height="24" fill="#4F46E5"/>
-    <rect width="184" height="24" fill="url(#bg-license)"/>
-  </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="600">
-    <text x="34" y="16" letter-spacing="0.4">LICENSE</text>
-    <text x="126" y="16">MIT / CC-BY-4.0</text>
-  </g>
+  <rect x="1" y="1" width="214" height="24" rx="12" fill="#FAF7F2" stroke="#C9C0B1" stroke-width="1.2"/>
+  <circle cx="13" cy="13" r="3.8" fill="#B45309"/>
+  <text x="55" y="16.5" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#475569">LICENSE</text>
+  <line x1="90" y1="6" x2="90" y2="20" stroke="#D5CEC2" stroke-width="1.2"/>
+  <text x="151" y="16.8" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0B253A">MIT / CC-BY-4.0</text>
 </svg>

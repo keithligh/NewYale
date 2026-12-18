@@ -1,21 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="324" height="24" viewBox="0 0 324 24" role="img" aria-label="Clean-Room: Eitel · 1888 SR · Meyer-Wempe">
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="26" viewBox="0 0 342 26" role="img" aria-label="Clean-Room: Eitel · 1888 SR · Meyer-Wempe">
   <title>Clean-Room: Eitel · 1888 SR · Meyer-Wempe</title>
-  <defs>
-    <linearGradient id="bg-cleanroom-en" x2="0" y2="100%">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#000000" stop-opacity=".12"/>
-    </linearGradient>
-    <clipPath id="clip-cleanroom-en">
-      <rect width="324" height="24" rx="6" fill="#fff"/>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#clip-cleanroom-en)">
-    <rect width="104" height="24" fill="#1E293B"/>
-    <rect x="104" width="220" height="24" fill="#0F766E"/>
-    <rect width="324" height="24" fill="url(#bg-cleanroom-en)"/>
-  </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="600">
-    <text x="52" y="16" letter-spacing="0.4">CLEAN-ROOM</text>
-    <text x="214" y="16">Eitel · 1888 SR · Meyer-Wempe</text>
-  </g>
+  <rect x="1" y="1" width="340" height="24" rx="12" fill="#FAF7F2" stroke="#C9C0B1" stroke-width="1.2"/>
+  <circle cx="13" cy="13" r="3.8" fill="#0D7A6F"/>
+  <text x="69" y="16.5" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#475569">CLEAN-ROOM</text>
+  <line x1="118" y1="6" x2="118" y2="20" stroke="#D5CEC2" stroke-width="1.2"/>
+  <text x="228" y="16.8" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0B253A">Eitel · 1888 SR · Meyer-Wempe</text>
 </svg>
