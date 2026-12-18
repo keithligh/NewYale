@@ -1,10 +1,63 @@
-# 新耶魯 (`NewYale.cin`) — Multi-Habit Hong Kong Cantonese Table for KeyKeyWin
+<div align="center">
 
-A clean-room, deterministic, license-firewalled single-character Cantonese `.cin` input table (**`新耶魯`** / **`NewYale`**), designed as a sister project for **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** on Windows 11.
+<img src="docs/assets/newyale-logo.svg" alt="NewYale Cantonese Logo" width="104" height="104" />
 
-NewYale (`新耶魯`) created by **Keith Li**, follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com) · Sister project: **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**
+<h1>NewYale Cantonese (<code>新耶魯</code>)</h1>
 
-Every Hong Kong Cantonese speaker spells words their own way—Cantonese Yale, traditional Hong Kong personal and place-name spellings, Sidney Lau, casual English-style spellings, EduHK/ILE, Guangdong-influenced spellings, and everyday spoken lazy sounds (`懶音`)—often mixing habits from character to character and typing plain `a..z` letters without tone numbers. **`NewYale.cin`** unites those practical spelling habits in one balanced, compact table so everyone finds the character they want, while **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**'s live `%auto_compose` popup and dynamic usage-frequency learning (`use_dynamic_frequency = true`) automatically promote your personal choices to the front.
+<p><strong>Multi-Habit Hong Kong Cantonese <code>.cin</code> Input Table for KeyKeyWin</strong></p>
+
+<p>
+A clean-room, deterministic, license-firewalled single-character Cantonese <code>.cin</code> table uniting six everyday Hong Kong spelling traditions plus spoken lazy sounds (<code>懶音</code>)—built natively for <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong>'s live dynamic frequency learning.
+</p>
+
+<p><sub>一套容納香港人各種粵語拼音習慣（耶魯、劉錫祥、香港傳統人名地名拼法、教院、廣東習慣與日常懶音）的淨室開源 <code>.cin</code> 碼表 — 專為 KeyKeyWin 動態詞頻學習而設。</sub></p>
+
+<p>
+NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong> — follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> · Sister project: <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>
+</p>
+
+<p>
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-HK.md"><strong>繁體中文</strong></a>
+</p>
+
+<p>
+  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-en.svg" alt="GitHub: Star This Project" height="24" /></a>
+  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-en.svg" alt="For KeyKeyWin: Native .cin Table" height="24" /></a>
+  <a href="#what-you-can-type-out-of-the-box"><img src="docs/assets/badge-habits-en.svg" alt="6 Habits + 懶音: 2,380 Keys · 170,973 Pairs" height="24" /></a>
+  <a href="#what-you-can-type-out-of-the-box"><img src="docs/assets/badge-coverage-en.svg" alt="Characters: 27,050 CJK + HKSCS" height="24" /></a>
+  <a href="#clean-room-provenance--permissive-license-firewall"><img src="docs/assets/badge-cleanroom-en.svg" alt="Clean-Room: Eitel · 1888 SR · Meyer-Wempe" height="24" /></a>
+  <a href="#reproducible-build-verification--repository-structure"><img src="docs/assets/badge-python-en.svg" alt="Builder: Pure Python · 0 Deps" height="24" /></a>
+  <a href="LICENSE"><img src="docs/assets/badge-license.svg" alt="License: MIT / CC-BY-4.0" height="24" /></a>
+  <a href="README.zh-HK.md"><img src="docs/assets/badge-lang-zh.svg" alt="README: 繁體中文" height="24" /></a>
+</p>
+
+<p>
+  <a href="#our-story--philosophy">Our Story &amp; Philosophy</a> &nbsp;·&nbsp;
+  <a href="#what-you-can-type-out-of-the-box">What You Can Type</a> &nbsp;·&nbsp;
+  <a href="#installation--everyday-use-in-keykeywin">Install in KeyKeyWin</a> &nbsp;·&nbsp;
+  <a href="#under-the-hood-two-layer-pipeline--4-tier-ranking-architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#clean-room-provenance--permissive-license-firewall">Clean-Room Provenance</a> &nbsp;·&nbsp;
+  <a href="#reproducible-build-verification--repository-structure">Build &amp; Test</a> &nbsp;·&nbsp;
+  <a href="#support-newyale">Support NewYale</a>
+</p>
+
+<br />
+
+<img src="docs/assets/hero-showcase.svg" alt="NewYale Multi-Habit Cantonese Lookup in KeyKeyWin" width="960" />
+
+</div>
+
+---
+
+## Our Story & Philosophy
+
+Cantonese speakers in Hong Kong never grew up with a single universal romanisation system. One person types `gwaan` (Yale), another types `kwan` (the spelling on Hong Kong ID cards, passports, and street signs), another types `guan`, and many switch freely between habits within the same sentence—almost never typing tone numbers.
+
+**`NewYale` (`新耶魯`) is built to preserve natural 「我手寫我口」 (*writing directly as we speak*) without forcing typists to relearn how to spell:**
+
+- **Accommodate, do not simplify:** Rather than trimming the table down to one "orthodox" scheme or shipping brittle word-by-word patches, `NewYale` synthesizes popular Hong Kong habits systematically through clean-room phonological rules while keeping the entire table compact (`170,973` entries).
+- **Engineered specifically for KeyKeyWin's dynamic learning:** A multi-habit phonetic table intentionally places several spelling traditions into shared keys. Built-in OS raw table loaders treat `.cin` tables as static lists that never learn what you pick; pairing `NewYale.cin` with **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (`use_dynamic_frequency = true`, backed by offline local SQLite WAL) guarantees that every user can find their word immediately and have their preferred candidates rise automatically to `#1`.
+- **Practical Hong Kong habits first; LSHK Jyutping accommodated last:** Because far fewer Hong Kong speakers practically use strict academic Jyutping (`粵拼`) for everyday typing—and its `j- = /j/` convention (`jau` 有, `jan` 人, `ji` 依) collides head-on with everyday Yale and English-style `j-` (`jau` 就/走, `jan` 真, `ji` 知/志)—`NewYale` places LSHK Jyutping and EduHK's academic `j-` spellings in a dedicated **lowest-priority tier**. Uncontested pure-Jyutping keys (`zi`, `zeon`, `heoi`, `keoi`, `ceot`) keep their full natural Page-1 order, while colliding `j-` keys always hand Page 1 to Yale and everyday Hong Kong habits.
 
 | Property | Value |
 | :--- | :--- |
@@ -15,17 +68,13 @@ Every Hong Kong Cantonese speaker spells words their own way—Cantonese Yale, t
 | **Artifact Size & Integrity** | `1,487,210` bytes (`~1.42 MiB`) · SHA-256 `3e5a66617c50d1a6db0d93a8628a4c3ff7699a4586f89abaa05b48295c1bce41` |
 | **Licensing** | Generator, phonological rules, and tests: **MIT** · Generated `NewYale.cin`: **MIT** compilation / **CC-BY-4.0** Adapted Material |
 
----
+<br />
 
-## Philosophy: Accommodate Every Habit, Never Force One Standard
-
-Cantonese speakers in Hong Kong never grew up with a single universal romanisation system. One person types `gwaan` (Yale), another types `kwan` (the spelling on Hong Kong ID cards, passports, and street signs), another types `guan`, and many switch freely between habits within the same sentence—almost never typing tone numbers.
-
-**`NewYale` is built to preserve natural 「我手寫我口」 (*writing directly as we speak*) without making typists relearn how to spell:**
-
-- **Accommodate, do not simplify:** Rather than trimming the table down to one "orthodox" scheme or shipping brittle word-by-word patches, `NewYale` synthesizes popular Hong Kong habits systematically through clean-room phonological rules while keeping the entire table compact (`170,973` entries).
-- **Engineered specifically for KeyKeyWin's dynamic learning:** A multi-habit phonetic table intentionally places several spelling traditions into shared keys. Built-in OS raw table loaders treat `.cin` tables as static lists that never learn what you pick; pairing `NewYale.cin` with **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (`use_dynamic_frequency = true`, backed by offline local SQLite WAL) guarantees that every user can find their word immediately and have their preferred candidates rise automatically to `#1`.
-- **Practical Hong Kong habits first; LSHK Jyutping accommodated last:** Because far fewer Hong Kong speakers practically use strict academic Jyutping (`粵拼`) for everyday typing—and its `j- = /j/` convention (`jau` 有, `jan` 人, `ji` 依) collides head-on with everyday Yale and English-style `j-` (`jau` 就/走, `jan` 真, `ji` 知/志)—`NewYale` places LSHK Jyutping and EduHK's academic `j-` spellings in a dedicated **lowest-priority tier**. Uncontested pure-Jyutping keys (`zi`, `zeon`, `heoi`, `keoi`, `ceot`) keep their full natural Page-1 order, while colliding `j-` keys always hand Page 1 to Yale and everyday Hong Kong habits.
+<div align="center">
+  <a href="https://github.com/keithligh/NewYale">
+    <img src="docs/assets/star-banner-en.svg" alt="Star NewYale on GitHub" width="100%" />
+  </a>
+</div>
 
 ---
 
@@ -89,7 +138,13 @@ To load the latest `NewYale.cin` from this repository as a custom table in KeyKe
 
 ## Under the Hood: Two-Layer Pipeline & 4-Tier Ranking Architecture
 
-Rather than maintaining ad-hoc word overrides or multiplying every variation together, `build_newyale_cin.py` runs a deterministic, four-stage pipeline that keeps total table size cleanly under KeyKeyWin's `250,000`-pair budget (`170,973` pairs).
+<div align="center">
+  <img src="docs/assets/architecture-overview.svg" alt="NewYale Build Pipeline and KeyKeyWin Runtime Architecture" width="980" />
+</div>
+
+<br />
+
+Rather than maintaining ad-hoc word overrides or multiplying every variation together, `build_newyale_cin.py` runs a deterministic, six-stage pipeline that keeps total table size cleanly under KeyKeyWin's `250,000`-pair budget (`170,973` pairs).
 
 ### 1. Layer A vs. Layer B Separation (Bounded Expansion)
 - **Layer A — 1-Hop Spoken Reading Variation (`懶音`, No Chaining):**
@@ -138,7 +193,7 @@ Every romanisation converter in `build_newyale_cin.py` was written **100% clean-
   - Shin Kataoka (片岡新) & Cream Lee (李燕萍) (2008), *"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*, *Hong Kong Journal of Applied Linguistics* 11(1): 79–98.
   - Shin Kataoka (片岡新) (2014), *〈「香港政府粵語拼音」：一個亂中有序的系統〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 9–25, T. T. Ng Chinese Language Research Centre, Institute of Chinese Studies, The Chinese University of Hong Kong (CUHK); and Kataoka's CUHK historical missionary Cantonese monographs (2022) on Eitel (1877) and Dyer Ball (1883–1907).
   - Cheng Siu-pong (鄭兆邦) (2014), *〈港澳兩地的政府粵語拼音〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 27–38, The Chinese University of Hong Kong (CUHK).
-  - The Education University of Hong Kong (EduHK), Center for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
+  - The Education University of Hong Kong (EduHK), Centre for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
 
 ### Audited Permissive Inputs (SHA-256 Pinned)
 `build_newyale_cin.py` enforces a strict permissive-only license firewall, downloading only **2 explicitly pinned plain-text files** verified by exact 40-hex Git commit SHA and 64-hex SHA-256 digest before ingestion:
@@ -168,9 +223,10 @@ python build_newyale_cin.py
 # 2. Verify NewYale.cin on disk matches a fresh in-memory rebuild byte-for-byte
 python build_newyale_cin.py --verify
 
-# 3. Run the 9-test suite (license firewall & creator credit, KeyKeyWin .cin conformance,
+# 3. Run the 10-test suite (license firewall & creator credit, KeyKeyWin .cin conformance,
 #    ngo/or/ngoh equivalence, 7-char benchmarks, multi-habit & 懶音 coverage, hygiene,
-#    colloquial/morpheme/HK-variant rankings, 4-tier Jyutping demotion, and 1888/1947 rules)
+#    colloquial/morpheme/HK-variant rankings, 4-tier Jyutping demotion, 1888/1947 rules,
+#    and bilingual README / SVG visual-asset & CTA integrity)
 python -m unittest discover -s tests -v
 ```
 
@@ -180,12 +236,35 @@ python -m unittest discover -s tests -v
 NewYale/
 ├── NewYale.cin                 # Deterministically built UTF-8 (no BOM), LF table for KeyKeyWin
 ├── build_newyale_cin.py        # Clean-room Python 3.8+ stdlib-only generator & --verify checker
+├── docs/
+│   └── assets/                 # Custom SVG emblem, EN/zh-HK badges, Star banners & diagrams
 ├── tests/
-│   └── test_newyale_cin.py     # Automated license firewall, KeyKeyWin .cin parser & ranking tests
+│   └── test_newyale_cin.py     # Automated firewall, KeyKeyWin .cin parser, ranking & SVG/README tests
 ├── THIRD_PARTY_NOTICES.md      # Complete upstream attributions, SHA-256 pins & firewall scope
 ├── LICENSE                     # MIT License
-└── README.md                   # Documentation
+├── README.md                   # English documentation
+└── README.zh-HK.md             # 繁體中文（香港）說明文件
 ```
+
+---
+
+## Support NewYale
+
+<div align="center">
+  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-en.svg" alt="GitHub: Star This Project" height="24" /></a>
+  <a href="https://github.com/keithligh/NewYale/releases"><img src="docs/assets/badge-watch-en.svg" alt="Updates: Watch Releases" height="24" /></a>
+  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-en.svg" alt="For KeyKeyWin: Native .cin Table" height="24" /></a>
+  <a href="#our-story--philosophy"><img src="docs/assets/badge-community-en.svg" alt="Heritage: Keep 我手寫我口 Alive" height="24" /></a>
+</div>
+
+<br />
+
+If **`NewYale` (`新耶魯`)** lets you type Hong Kong Cantonese comfortably in your own spelling habit without memorizing a brand-new academic system:
+
+- **Star this repository** at the top-right of **[keithligh/NewYale](https://github.com/keithligh/NewYale)** — every Star helps more Hong Kong and overseas Cantonese typists discover this open, clean-room table.
+- **Star its sister engine [KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** to support modern Cantonese & Traditional Chinese typing on Windows 11 with offline dynamic frequency learning.
+- **Click Watch → Custom → Releases** to stay notified whenever phonological coverage or `NewYale.cin` updates ship.
+- **Share missing everyday Hong Kong spellings** by opening an Issue with the character, the spelling you naturally reach for, and an everyday usage example.
 
 ---
 

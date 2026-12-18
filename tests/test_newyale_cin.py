@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
 import pathlib
 import re
 import sys
 import unicodedata
 import unittest
+import xml.etree.ElementTree as ET
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -18,11 +20,77 @@ CIN_PATH = REPO_ROOT / "NewYale.cin"
 BUILDER_PATH = REPO_ROOT / "build_newyale_cin.py"
 NOTICES_PATH = REPO_ROOT / "THIRD_PARTY_NOTICES.md"
 README_PATH = REPO_ROOT / "README.md"
+README_ZH_PATH = REPO_ROOT / "README.zh-HK.md"
+ASSETS_DIR = REPO_ROOT / "docs" / "assets"
 
 ALLOWED_LICENSES = frozenset({"MIT", "CC0-1.0", "CC-BY-4.0", "Apache-2.0"})
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 KEY_RE = re.compile(r"^[a-z]{1,12}$")
+
+EXCLUDED_PROJECTS = (
+    "cantonhk.cin",
+    "chinese-opendesktop",
+    "rime-cantonese-schemes",
+    "rime-essay",
+    "rime-stroke",
+    "rime-cangjie",
+    "jyut6ping3.maps",
+    "essay-cantonese.txt",
+    "jyut6ping3.words",
+    "jyut6ping3.phrase",
+    "wordshk.txt",
+    "words.hk",
+    "libchewing",
+    "wikipedia",
+)
+EXCLUDED_LICENSES = (
+    "gpl",
+    "lgpl",
+    "agpl",
+    "odbl",
+    "by-sa",
+    "by-nc",
+    "bsd-3-clause",
+)
+DISALLOWED_BRANDING = (
+    "hkgov",
+    "hkgcr",
+    "港府",
+)
+REQUIRED_CREATOR_TOKENS = (
+    "Keith Li",
+    "https://www.linkedin.com/in/keithlihk/",
+    "https://keithli.com",
+    "https://github.com/keithligh/KeyKeyWin",
+)
+ASSET_REF_RE = re.compile(r"docs/assets/[A-Za-z0-9_.-]+\.svg")
+HREF_ANCHOR_RE = re.compile(r'href="#([^"]+)"')
+MD_ANCHOR_RE = re.compile(r"\]\(#([^)]+)\)")
+
+
+def github_heading_slugs(markdown_text: str) -> set[str]:
+    """Computes GitHub-flavored Markdown heading slugs outside fenced code blocks."""
+    slugs: set[str] = set()
+    counts: dict[str, int] = {}
+    in_fence = False
+    for line in markdown_text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        match = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+        if not match:
+            continue
+        raw_title = match.group(1).replace("`", "").replace("*", "").strip().lower()
+        cleaned = re.sub(r"[^\w\s-]", "", raw_title)
+        base = re.sub(r"\s", "-", cleaned)
+        seen = counts.get(base, 0)
+        counts[base] = seen + 1
+        slugs.add(base if seen == 0 else f"{base}-{seen}")
+    return slugs
 
 
 def parse_keykeywin_cin(raw_bytes: bytes) -> dict:
@@ -165,36 +233,6 @@ class TestNewYaleCin(unittest.TestCase):
             self.assertIn(item, comments_text, f"Missing attribution in NewYale.cin header: {item}")
 
         # Excluded projects must never be mentioned/credited in builder, NewYale.cin, or README.md
-        excluded_projects = (
-            "cantonhk.cin",
-            "chinese-opendesktop",
-            "rime-cantonese-schemes",
-            "rime-essay",
-            "rime-stroke",
-            "rime-cangjie",
-            "jyut6ping3.maps",
-            "essay-cantonese.txt",
-            "jyut6ping3.words",
-            "jyut6ping3.phrase",
-            "wordshk.txt",
-            "words.hk",
-            "libchewing",
-            "wikipedia",
-        )
-        excluded_licenses = (
-            "gpl",
-            "lgpl",
-            "agpl",
-            "odbl",
-            "by-sa",
-            "by-nc",
-            "bsd-3-clause",
-        )
-        disallowed_branding = (
-            "hkgov",
-            "hkgcr",
-            "港府",
-        )
         builder_src = BUILDER_PATH.read_text(encoding="utf-8")
         readme_text = README_PATH.read_text(encoding="utf-8")
         cin_text = self.raw_bytes.decode("utf-8")
@@ -204,13 +242,13 @@ class TestNewYaleCin(unittest.TestCase):
         cin_low = cin_text.lower()
         comments_low = comments_text.lower()
 
-        for token in excluded_projects:
+        for token in EXCLUDED_PROJECTS:
             tok_low = token.lower()
             self.assertNotIn(tok_low, builder_low, f"Excluded project found in builder: {token}")
             self.assertNotIn(tok_low, cin_low, f"Excluded project found in NewYale.cin: {token}")
             self.assertNotIn(tok_low, readme_low, f"Excluded project found in README.md: {token}")
 
-        for lic in excluded_licenses:
+        for lic in EXCLUDED_LICENSES:
             lic_low = lic.lower()
             self.assertNotIn(lic_low, builder_low, f"Excluded license found in builder: {lic}")
             self.assertNotIn(lic_low, comments_low, f"Excluded license found in NewYale.cin header: {lic}")
@@ -221,16 +259,16 @@ class TestNewYaleCin(unittest.TestCase):
         before_sec4, sec4 = notices_text.split("## 4. Excluded Upstream Sources (Not Used)", 1)
         before_sec4_low = before_sec4.lower()
         sec4_low = sec4.lower()
-        for token in excluded_projects:
+        for token in EXCLUDED_PROJECTS:
             tok_low = token.lower()
             self.assertNotIn(tok_low, before_sec4_low, f"Excluded project leaked above §4: {token}")
             self.assertIn(tok_low, sec4_low, f"Expected excluded project listed in §4: {token}")
-        for lic in excluded_licenses:
+        for lic in EXCLUDED_LICENSES:
             lic_low = lic.lower()
             self.assertNotIn(lic_low, before_sec4_low, f"Excluded license leaked above §4: {lic}")
 
         # Active files carry zero legacy/government-name branding
-        for brand in disallowed_branding:
+        for brand in DISALLOWED_BRANDING:
             b_low = brand.lower()
             self.assertNotIn(b_low, builder_low, f"Disallowed branding found in builder: {brand}")
             self.assertNotIn(b_low, cin_low, f"Disallowed branding found in NewYale.cin: {brand}")
@@ -245,12 +283,6 @@ class TestNewYaleCin(unittest.TestCase):
             ("build_newyale_cin.py", builder_src),
             ("NewYale.cin header", comments_text),
         )
-        required_creator_tokens = (
-            "Keith Li",
-            "https://www.linkedin.com/in/keithlihk/",
-            "https://keithli.com",
-            "https://github.com/keithligh/KeyKeyWin",
-        )
         for surface_name, text in creator_surfaces:
             with self.subTest(creator_surface=surface_name):
                 self.assertIn(
@@ -258,7 +290,7 @@ class TestNewYaleCin(unittest.TestCase):
                     text.lower(),
                     f"Missing 'created by' creator credit in {surface_name}",
                 )
-                for token in required_creator_tokens:
+                for token in REQUIRED_CREATOR_TOKENS:
                     self.assertIn(
                         token,
                         text,
@@ -837,6 +869,172 @@ class TestNewYaleCin(unittest.TestCase):
         for key, ch in (("yick", "益"), ("yick", "易"), ("cheah", "謝")):
             with self.subTest(hk_coda_key=key, char=ch):
                 self.assertIn(ch, entries.get(key, []), f"{ch} missing from HK coda key {key!r}")
+
+    def test_readme_bilingual_visual_assets_and_cta_integrity(self) -> None:
+        self.assertTrue(README_ZH_PATH.is_file(), "Missing bilingual README.zh-HK.md")
+        self.assertTrue(ASSETS_DIR.is_dir(), "Missing local visual assets directory docs/assets/")
+
+        cin_sha256 = hashlib.sha256(self.raw_bytes).hexdigest()
+        readme_specs = (
+            (
+                "README.md",
+                README_PATH,
+                "## Author",
+                (
+                    "docs/assets/newyale-logo.svg",
+                    "docs/assets/hero-showcase.svg",
+                    "docs/assets/architecture-overview.svg",
+                    "docs/assets/star-banner-en.svg",
+                    "docs/assets/badge-star-en.svg",
+                    "docs/assets/badge-watch-en.svg",
+                ),
+            ),
+            (
+                "README.zh-HK.md",
+                README_ZH_PATH,
+                "## 作者",
+                (
+                    "docs/assets/newyale-logo.svg",
+                    "docs/assets/hero-showcase.svg",
+                    "docs/assets/architecture-overview.svg",
+                    "docs/assets/star-banner-zh.svg",
+                    "docs/assets/badge-star-zh.svg",
+                    "docs/assets/badge-watch-zh.svg",
+                ),
+            ),
+        )
+
+        referenced_assets: set[str] = set()
+        for label, path, author_heading, required_assets in readme_specs:
+            text = path.read_text(encoding="utf-8")
+            text_low = text.lower()
+            with self.subTest(readme=label):
+                self.assertIn(cin_sha256, text, f"Stale or missing NewYale.cin SHA-256 in {label}")
+                self.assertIn("https://github.com/keithligh/NewYale", text)
+                self.assertIn("https://github.com/keithligh/NewYale/releases", text)
+                self.assertNotIn("https://github.com/keithligh/NewYale/subscription", text)
+                self.assertIn("https://github.com/keithligh/KeyKeyWin", text)
+
+                # Zero external badge hosts (local self-contained SVG labels only)
+                for external_host in ("shields.io", "badgen.net"):
+                    self.assertNotIn(external_host, text_low, f"External badge host {external_host!r} in {label}")
+
+                # Mandatory creator attribution above the first horizontal rule AND in Author section
+                top_block = text.split("\n---\n", 1)[0]
+                self.assertIn(author_heading, text, f"Missing {author_heading!r} section in {label}")
+                author_block = text.split(author_heading, 1)[1].split("\n---\n", 1)[0]
+                for section_name, section_text in (("top block", top_block), (author_heading, author_block)):
+                    self.assertIn("created by", section_text.lower(), f"Missing 'created by' in {label} {section_name}")
+                    for token in REQUIRED_CREATOR_TOKENS:
+                        self.assertIn(token, section_text, f"Missing {token!r} in {label} {section_name}")
+
+                # License & branding firewall checks
+                for token in EXCLUDED_PROJECTS:
+                    self.assertNotIn(token.lower(), text_low, f"Excluded project {token!r} in {label}")
+                for lic in EXCLUDED_LICENSES:
+                    self.assertNotIn(lic.lower(), text_low, f"Excluded license {lic!r} in {label}")
+                for brand in DISALLOWED_BRANDING:
+                    self.assertNotIn(brand.lower(), text_low, f"Disallowed branding {brand!r} in {label}")
+
+                # Visual asset references
+                found_assets = set(ASSET_REF_RE.findall(text))
+                self.assertGreaterEqual(
+                    len(found_assets),
+                    11,
+                    f"Expected >= 11 distinct local SVG assets in {label}, found {len(found_assets)}",
+                )
+                for req in required_assets:
+                    self.assertIn(req, found_assets, f"Missing required visual asset {req!r} in {label}")
+                referenced_assets.update(found_assets)
+
+                # Every internal #anchor link must resolve to an actual GitHub heading slug
+                valid_slugs = github_heading_slugs(text)
+                anchors = set(HREF_ANCHOR_RE.findall(text)) | set(MD_ANCHOR_RE.findall(text))
+                self.assertTrue(anchors, f"Expected quick-jump internal #anchor links in {label}")
+                for anchor in anchors:
+                    self.assertIn(
+                        anchor,
+                        valid_slugs,
+                        f"Broken internal anchor #{anchor} in {label}; valid slugs: {sorted(valid_slugs)}",
+                    )
+
+        # Exact bidirectional SVG set equality: zero missing and zero unreferenced orphan SVGs
+        disk_svgs = sorted(ASSETS_DIR.glob("*.svg"))
+        disk_rel = {f"docs/assets/{p.name}" for p in disk_svgs}
+        self.assertEqual(len(disk_svgs), 24, f"Expected 24 local SVGs in docs/assets/, found {len(disk_svgs)}")
+        self.assertEqual(
+            disk_rel,
+            referenced_assets,
+            f"Mismatch between docs/assets/*.svg and README references: "
+            f"orphans={sorted(disk_rel - referenced_assets)}, missing={sorted(referenced_assets - disk_rel)}",
+        )
+
+        # Hero showcase candidate bar must reflect the exact live top-6 candidates for `kwan`
+        hero_svg = (ASSETS_DIR / "hero-showcase.svg").read_text(encoding="utf-8")
+        kwan_top6 = self.parsed["entries"]["kwan"][:6]
+        for rank, ch in enumerate(kwan_top6, start=1):
+            expected_label = f">{rank} {ch}<"
+            self.assertIn(
+                expected_label,
+                hero_svg,
+                f"hero-showcase.svg candidate #{rank} drifted from live NewYale.cin kwan[:6]={kwan_top6}",
+            )
+
+        # Clean-room badges must never leak cryptic internal "ED" jargon
+        for cleanroom_badge in ("badge-cleanroom-en.svg", "badge-cleanroom-zh.svg"):
+            badge_text = (ASSETS_DIR / cleanroom_badge).read_text(encoding="utf-8")
+            self.assertNotIn("· ED", badge_text, f"Undefined 'ED' jargon leaked in {cleanroom_badge}")
+
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        for svg_path in disk_svgs:
+            svg_text = svg_path.read_text(encoding="utf-8")
+            svg_low = svg_text.lower()
+            with self.subTest(svg=svg_path.name):
+                root = ET.fromstring(svg_text)
+                self.assertEqual(root.tag, f"{svg_ns}svg", f"Root tag is not <svg> in {svg_path.name}")
+                self.assertTrue(root.attrib.get("width"), f"Missing width in {svg_path.name}")
+                self.assertTrue(root.attrib.get("height"), f"Missing height in {svg_path.name}")
+                self.assertTrue(root.attrib.get("viewBox"), f"Missing viewBox in {svg_path.name}")
+                title_el = root.find(f"{svg_ns}title")
+                self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
+                self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
+
+                # Offline geometric width-margin guard for every visual badge pill
+                if svg_path.name.startswith("badge-"):
+                    clip_groups = [g for g in root.findall(f"{svg_ns}g") if g.attrib.get("clip-path")]
+                    self.assertEqual(len(clip_groups), 1, f"Expected 1 clipped rect group in {svg_path.name}")
+                    rects = clip_groups[0].findall(f"{svg_ns}rect")
+                    self.assertGreaterEqual(len(rects), 2, f"Expected left/right half rects in {svg_path.name}")
+                    left_w = float(rects[0].attrib["width"])
+                    right_w = float(rects[1].attrib["width"])
+                    avail_widths = [
+                        left_w - (22.0 if "star" in svg_path.name else 0.0),
+                        right_w,
+                    ]
+                    texts = [
+                        (t.text or "").strip()
+                        for t in root.findall(f".//{svg_ns}text")
+                        if (t.text or "").strip()
+                    ]
+                    self.assertEqual(len(texts), 2, f"Expected 2 text labels in {svg_path.name}")
+                    for half_label, avail_w in zip(texts, avail_widths):
+                        estimated_w = sum(
+                            11.8 if ord(ch) > 0x2E80 else (7.3 if ch.isupper() else 6.1)
+                            for ch in half_label
+                        )
+                        self.assertLessEqual(
+                            estimated_w,
+                            avail_w - 8.0,
+                            f"Badge {svg_path.name} label {half_label!r} too tight: "
+                            f"est={estimated_w:.1f}px vs avail={avail_w:.1f}px",
+                        )
+
+                for token in EXCLUDED_PROJECTS:
+                    self.assertNotIn(token.lower(), svg_low, f"Excluded project {token!r} in {svg_path.name}")
+                for lic in EXCLUDED_LICENSES:
+                    self.assertNotIn(lic.lower(), svg_low, f"Excluded license {lic!r} in {svg_path.name}")
+                for brand in DISALLOWED_BRANDING:
+                    self.assertNotIn(brand.lower(), svg_low, f"Disallowed branding {brand!r} in {svg_path.name}")
 
 
 if __name__ == "__main__":

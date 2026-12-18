@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="324" height="24" viewBox="0 0 324 24" role="img" aria-label="6 Habits + 懶音: 2,380 Keys · 170,973 Pairs">
+  <title>6 Habits + 懶音: 2,380 Keys · 170,973 Pairs</title>
+  <defs>
+    <linearGradient id="bg-habits-en" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".12"/>
+    </linearGradient>
+    <clipPath id="clip-habits-en">
+      <rect width="324" height="24" rx="6" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-habits-en)">
+    <rect width="126" height="24" fill="#1E293B"/>
+    <rect x="126" width="198" height="24" fill="#D97706"/>
+    <rect width="324" height="24" fill="url(#bg-habits-en)"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="63" y="16" letter-spacing="0.4">6 HABITS + 懶音</text>
+    <text x="225" y="16">2,380 Keys · 170,973 Pairs</text>
+  </g>
+</svg>

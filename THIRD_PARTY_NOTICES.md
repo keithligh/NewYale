@@ -15,7 +15,7 @@ Scholarly & primary historical references consulted strictly for phonological me
 - Shin Kataoka (片岡新) & Cream Lee (李燕萍) (2008), *"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*, *Hong Kong Journal of Applied Linguistics* 11(1): 79–98.
 - Shin Kataoka (片岡新) (2014), *〈「香港政府粵語拼音」：一個亂中有序的系統〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 9–25, CUHK (plus CUHK missionary Cantonese monographs, 2022).
 - Cheng Siu-pong (鄭兆邦) (2014), *〈港澳兩地的政府粵語拼音〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 27–38, CUHK.
-- The Education University of Hong Kong (EduHK), Center for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
+- The Education University of Hong Kong (EduHK), Centre for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
 
 ---
 
@@ -57,7 +57,7 @@ Scholarly & primary historical references consulted strictly for phonological me
 
 ## 4. Excluded Upstream Sources (Not Used)
 
-The items below are **not used, not included, not downloaded, and not derived from** in this project. This section documents license-firewall scope only and does **not** grant attribution or credit (excluded sources are intentionally omitted from `NewYale.cin` and `README.md`):
+The items below are **not used, not included, not downloaded, and not derived from** in this project. This section documents license-firewall scope only and does **not** grant attribution or credit (excluded sources are intentionally omitted from `NewYale.cin`, `README.md`, and `README.zh-HK.md`):
 
 - `GPL` / `GPL-2.0` / `GPL-3.0` / `AGPL`: `chinese-opendesktop/cin-tables` (`cantonhk.cin` and other GPL-licensed `.cin` tables).
 - `LGPL-2.1+` / `LGPL-3.0`: `CanCLID/rime-cantonese-schemes`, `rime/rime-essay`, `rime/rime-stroke`, `rime/rime-cangjie`, `chewing/libchewing-data`.

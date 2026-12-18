@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108" role="img" aria-label="NewYale Cantonese (新耶魯) Emblem">
+  <title>NewYale Cantonese (新耶魯) Emblem</title>
+  <defs>
+    <linearGradient id="ny-tile-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D1B4E"/>
+      <stop offset="55%" stop-color="#3B1F68"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="ny-tile-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="ny-gold-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="96" height="96" rx="22" fill="url(#ny-tile-bg)" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="6" y="6" width="96" height="96" rx="22" fill="url(#ny-tile-sheen)"/>
+  <rect x="13" y="13" width="82" height="82" rx="16" fill="none" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="84" cy="24" r="3.2" fill="url(#ny-gold-accent)"/>
+  <text x="54" y="62" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="#FFFFFF">耶</text>
+  <text x="54" y="84" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#FBBF24">NEWYALE</text>
+</svg>
