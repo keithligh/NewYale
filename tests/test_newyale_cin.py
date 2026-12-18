@@ -1,0 +1,494 @@
+"""Automated firewall, KeyKeyWin `.cin` conformance, and multi-habit Cantonese tests."""
+
+from __future__ import annotations
+
+import pathlib
+import re
+import sys
+import unicodedata
+import unittest
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+import build_newyale_cin as builder  # noqa: E402
+
+CIN_PATH = REPO_ROOT / "NewYale.cin"
+BUILDER_PATH = REPO_ROOT / "build_newyale_cin.py"
+NOTICES_PATH = REPO_ROOT / "THIRD_PARTY_NOTICES.md"
+README_PATH = REPO_ROOT / "README.md"
+
+ALLOWED_LICENSES = frozenset({"MIT", "CC0-1.0", "CC-BY-4.0", "Apache-2.0"})
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+KEY_RE = re.compile(r"^[a-z]{1,12}$")
+
+
+def parse_keykeywin_cin(raw_bytes: bytes) -> dict:
+    """Replicates KeyKeyWin `EngineRust/src/cin.rs` and `CinHelper.cs` strict `.cin` parsing."""
+    if not raw_bytes:
+        raise AssertionError("Empty .cin file")
+    if raw_bytes.startswith(b"\xef\xbb\xbf"):
+        raise AssertionError("Expected UTF-8 without BOM")
+    if b"\x00" in raw_bytes:
+        raise AssertionError("Binary NUL byte detected in .cin file")
+    if b"\r" in raw_bytes:
+        raise AssertionError("Expected LF (\\n) line endings without CR")
+
+    text = raw_bytes.decode("utf-8", errors="strict")
+    directives: dict[str, str] = {}
+    comments: list[str] = []
+    keynames: dict[str, str] = {}
+    entries: dict[str, list[str]] = {}
+    seen_gen_inp = False
+    section = "header"
+
+    for raw_line in text.split("\n"):
+        if section == "header":
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line.startswith("#"):
+                comments.append(line)
+                continue
+            if line.lower() == "%gen_inp":
+                seen_gen_inp = True
+                continue
+            parts = re.split(r"[ \t]+", line, maxsplit=1)
+            first = parts[0]
+            rest = parts[1].strip() if len(parts) > 1 else ""
+            low = first.lower()
+            if low == "%keyname":
+                if rest.lower() == "begin":
+                    section = "keyname"
+                elif rest.lower() == "end":
+                    section = "header"
+                continue
+            if low == "%chardef":
+                if rest.lower() == "begin":
+                    section = "chardef"
+                elif rest.lower() == "end":
+                    section = "header"
+                continue
+            if first.startswith("%"):
+                directives[low] = rest.strip('"')
+            continue
+
+        body_line = raw_line.lstrip(" \t")
+        if not body_line:
+            continue
+        parts = re.split(r"[ \t]+", body_line, maxsplit=1)
+        first = parts[0]
+        rest = parts[1].strip() if len(parts) > 1 else ""
+        if section == "keyname" and first.lower() == "%keyname" and rest.lower() == "end":
+            section = "header"
+            continue
+        if section == "chardef" and first.lower() == "%chardef" and rest.lower() == "end":
+            section = "header"
+            continue
+        if not rest or (first.startswith("#") and len(first) > 1):
+            continue
+        key = first.lower()
+        if section == "keyname":
+            keynames[key] = rest
+        elif section == "chardef":
+            entries.setdefault(key, []).append(rest)
+
+    if section != "header":
+        raise AssertionError(f"Unclosed section at EOF: {section}")
+    if not seen_gen_inp:
+        raise AssertionError("Missing %gen_inp directive")
+
+    return {
+        "directives": directives,
+        "comments": "\n".join(comments),
+        "keynames": keynames,
+        "entries": entries,
+    }
+
+
+def is_cjk_or_han_char(ch: str) -> bool:
+    if len(ch) != 1:
+        return False
+    code = ord(ch)
+    if 0xE000 <= code <= 0xF8FF or code >= 0xF0000:
+        return False
+    return (
+        0x3400 <= code <= 0x4DBF       # CJK Unified Ideographs Extension A
+        or 0x4E00 <= code <= 0x9FFF    # CJK Unified Ideographs
+        or 0xF900 <= code <= 0xFAFF    # CJK Compatibility Ideographs
+        or 0x2E80 <= code <= 0x2FFF    # CJK Radicals / Kangxi
+        or 0x3005 <= code <= 0x3007    # 々 〆 〇
+        or 0x20000 <= code <= 0x3FFFF  # CJK Extensions B..I
+    )
+
+
+class TestNewYaleCin(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        if not CIN_PATH.is_file():
+            raise AssertionError(f"Expected generated table at {CIN_PATH}")
+        cls.raw_bytes = CIN_PATH.read_bytes()
+        cls.parsed = parse_keykeywin_cin(cls.raw_bytes)
+
+    def test_license_firewall_and_no_excluded_credits_in_cin(self) -> None:
+        self.assertGreaterEqual(len(builder.PINNED_SOURCES), 2)
+        for name, spec in builder.PINNED_SOURCES.items():
+            with self.subTest(source=name):
+                self.assertIn(spec["license"], ALLOWED_LICENSES)
+                self.assertRegex(spec["commit"], HEX40_RE)
+                self.assertRegex(spec["sha256"], HEX64_RE)
+                self.assertTrue(
+                    spec["url"].startswith("https://raw.githubusercontent.com/"),
+                    f"URL must point to raw.githubusercontent.com: {spec['url']}",
+                )
+                self.assertIn(spec["commit"], spec["url"])
+
+        notices_text = NOTICES_PATH.read_text(encoding="utf-8")
+        comments_text = self.parsed["comments"]
+        required_attribution = (
+            "CC-BY-4.0",
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://github.com/rime/rime-cantonese",
+            "CanCLID",
+            "No endorsement",
+            "KeyKeyWin Contributors",
+            builder.RIME_CANTONESE_COMMIT,
+            builder.PINNED_SOURCES["rime_cantonese_chars"]["sha256"],
+            "CC0-1.0",
+            builder.YUETYAM_COMMIT,
+            builder.PINNED_SOURCES["yuetyam_jyutping"]["sha256"],
+        )
+        for item in required_attribution:
+            self.assertIn(item, notices_text, f"Missing attribution in THIRD_PARTY_NOTICES.md: {item}")
+            self.assertIn(item, comments_text, f"Missing attribution in NewYale.cin header: {item}")
+
+        # Excluded projects must never be mentioned/credited in builder, NewYale.cin, or README.md
+        excluded_projects = (
+            "cantonhk.cin",
+            "chinese-opendesktop",
+            "rime-cantonese-schemes",
+            "rime-essay",
+            "rime-stroke",
+            "rime-cangjie",
+            "jyut6ping3.maps",
+            "essay-cantonese.txt",
+            "jyut6ping3.words",
+            "jyut6ping3.phrase",
+            "wordshk.txt",
+            "words.hk",
+            "libchewing",
+            "wikipedia",
+        )
+        excluded_licenses = (
+            "gpl",
+            "lgpl",
+            "agpl",
+            "odbl",
+            "by-sa",
+            "by-nc",
+            "bsd-3-clause",
+        )
+        disallowed_branding = (
+            "hkgov",
+            "hkgcr",
+            "港府",
+        )
+        builder_src = BUILDER_PATH.read_text(encoding="utf-8")
+        readme_text = README_PATH.read_text(encoding="utf-8")
+        cin_text = self.raw_bytes.decode("utf-8")
+
+        builder_low = builder_src.lower()
+        readme_low = readme_text.lower()
+        cin_low = cin_text.lower()
+        comments_low = comments_text.lower()
+
+        for token in excluded_projects:
+            tok_low = token.lower()
+            self.assertNotIn(tok_low, builder_low, f"Excluded project found in builder: {token}")
+            self.assertNotIn(tok_low, cin_low, f"Excluded project found in NewYale.cin: {token}")
+            self.assertNotIn(tok_low, readme_low, f"Excluded project found in README.md: {token}")
+
+        for lic in excluded_licenses:
+            lic_low = lic.lower()
+            self.assertNotIn(lic_low, builder_low, f"Excluded license found in builder: {lic}")
+            self.assertNotIn(lic_low, comments_low, f"Excluded license found in NewYale.cin header: {lic}")
+            self.assertNotIn(lic_low, readme_low, f"Excluded license found in README.md: {lic}")
+
+        # Detailed license page keeps exclusions strictly inside its dedicated Section 4
+        self.assertIn("## 4. Excluded Upstream Sources (Not Used)", notices_text)
+        before_sec4, sec4 = notices_text.split("## 4. Excluded Upstream Sources (Not Used)", 1)
+        before_sec4_low = before_sec4.lower()
+        sec4_low = sec4.lower()
+        for token in excluded_projects:
+            tok_low = token.lower()
+            self.assertNotIn(tok_low, before_sec4_low, f"Excluded project leaked above §4: {token}")
+            self.assertIn(tok_low, sec4_low, f"Expected excluded project listed in §4: {token}")
+        for lic in excluded_licenses:
+            lic_low = lic.lower()
+            self.assertNotIn(lic_low, before_sec4_low, f"Excluded license leaked above §4: {lic}")
+
+        # Active files carry zero legacy/government-name branding
+        for brand in disallowed_branding:
+            b_low = brand.lower()
+            self.assertNotIn(b_low, builder_low, f"Disallowed branding found in builder: {brand}")
+            self.assertNotIn(b_low, cin_low, f"Disallowed branding found in NewYale.cin: {brand}")
+            self.assertNotIn(b_low, readme_low, f"Disallowed branding found in README.md: {brand}")
+            self.assertNotIn(b_low, before_sec4_low, f"Disallowed branding found above §4: {brand}")
+
+    def test_keykeywin_cin_format_conformance(self) -> None:
+        directives = self.parsed["directives"]
+        self.assertEqual(directives.get("%ename"), "NewYale")
+        self.assertEqual(directives.get("%cname"), "新耶魯")
+        self.assertEqual(directives.get("%tcname"), "新耶魯")
+        self.assertEqual(directives.get("%scname"), "新耶鲁")
+        self.assertEqual(directives.get("%encoding"), "UTF-8")
+        self.assertEqual(directives.get("%selkey"), "1234567890")
+        self.assertEqual(directives.get("%auto_compose"), "true")
+        self.assertEqual(directives.get("%max_keystroke"), "12")
+        self.assertNotIn("%endkey", directives)
+
+        expected_keynames = {chr(c): chr(c) for c in range(ord("a"), ord("z") + 1)}
+        self.assertEqual(self.parsed["keynames"], expected_keynames)
+
+        entries: dict[str, list[str]] = self.parsed["entries"]
+        unique_chars: set[str] = set()
+        total_pairs = 0
+        for key, vals in entries.items():
+            self.assertRegex(key, KEY_RE, f"Invalid .cin key: {key!r}")
+            self.assertEqual(len(vals), len(set(vals)), f"Duplicate candidate under key {key!r}")
+            total_pairs += len(vals)
+            for ch in vals:
+                self.assertEqual(len(ch), 1, f"Expected single character under {key!r}, got {ch!r}")
+                self.assertEqual(ch, unicodedata.normalize("NFC", ch), f"Non-NFC char {ch!r}")
+                self.assertTrue(
+                    is_cjk_or_han_char(ch),
+                    f"Unexpected non-CJK/PUA char {ch!r} (U+{ord(ch):04X}) under {key!r}",
+                )
+                unique_chars.add(ch)
+
+        self.assertGreater(len(unique_chars), 25_000)
+        self.assertLessEqual(total_pairs, 250_000)
+
+    def test_ngo_or_ngoh_identical_candidates(self) -> None:
+        entries = self.parsed["entries"]
+        ngo_list = entries.get("ngo", [])
+        self.assertTrue(ngo_list, "Expected non-empty candidate list for 'ngo'")
+        for sibling in ("or", "ngoh", "ngor", "oh"):
+            with self.subTest(sibling=sibling):
+                self.assertEqual(
+                    entries.get(sibling, []),
+                    ngo_list,
+                    f"Key {sibling!r} candidates differ from 'ngo'",
+                )
+        for expected_char in ("我", "餓", "鵝", "哦", "柯", "屙", "傲"):
+            with self.subTest(char=expected_char):
+                self.assertIn(expected_char, ngo_list, f"{expected_char} missing from 'ngo'")
+
+    def test_seven_benchmark_characters_across_schemes(self) -> None:
+        entries = self.parsed["entries"]
+        benchmarks = [
+            ("關", ("kwan", "gwaan")),
+            ("柏", ("pak", "paak")),
+            ("志", ("chi", "ji", "zi")),
+            ("家", ("ka", "ga", "gaa")),
+            ("賓", ("pan", "ban")),
+            ("傑", ("kit", "git", "giht")),
+            ("俊", ("chun", "jeun", "zeon", "jun")),
+        ]
+        for ch, keys in benchmarks:
+            for key in keys:
+                with self.subTest(char=ch, key=key):
+                    self.assertIn(ch, entries.get(key, []), f"{ch} missing from key {key!r}")
+
+        # Aspirated Yale counterparts named in the original request remain present
+        yale_counterparts = [
+            ("kwan", ("昆", "坤")),
+            ("pak", ("拍", "魄")),
+            ("chi", ("癡", "次", "慈")),
+            ("ka", ("卡",)),
+            ("pan", ("貧", "噴")),
+            ("kit", ("揭", "潔")),
+            ("chun", ("春",)),
+        ]
+        for key, chars in yale_counterparts:
+            vals = entries.get(key, [])
+            for ch in chars:
+                with self.subTest(counterpart_key=key, char=ch):
+                    self.assertIn(ch, vals, f"Yale counterpart {ch} missing from {key!r}")
+
+    def test_all_hk_spelling_habits_schemes_and_lazy_sounds(self) -> None:
+        entries = self.parsed["entries"]
+        cases = [
+            # 6 explicitly requested secondary HKID surname variants
+            ("choy", "蔡"), ("tsoy", "蔡"),
+            ("yum", "任"), ("yum", "飲"),
+            ("lum", "林"),
+            ("yow", "丘"), ("yow", "邱"),
+            ("soo", "蘇"),
+            ("or", "柯"), ("or", "餓"),
+            # LSHK Jyutping
+            ("zoeng", "張"), ("coeng", "長"), ("hoeng", "香"),
+            ("heoi", "去"), ("keoi", "佢"), ("seoi", "水"), ("ceot", "出"),
+            ("jau", "有"), ("jan", "人"), ("jat", "一"),
+            ("jyu", "魚"), ("jyun", "元"), ("jyut", "月"),
+            # Sidney Lau / HK broadcaster
+            ("boh", "波"), ("doh", "多"), ("goh", "哥"), ("gwoh", "過"),
+            ("hoh", "何"), ("loh", "羅"), ("goo", "古"), ("booi", "杯"),
+            ("gooi", "攰"), ("boon", "本"), ("goon", "觀"), ("boot", "撥"),
+            ("dui", "對"), ("jui", "最"), ("dun", "敦"), ("jun", "俊"),
+            ("duen", "段"), ("juen", "轉"), ("guen", "娟"),
+            ("duet", "奪"), ("juet", "絕"), ("jue", "豬"), ("ju", "主"),
+            # EduHK / ILE
+            ("dzoeng", "張"), ("tsoeng", "長"), ("hoey", "去"), ("soey", "水"),
+            ("dzoen", "俊"), ("tsoet", "出"), ("sy", "書"), ("syn", "孫"),
+            ("syt", "雪"), ("y", "魚"), ("yn", "元"), ("yt", "月"),
+            # Traditional HK / HKID / Kongish habitual spellings
+            ("cheung", "張"), ("tseung", "將"), ("cheong", "張"), ("leong", "梁"),
+            ("young", "楊"), ("chor", "楚"), ("jor", "咗"), ("gor", "個"),
+            ("lor", "囉"), ("wor", "喎"), ("sor", "傻"), ("ngor", "我"),
+            ("dee", "啲"), ("d", "啲"), ("yup", "入"),
+            ("gum", "咁"), ("hur", "靴"), ("kwun", "觀"), ("sze", "施"),
+            ("tsz", "慈"), ("ip", "葉"), ("law", "羅"), ("chow", "周"),
+            ("poon", "潘"), ("fook", "福"), ("woo", "胡"), ("koo", "古"),
+            ("shum", "岑"), ("loo", "盧"), ("too", "杜"),
+            # Yale low-register -h, HKSCS glyphs & pure-scheme ligatures
+            ("ngoh", "我"), ("haih", "係"), ("giht", "傑"), ("mh", "唔"), ("ngh", "吳"),
+            ("lip", "𨋢"), ("tsuen", "邨"), ("chyun", "邨"), ("cyun", "邨"),
+            ("po", "埗"), ("bou", "埗"),
+            ("yingchek", "呎"), ("chek", "呎"), ("galeun", "嗧"), ("kalun", "嗧"),
+            # 1-step HK spoken lazy-sounds (懶音) — initials across Layer B renderers
+            ("lei", "你"), ("li", "你"), ("lee", "你"),
+            ("laam", "男"), ("lam", "男"), ("lam", "南"), ("lui", "女"),
+            ("gok", "國"), ("kok", "國"), ("gong", "廣"),
+            ("go", "過"), ("gor", "過"), ("kor", "過"),
+            ("ng", "唔"), ("o", "我"), ("ngoi", "愛"), ("ngon", "安"),
+            ("au", "牛"), ("ow", "牛"), ("up", "噏"),
+            # Guangdong / Pinyin-influenced Cantonese
+            ("guan", "關"), ("guang", "廣"), ("gua", "瓜"), ("kuai", "葵"),
+            ("qi", "次"), ("qing", "青"), ("xi", "思"), ("xu", "書"),
+            ("bao", "包"), ("mao", "貓"), ("gao", "搞"), ("chao", "炒"),
+            # English-style & Meyer-Wempe habitual spellings
+            ("may", "美"), ("kay", "琪"), ("gay", "基"), ("fay", "飛"),
+            ("lay", "嚟"), ("day", "哋"), ("tay", "睇"), ("way", "偉"),
+            ("yew", "姚"), ("chew", "趙"), ("lew", "廖"), ("siew", "蕭"),
+            ("haw", "何"), ("jaw", "咗"), ("choeng", "張"), ("yoeng", "楊"),
+            # 1-step HK spoken lazy-sounds (懶音) — codas (-ng<->-n, -k<->-t)
+            ("han", "恒"), ("saan", "生"), ("min", "明"),
+            ("sin", "成"), ("sit", "識"), ("dat", "得"),
+        ]
+        for key, ch in cases:
+            with self.subTest(key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from key {key!r}")
+
+    def test_noise_floor_benzi_and_archaic_hygiene(self) -> None:
+        entries = self.parsed["entries"]
+        # 0% phantom readings excluded (including YuetYam alphabetical-tail imports)
+        self.assertNotIn("家", entries.get("je", []))
+        self.assertNotIn("家", entries.get("tse", []))
+        self.assertNotIn("家", entries.get("ze", []))
+        self.assertNotIn("排", entries.get("bik", []))
+        self.assertNotIn("排", entries.get("pik", []))
+        self.assertNotIn("足", entries.get("jyu", []))
+        self.assertNotIn("足", entries.get("chu", []))
+        self.assertNotIn("足", entries.get("zyu", []))
+
+        # Genuinely attested YuetYam head readings (SingleRank < 15,000) survive
+        self.assertIn("刷", entries.get("saat", []))
+        self.assertIn("餅", entries.get("bing", []))
+        self.assertIn("廳", entries.get("ting", []))
+
+        # Single-scalar benzi normalization invariant
+        for src, dst in builder.YUETYAM_BENZI_NORMALIZATION.items():
+            self.assertEqual(len(src), 1, f"Non-single-char benzi key: {src!r}")
+            self.assertEqual(len(dst), 1, f"Non-single-char benzi value: {dst!r}")
+            self.assertEqual(builder.normalize_single_char(src, apply_benzi=True), dst)
+        self.assertEqual(builder.normalize_single_char("\U000279a0", apply_benzi=True), "呃")
+        self.assertEqual(builder.normalize_single_char("\U00020da7", apply_benzi=True), "掂")
+
+        # Standard HK Traditional & BMP forms strictly outrank archaic/rare-plane glyphs
+        archaic_checks = [
+            ("wai", "為", "爲"),
+            ("go", "個", "个"),
+            ("ko", "個", "个"),
+            ("jung", "眾", "衆"),
+            ("chung", "眾", "衆"),
+            ("hek", "吃", "喫"),
+            ("ngaak", "額", "\U000279a0"),
+            ("ngak", "額", "\U000279a0"),
+            ("dim", "店", "\U00020da7"),
+            ("ye", "野", "㘃"),
+            ("ye", "夜", "㘃"),
+            ("kwan", "坤", "\U0002797a"),
+            ("kwan", "昆", "\U0002797a"),
+            ("duk", "毒", "㧻"),
+        ]
+        for key, std_ch, archaic_ch in archaic_checks:
+            vals = entries.get(key, [])
+            self.assertIn(std_ch, vals, f"Expected standard char {std_ch} under {key!r}")
+            if archaic_ch in vals:
+                with self.subTest(key=key, std=std_ch, archaic=archaic_ch):
+                    self.assertLess(
+                        vals.index(std_ch),
+                        vals.index(archaic_ch),
+                        f"{std_ch} must outrank {archaic_ch} under {key!r}",
+                    )
+
+    def test_colloquial_morpheme_benchmark_and_hk_variant_rankings(self) -> None:
+        entries = self.parsed["entries"]
+
+        # 1. All 7 benchmark characters stay on Page 1 (#1..#10, 0-based index < 10).
+        page1_benchmarks = [
+            ("kwan", "關"), ("gwaan", "關"), ("guan", "關"),
+            ("pak", "柏"), ("paak", "柏"),
+            ("chi", "志"), ("ji", "志"), ("zi", "志"),
+            ("ka", "家"), ("ga", "家"), ("gaa", "家"),
+            ("pan", "賓"), ("ban", "賓"),
+            ("kit", "傑"), ("git", "傑"),
+            ("chun", "俊"), ("jeun", "俊"), ("zeon", "俊"), ("jun", "俊"),
+        ]
+        for key, ch in page1_benchmarks:
+            vals = entries.get(key, [])
+            with self.subTest(benchmark_key=key, char=ch):
+                self.assertIn(ch, vals)
+                self.assertLess(vals.index(ch), 10, f"Expected {ch} on Page 1 under {key!r}, got #{vals.index(ch) + 1}")
+
+        # 2. Active colloquial HK readings (`>= 5%` Rime + YuetYam head + >= 20 phrases) stay on Page 1.
+        for key in ("caang", "chaang"):
+            vals = entries.get(key, [])
+            self.assertIn("撐", vals)
+            idx_caang = vals.index("撐")
+            self.assertLess(idx_caang, 5, f"Expected 撐 in top 5 under {key!r}, got #{idx_caang + 1}")
+            for lower_ch in ("餐", "棖", "倀", "鋥", "鍠", "撑"):
+                if lower_ch in vals:
+                    self.assertLess(idx_caang, vals.index(lower_ch), f"撐 must outrank {lower_ch} under {key!r}")
+        for key, ch in (("seng", "聲"), ("ceng", "請"), ("geng", "驚"), ("meng", "命")):
+            vals = entries.get(key, [])
+            self.assertIn(ch, vals)
+            self.assertLess(vals.index(ch), 10, f"Expected colloquial {ch} on Page 1 under {key!r}")
+
+        # 3. Bound morpheme `麼` stays in top 6 of `moh`, strictly ahead of `仫` and `耱`.
+        moh_vals = entries.get("moh", [])
+        self.assertIn("麼", moh_vals)
+        idx_moh = moh_vals.index("麼")
+        self.assertLess(idx_moh, 6, f"Expected 麼 in top 6 of 'moh', got #{idx_moh + 1}")
+        for obscure in ("仫", "耱"):
+            self.assertLess(idx_moh, moh_vals.index(obscure), f"麼 must outrank {obscure} under 'moh'")
+
+        # 4. Everyday HK standard forms outrank orthodox variants (`床 > 牀`, `群 > 羣`) and co-standard `恒` sits beside `恆`.
+        for key in ("cong", "chong"):
+            vals = entries.get(key, [])
+            self.assertLess(vals.index("床"), 10, f"Expected 床 on Page 1 under {key!r}")
+            self.assertLess(vals.index("床"), vals.index("牀"), f"床 must outrank 牀 under {key!r}")
+        kwan_vals = entries.get("kwan", [])
+        self.assertLess(kwan_vals.index("群"), 10, "Expected 群 on Page 1 under 'kwan'")
+        self.assertLess(kwan_vals.index("群"), kwan_vals.index("羣"), "群 must outrank 羣 under 'kwan'")
+        hang_vals = entries.get("hang", [])
+        han_vals = entries.get("han", [])
+        self.assertLess(hang_vals.index("恒"), 10, "Expected 恒 on Page 1 under 'hang'")
+        self.assertLess(han_vals.index("恒"), 30, "Expected 恒 in top 30 under coda-merged 'han'")
+
+
+if __name__ == "__main__":
+    unittest.main()

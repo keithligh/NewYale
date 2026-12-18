@@ -1,0 +1,8 @@
+.antigravity/
+.cache/
+__pycache__/
+*.pyc
+*.tmp
+*.download
+docs/governance/
+docs/SYSTEM_KNOWLEDGE*.md
