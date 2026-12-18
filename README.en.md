@@ -174,7 +174,7 @@ Instead of maintaining ad-hoc word patches or exploding every phonetic rule toge
 | **Target Engine** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (bundled natively as `新耶魯`, or importable under Generic `.cin` tables) |
 | **Encoding & Directives** | UTF-8 (no BOM), LF (`\n`), `%selkey 1234567890`, `%auto_compose true`, `%max_keystroke 12`, `%keyname` strictly `a..z` (zero digit conflicts or `%endkey`) |
 | **Lexicon & Key Scope** | `2,488` distinct keys · `27,050` unique single characters (including common HKSCS Plane-2 glyphs & multi-syllable ligatures) · `179,651` `(key, char)` pairs · max key length `9` |
-| **File Size & SHA-256** | `1,565,885` bytes (`~1.49 MiB`) · `d34777cfd60d0b83ee0c385420c54c74d6db1da0f556a0d9c9a9bdf9829477d1` |
+| **File Size & SHA-256** | `1,566,004` bytes (`~1.49 MiB`) · `96490cf63fdc0b373b754fbd6c2f7742d8b5972221b3bed51484ffe2b99e2b1a` |
 | **Licensing** | Generator, clean-room converters & tests: **MIT** · Generated `NewYale.cin`: **MIT** compilation / **CC-BY-4.0** Adapted Material |
 
 </details>

@@ -409,6 +409,18 @@ class TestNewYaleCin(unittest.TestCase):
                         f"Missing required creator attribution {token!r} in {surface_name}",
                     )
 
+        # Zero em-dashes across THIRD_PARTY_NOTICES.md, build_newyale_cin.py, NewYale.cin header, tests, and LICENSE
+        for dash_surface, dash_text in (
+            ("THIRD_PARTY_NOTICES.md", notices_text),
+            ("build_newyale_cin.py", builder_src),
+            ("NewYale.cin header", comments_text),
+            ("tests/test_newyale_cin.py", pathlib.Path(__file__).read_text(encoding="utf-8")),
+            ("LICENSE", (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")),
+        ):
+            with self.subTest(dash_surface=dash_surface):
+                self.assertNotIn("\u2014", dash_text, f"Em-dash (U+2014) found in {dash_surface}")
+                self.assertNotIn("\u2015", dash_text, f"Horizontal bar (U+2015) found in {dash_surface}")
+
     def test_keykeywin_cin_format_conformance(self) -> None:
         directives = self.parsed["directives"]
         self.assertEqual(directives.get("%ename"), "NewYale")
@@ -530,7 +542,7 @@ class TestNewYaleCin(unittest.TestCase):
             ("lip", "𨋢"), ("tsuen", "邨"), ("chyun", "邨"), ("cyun", "邨"),
             ("po", "埗"), ("bou", "埗"),
             ("yingchek", "呎"), ("chek", "呎"), ("galeun", "嗧"), ("kalun", "嗧"),
-            # 1-step HK spoken lazy-sounds (懶音) — initials across Layer B renderers
+            # 1-step HK spoken lazy-sounds (懶音): initials across Layer B renderers
             ("lei", "你"), ("li", "你"), ("lee", "你"),
             ("laam", "男"), ("lam", "男"), ("lam", "南"), ("lui", "女"),
             ("gok", "國"), ("kok", "國"), ("gong", "廣"),
@@ -546,7 +558,7 @@ class TestNewYaleCin(unittest.TestCase):
             ("lay", "嚟"), ("day", "哋"), ("tay", "睇"), ("way", "偉"),
             ("yew", "姚"), ("chew", "趙"), ("lew", "廖"), ("siew", "蕭"),
             ("haw", "何"), ("jaw", "咗"), ("choeng", "張"), ("yoeng", "楊"),
-            # 1-step HK spoken lazy-sounds (懶音) — codas (-ng<->-n, -k<->-t)
+            # 1-step HK spoken lazy-sounds (懶音): codas (-ng<->-n, -k<->-t)
             ("han", "恒"), ("saan", "生"), ("min", "明"),
             ("sin", "成"), ("sit", "識"), ("dat", "得"),
             # Sidney Lau / everyday HK single -o for [ou] across voiced & voiceless initials
@@ -1141,6 +1153,11 @@ class TestNewYaleCin(unittest.TestCase):
             with self.subTest(readme=label):
                 self.assertIn(cin_sha256, text, f"Stale or missing NewYale.cin SHA-256 in {label}")
                 self.assertIn(
+                    f"{len(self.raw_bytes):,}",
+                    text,
+                    f"Stale or missing NewYale.cin byte count in {label}",
+                )
+                self.assertIn(
                     f'href="{sibling_readme}"',
                     text,
                     f"Missing cross-language link to {sibling_readme} in {label}",
@@ -1162,8 +1179,8 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertNotIn("```mermaid", text_low, f"Raw Mermaid flowchart found in {label}; use architecture-overview SVG")
 
                 # Anti-AI-slop accent-bar & zero-em-dash / zero-double-dash prose guard
-                self.assertNotIn("\u2014", text, f"Em-dash '—' found in {label}")
-                self.assertNotIn("\u2015", text, f"Horizontal bar '―' found in {label}")
+                self.assertNotIn("\u2014", text, f"Em-dash (U+2014) found in {label}")
+                self.assertNotIn("\u2015", text, f"Horizontal bar (U+2015) found in {label}")
                 in_fence = False
                 for lineno, raw_line in enumerate(text.splitlines(), 1):
                     stripped_line = raw_line.strip()
@@ -1333,8 +1350,8 @@ class TestNewYaleCin(unittest.TestCase):
                     (t.text or "") for t in root.findall(f".//{svg_ns}text")
                 ]
                 for copy_str in visible_svg_copy:
-                    self.assertNotIn("\u2014", copy_str, f"Em-dash '—' found in {svg_path.name}: {copy_str!r}")
-                    self.assertNotIn("\u2015", copy_str, f"Horizontal bar '―' found in {svg_path.name}: {copy_str!r}")
+                    self.assertNotIn("\u2014", copy_str, f"Em-dash (U+2014) found in {svg_path.name}: {copy_str!r}")
+                    self.assertNotIn("\u2015", copy_str, f"Horizontal bar (U+2015) found in {svg_path.name}: {copy_str!r}")
                     self.assertNotIn("--", copy_str, f"Double dash '--' found in {svg_path.name}: {copy_str!r}")
 
                 if svg_path.name.startswith("badge-"):

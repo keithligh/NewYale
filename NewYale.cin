@@ -1,6 +1,6 @@
 %gen_inp
 #
-# NewYale.cin — 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin
+# NewYale.cin: 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin
 # Created by Keith Li, follow me on LinkedIn (https://www.linkedin.com/in/keithlihk/) or https://keithli.com
 # Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)
 #
@@ -8,8 +8,10 @@
 #   - Generator, clean-room phonological rules, and compilation:
 #     Copyright (c) 2026 Keith Li (MIT License).
 #     Original clean-room historical-phonological synthesis referencing Eitel (1877),
-#     Dyer Ball (1888), 1888 Standard Romanization, Meyer-Wempe (1947), and CUHK/EduHK
-#     scholarship (Kataoka & Lee 2008; Kataoka 2014; Cheng 2014); zero tables copied.
+#     Dyer Ball (1888), 1888 Standard Romanization, Meyer-Wempe (1947), Huang & Kok (1958),
+#     Sidney Lau (1977), Bauer & Benedict (1997), and Cantonese linguistics scholarship
+#     (Kataoka & Lee 2008; Kataoka 2014; Cheng 2014; Wetters 2021; Lau & de Sousa 2022);
+#     zero tables copied.
 #     (Downstream redistribution of NewYale.cin as Adapted Material remains
 #     subject to the CC-BY-4.0 attribution terms below.)
 #   - Baseline Hong Kong character hygiene constants adapted from keithligh/KeyKeyWin

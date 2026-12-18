@@ -2,11 +2,11 @@
 """
 build_newyale_cin.py
 
-Clean-room, reproducible builder for `NewYale.cin` (`新耶魯`) — a multi-habit
+Clean-room, reproducible builder for `NewYale.cin` (`新耶魯`), a multi-habit
 Hong Kong Cantonese `.cin` input table for KeyKeyWin (`EngineRust/src/cin.rs`,
 `engine.rs`, `CinHelper.cs`).
 
-Created by Keith Li — https://www.linkedin.com/in/keithlihk/ | https://keithli.com
+Created by Keith Li: https://www.linkedin.com/in/keithlihk/ | https://keithli.com
 Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)
 
 Uses a two-layer accommodation pipeline plus exact key-equivalence unification so
@@ -33,11 +33,11 @@ romanisation habit:
   - Exact key-equivalence unification for configured sibling-key groups
     (`ngo`, `or`, `ngoh`, `ngor`, `oh`).
 
-Copyright (c) 2026 Keith Li — MIT License (see `LICENSE`; applies to generator,
+Copyright (c) 2026 Keith Li, MIT License (see `LICENSE`; applies to generator,
 original clean-room phonological rules, and compilation).
 Upstream data inputs (pinned by 40-hex Git commit SHA and verified by SHA-256):
-  1. `yuetyam/jyutping` (`CC0-1.0`) — `jyutping.txt`
-  2. `rime/rime-cantonese` (`CC-BY-4.0`, CanCLID) — `jyut6ping3.chars.dict.yaml`
+  1. `yuetyam/jyutping` (`CC0-1.0`): `jyutping.txt`
+  2. `rime/rime-cantonese` (`CC-BY-4.0`, CanCLID): `jyut6ping3.chars.dict.yaml`
 
 Zero third-party Python dependencies (Python 3.8+ stdlib only).
 """
@@ -1345,7 +1345,7 @@ def render_cin_bytes(
     lines: list[str] = [
         "%gen_inp",
         "#",
-        "# NewYale.cin — 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin",
+        "# NewYale.cin: 新耶魯 Multi-Habit Hong Kong Cantonese Table for KeyKeyWin",
         "# Created by Keith Li, follow me on LinkedIn (https://www.linkedin.com/in/keithlihk/) or https://keithli.com",
         "# Sister project: KeyKeyWin (https://github.com/keithligh/KeyKeyWin)",
         "#",
@@ -1353,8 +1353,10 @@ def render_cin_bytes(
         "#   - Generator, clean-room phonological rules, and compilation:",
         "#     Copyright (c) 2026 Keith Li (MIT License).",
         "#     Original clean-room historical-phonological synthesis referencing Eitel (1877),",
-        "#     Dyer Ball (1888), 1888 Standard Romanization, Meyer-Wempe (1947), and CUHK/EduHK",
-        "#     scholarship (Kataoka & Lee 2008; Kataoka 2014; Cheng 2014); zero tables copied.",
+        "#     Dyer Ball (1888), 1888 Standard Romanization, Meyer-Wempe (1947), Huang & Kok (1958),",
+        "#     Sidney Lau (1977), Bauer & Benedict (1997), and Cantonese linguistics scholarship",
+        "#     (Kataoka & Lee 2008; Kataoka 2014; Cheng 2014; Wetters 2021; Lau & de Sousa 2022);",
+        "#     zero tables copied.",
         "#     (Downstream redistribution of NewYale.cin as Adapted Material remains",
         "#     subject to the CC-BY-4.0 attribution terms below.)",
         "#   - Baseline Hong Kong character hygiene constants adapted from keithligh/KeyKeyWin",

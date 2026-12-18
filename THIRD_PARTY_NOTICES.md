@@ -6,16 +6,21 @@ Consistent with `keithligh/KeyKeyWin`'s `THIRD_PARTY_NOTICES.md`, this repositor
 
 ### Historical Linguistic Lineage, Original Research & Clean-Room Romanisation Rules
 
-Reconciling Hong Kong's two historical missionary romanisation branches—the Continental-vowel diacritic-stripped branch (*Eitel* 1877; *Dyer Ball* 1883/1888) and the English-digraph branch (*1888 Standard Romanization* / *Chalmers* 1859–1870; *Meyer–Wempe* 1935/1947)—together with mid-20th-century Hong Kong personal/place-name vowel shifts (`-om/-op`, `-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`, unspelt `j-`/`w-`) and the 4-tier ranking architecture in `build_newyale_cin.py` is **original historical-phonological research and clean-room engineering by Keith Li (`Copyright (c) 2026 Keith Li`)**. Every romanisation mapping (`jyutping_to_hk_habitual_keys()`, `jyutping_to_sidney_lau_keys()`, and sibling converters) was written **100% clean-room** from uncopyrightable linguistic sound-correspondence rules applied solely to the two SHA-256-pinned pronunciation datasets below—no external romanisation tables, ID/name lists, or third-party `.cin` files were copied or imported.
+Reconciling Hong Kong's two historical missionary romanisation branches (the Continental-vowel diacritic-stripped branch of *Eitel* 1877 and *Dyer Ball* 1883/1888, and the English-digraph branch of *1888 Standard Romanization* / *Chalmers* 1859–1870 and *Meyer–Wempe* 1935/1947), together with everyday Hong Kong spelling habits (`[ou] -> -o`, voiced single-`a`, `-ueng`/`-uek`, acoustic `[oŋ]/[ok]`, `-om/-op`, `-un/-ut`, `-en`, `-eng`, `-ick`/`-uck`/`-ock`, `-eah`/`-ea`, `-er`, unspelt `j-`/`w-`) and the 4-tier ranking architecture in `build_newyale_cin.py`, is **original historical-phonological research and clean-room engineering by Keith Li (`Copyright (c) 2026 Keith Li`)**. Every romanisation mapping (`jyutping_to_hk_habitual_keys()`, `jyutping_to_sidney_lau_keys()`, and sibling converters) was written **100% clean-room** from uncopyrightable linguistic sound-correspondence rules applied solely to the two SHA-256-pinned pronunciation datasets below, with zero external romanisation tables, ID/name lists, or third-party `.cin` files copied or imported.
 
 Scholarly & primary historical references consulted strictly for phonological methodology:
 - John Chalmers (1859/1870), *An English and Cantonese Pocket-Dictionary*, & the **1888 *Standard Romanization*** scheme (Roy T. Cowles, 1914, *A Pocket Dictionary of Cantonese*).
 - Ernst Johann Eitel (1877), *A Chinese Dictionary in the Cantonese Dialect*; James Dyer Ball (1883; 2nd ed. 1888), *Cantonese Made Easy*.
-- Bernard F. Meyer & Theodore F. Wempe (1935; 3rd ed. 1947), *The Student's Cantonese-English Dictionary*; Sidney Lau / 劉錫祥 (1977), *A Practical Cantonese-English Dictionary*.
+- Bernard F. Meyer & Theodore F. Wempe (1935; 3rd ed. 1947), *The Student's Cantonese-English Dictionary*.
+- Parker Po-fei Huang / 黃伯飛 & Gerard P. Kok (1958), *Speak Cantonese* (New Haven: Institute of Far Eastern Languages, Yale University).
+- Sidney Lau / 劉錫祥 (1977), *A Practical Cantonese-English Dictionary* (Hong Kong).
 - Shin Kataoka (片岡新) & Cream Lee (李燕萍) (2008), *"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*, *Hong Kong Journal of Applied Linguistics* 11(1): 79–98.
 - Shin Kataoka (片岡新) (2014), *〈「香港政府粵語拼音」：一個亂中有序的系統〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 9–25, CUHK (plus CUHK missionary Cantonese monographs, 2022).
 - Cheng Siu-pong (鄭兆邦) (2014), *〈港澳兩地的政府粵語拼音〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 27–38, CUHK.
 - The Education University of Hong Kong (EduHK), Centre for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
+- Robert S. Bauer & Paul K. Benedict (1997), *Modern Cantonese Phonology* (Berlin / New York: Mouton de Gruyter).
+- Ruth Wetters (2021), *"“Kong Girl Phonetics”: Loose Cantonese Romanization in the 2019 Hong Kong Protest Movement"*, *Sino-Platonic Papers* No. 317 (Department of East Asian Languages and Civilizations, University of Pennsylvania; SOAS, University of London).
+- Chaak Ming Lau (劉擇明) & Hilário de Sousa (2022), *"The Influence of Orthographic Repertoire on Written Cantonese across Different Jurisdictions"*, 35th Paris Meeting on East Asian Linguistics (`JLAO35`), Workshop on "East Asian Writing Systems in Contact", CRLAO, EHESS, Paris (7–9 July 2022).
 
 ---
 

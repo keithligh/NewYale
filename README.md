@@ -174,7 +174,7 @@
 | **對應引擎** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（內建為 `新耶魯`，亦可於通用 `.cin` 碼表自行匯入） |
 | **編碼與指令** | UTF-8（無 BOM）、LF（`\n`）、`%selkey 1234567890`、`%auto_compose true`、`%max_keystroke 12`、`%keyname` 嚴格限定 `a..z`（無數字鍵衝突或 `%endkey`） |
 | **收字與鍵數** | `2,488` 個獨立拼鍵 · `27,050` 個不重複單字（含常見 HKSCS 第二平面漢字及多音節單字合文）· `179,651` 項鍵字對應 · 最長拼鍵 `9` 字母 |
-| **檔案大小與 SHA-256** | `1,565,885` 位元組（`~1.49 MiB`）· `d34777cfd60d0b83ee0c385420c54c74d6db1da0f556a0d9c9a9bdf9829477d1` |
+| **檔案大小與 SHA-256** | `1,566,004` 位元組（`~1.49 MiB`）· `96490cf63fdc0b373b754fbd6c2f7742d8b5972221b3bed51484ffe2b99e2b1a` |
 | **授權架構** | 建置程式、淨室轉換器與測試：**MIT** · 輸出 `NewYale.cin`：**MIT** 編纂架構 / **CC-BY-4.0** 改作素材 |
 
 </details>
