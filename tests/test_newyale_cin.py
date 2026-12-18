@@ -757,6 +757,87 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertIn(ch, vals, f"{ch} missing from Yale/HK key {key!r}")
                 self.assertLess(vals.index(ch), 10, f"Expected {ch} on Page 1 under {key!r}")
 
+    def test_historical_1888_sr_1947_meyer_wempe_and_ed_ccc_rules(self) -> None:
+        entries = self.parsed["entries"]
+
+        # 1. 1888 Standard Romanization & 1935/1947 Meyer-Wempe long `aa*` under voiceless stops/sibilants
+        for key, ch in (
+            ("paak", "百"), ("paak", "白"),
+            ("taai", "大"), ("taan", "單"),
+            ("kaai", "街"), ("kaan", "間"),
+            ("kwaan", "關"),
+            ("tsaam", "站"), ("chaam", "站"),
+            ("shaam", "三"), ("shaan", "山"),
+        ):
+            with self.subTest(long_aa_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from 1888 SR/MW key {key!r}")
+
+        # Negative precision guard: short [ɐ] words must not leak into long `aa*` keys
+        for key, forbidden_ch in (("paak", "北"), ("shaan", "新"), ("shaam", "心")):
+            with self.subTest(short_a_guard_key=key, char=forbidden_ch):
+                self.assertNotIn(
+                    forbidden_ch,
+                    entries.get(key, []),
+                    f"Short-[ɐ] char {forbidden_ch} leaked into long-aa key {key!r}",
+                )
+
+        # 2. Historical [ɔm]/[ɔp] -> modern [ɐm]/[ɐp] preserved on velar/glottal/zero initials (`-om`/`-op`)
+        for key, ch in (
+            ("hom", "磡"), ("hom", "堪"), ("hom", "含"),
+            ("hop", "合"),
+            ("kom", "柑"), ("kom", "甘"),
+            ("kop", "鴿"),
+            ("om", "庵"), ("op", "噏"),
+        ):
+            with self.subTest(om_op_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from historical key {key!r}")
+
+        # 3. 1888 SR & 1947 MW unspelt [j] (`i`, `iu`, `im`, `in`, `ip`, `it`, `ue`, `uen`, `uet`) & pre-1960 `un`
+        for key, ch in (
+            ("i", "衣"), ("i", "醫"), ("i", "意"),
+            ("iu", "姚"), ("iu", "要"),
+            ("im", "嚴"), ("in", "賢"), ("ip", "葉"), ("it", "熱"),
+            ("ue", "余"), ("uen", "袁"), ("uet", "月"),
+            ("un", "元"), ("un", "袁"),
+        ):
+            with self.subTest(unspelt_j_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from unspelt-j key {key!r}")
+
+        # 4. 1888 SR & 1947 MW unspelt [w] (`oo`, `ooi`, `oon`, `oot`)
+        for key, ch in (
+            ("oo", "胡"), ("ooi", "會"), ("oon", "碗"), ("oon", "換"), ("oot", "活"),
+        ):
+            with self.subTest(unspelt_w_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from unspelt-w key {key!r}")
+
+        # 5. 1935/1947 Meyer-Wempe `oeh` & Sidney Lau `euh` for [œː]
+        for key, ch in (
+            ("hoeh", "靴"), ("koeh", "鋸"), ("toeh", "朵"),
+            ("heuh", "靴"), ("geuh", "鋸"), ("deuh", "朵"),
+        ):
+            with self.subTest(oe_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from [œː] key {key!r}")
+
+        # 6. Mid-20th-century HK code-book & place/personal-name [ɐ] -> `-un/-ut`, `-en`, `-eng`
+        for key, ch in (
+            ("sun", "新"), ("shun", "新"),
+            ("chun", "陳"), ("chun", "真"), ("tsun", "真"),
+            ("mun", "民"), ("wun", "雲"),
+            ("bun", "濱"), ("pun", "賓"),
+            ("kwun", "君"),
+            ("kut", "吉"), ("put", "畢"),
+            ("shut", "實"), ("sut", "實"), ("yut", "日"),
+            ("heng", "恆"), ("heng", "恒"), ("heng", "杏"),
+            ("sen", "晨"), ("teng", "鄧"),
+        ):
+            with self.subTest(hk_short_a_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from HK [ɐ] key {key!r}")
+
+        # 7. HKID English-orthography codas (`-ik -> -ick`, `-e -> -eah`)
+        for key, ch in (("yick", "益"), ("yick", "易"), ("cheah", "謝")):
+            with self.subTest(hk_coda_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from HK coda key {key!r}")
+
 
 if __name__ == "__main__":
     unittest.main()

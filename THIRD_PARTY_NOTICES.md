@@ -4,9 +4,18 @@ NewYale (`新耶魯`) is created by **Keith Li**, follow me on [LinkedIn](https:
 
 Consistent with `keithligh/KeyKeyWin`'s `THIRD_PARTY_NOTICES.md`, this repository enforces a **strict permissive-only license firewall**. Every upstream corpus input is a plain-text dataset pinned by exact 40-character Git commit SHA and verified by 64-character SHA-256 digest before ingestion. All Cantonese romanisation mappings in `NewYale.cin` are synthesized clean-room from standard phonological rules. Although the upstream datasets annotate Cantonese readings in Jyutping, Jyutping serves solely as the internal phonological pivot: in `NewYale.cin`, literal LSHK Jyutping input keys are placed in the lowest-priority tier behind Cantonese Yale, Sidney Lau, traditional Hong Kong / English-style habits, EduHK/ILE, and Guangdong spellings because far fewer people practically use strict Jyutping for everyday typing.
 
-### Historical Linguistic Lineage & Clean-Room Romanisation Rules
+### Historical Linguistic Lineage, Original Research & Clean-Room Romanisation Rules
 
-Traditional Hong Kong personal-name, surname, and place-name spellings in `NewYale.cin` credit **19th-century British Cantonese romanization** (*Standard Romanization* of 1888 and *Meyer–Wempe* of 1947), alongside Cantonese Yale, Sidney Lau, EduHK/ILE, and everyday Hong Kong English-style spelling habits. Every romanisation mapping in `build_newyale_cin.py` (`jyutping_to_hk_habitual_keys()` and sibling converters) was written **clean-room** from public-domain phonological sound-correspondence rules applied to the two SHA-256-pinned pronunciation datasets below—no external romanisation tables, ID/name lists, or third-party `.cin` files were copied, scraped, or consulted.
+Reconciling Hong Kong's two historical missionary romanisation branches—the Continental-vowel diacritic-stripped branch (*Eitel* 1877; *Dyer Ball* 1883/1888) and the English-digraph branch (*1888 Standard Romanization* / *Chalmers* 1859–1870; *Meyer–Wempe* 1935/1947)—together with mid-20th-century Hong Kong personal/place-name vowel shifts (`-om/-op`, `-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`, unspelt `j-`/`w-`) and the 4-tier ranking architecture in `build_newyale_cin.py` is **original historical-phonological research and clean-room engineering by Keith Li (`Copyright (c) 2026 Keith Li`)**. Every romanisation mapping (`jyutping_to_hk_habitual_keys()`, `jyutping_to_sidney_lau_keys()`, and sibling converters) was written **100% clean-room** from uncopyrightable linguistic sound-correspondence rules applied solely to the two SHA-256-pinned pronunciation datasets below—no external romanisation tables, ID/name lists, or third-party `.cin` files were copied or imported.
+
+Scholarly & primary historical references consulted strictly for phonological methodology:
+- John Chalmers (1859/1870), *An English and Cantonese Pocket-Dictionary*, & the **1888 *Standard Romanization*** scheme (Roy T. Cowles, 1914, *A Pocket Dictionary of Cantonese*).
+- Ernst Johann Eitel (1877), *A Chinese Dictionary in the Cantonese Dialect*; James Dyer Ball (1883; 2nd ed. 1888), *Cantonese Made Easy*.
+- Bernard F. Meyer & Theodore F. Wempe (1935; 3rd ed. 1947), *The Student's Cantonese-English Dictionary*; Sidney Lau / 劉錫祥 (1977), *A Practical Cantonese-English Dictionary*.
+- Shin Kataoka (片岡新) & Cream Lee (李燕萍) (2008), *"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*, *Hong Kong Journal of Applied Linguistics* 11(1): 79–98.
+- Shin Kataoka (片岡新) (2014), *〈「香港政府粵語拼音」：一個亂中有序的系統〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 9–25, CUHK (plus CUHK missionary Cantonese monographs, 2022).
+- Cheng Siu-pong (鄭兆邦) (2014), *〈港澳兩地的政府粵語拼音〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 27–38, CUHK.
+- The Education University of Hong Kong (EduHK), Center for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
 
 ---
 

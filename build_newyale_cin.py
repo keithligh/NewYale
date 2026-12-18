@@ -20,7 +20,12 @@ romanisation habit:
   - Layer B (six orthogonal orthographic renderers):
       1. Cantonese Yale (toneless, explicit open-`aa`, low-register `-h` tones 4-6)
       2. Sidney Lau / HK broadcaster phonetic romanisation
-      3. Traditional Hong Kong / ID-name / place-name / English-style / Meyer-Wempe habits
+      3. Traditional Hong Kong personal/place-name & English-style habits (original
+         clean-room historical-phonological synthesis by Keith Li reconciling the
+         Continental-vowel Eitel 1877 / Dyer Ball 1883-1888 branch, the English-digraph
+         1888 Standard Romanization / Chalmers 1859-1870 / Cowles 1914 & Meyer-Wempe
+         1935/1947 branch, and mid-20th-century HK vowel correspondences documented by
+         Kataoka & Lee 2008, Kataoka 2014, and Cheng 2014)
       4. EduHK / ILE romanisation (non-academic-`j` keys)
       5. Guangdong / Pinyin-influenced Cantonese (gw/kw->gu/ku, c/s->q/x, -aau/-au->-ao)
       6. LSHK Jyutping & academic `j-` = /j/ spellings (accommodated last in a
@@ -28,8 +33,8 @@ romanisation habit:
   - Exact key-equivalence unification for configured sibling-key groups
     (`ngo`, `or`, `ngoh`, `ngor`, `oh`).
 
-Copyright (c) 2026 Keith Li — MIT License (see `LICENSE`).
-License (generator, phonological rules, and compilation): MIT License (see `LICENSE`).
+Copyright (c) 2026 Keith Li — MIT License (see `LICENSE`; applies to generator,
+original clean-room phonological rules, and compilation).
 Upstream data inputs (pinned by 40-hex Git commit SHA and verified by SHA-256):
   1. `yuetyam/jyutping` (`CC0-1.0`) — `jyutping.txt`
   2. `rime/rime-cantonese` (`CC-BY-4.0`, CanCLID) — `jyut6ping3.chars.dict.yaml`
@@ -512,7 +517,7 @@ def jyutping_to_sidney_lau_keys(base: str) -> list[tuple[str, float]]:
         "ui": [("ooi", 0.0), ("ui", 0.0)],
         "un": [("oon", 0.0), ("un", 0.0)],
         "ut": [("oot", 0.0), ("ut", 0.0)],
-        "oe": [("eu", 0.0)],
+        "oe": [("euh", 0.0), ("eu", 0.0)],
         "oeng": [("eung", 0.0)],
         "oek": [("euk", 0.0)],
         "eoi": [("ui", 0.0)],
@@ -528,6 +533,8 @@ def jyutping_to_sidney_lau_keys(base: str) -> list[tuple[str, float]]:
     results: dict[str, float] = {}
     for s_fin, off in s_fins:
         _merge_key_offset(results, f"{s_init}{s_fin}", off)
+    if init == "w" and fin in ("ui", "un", "ut"):
+        _merge_key_offset(results, f"oo{fin[1:]}", -0.25)
     return sorted(results.items())
 
 
@@ -611,7 +618,7 @@ def jyutping_to_guangdong_keys(base: str) -> list[tuple[str, float]]:
 
 
 def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
-    """Layer B (3): Traditional HK, personal/place-name, English-style, and Meyer-Wempe habits."""
+    """Layer B (3): Two-branch historical HK (Eitel/Dyer-Ball, 1888 SR, Meyer-Wempe) & English habits."""
     results: dict[str, float] = {}
     if base in ("m", "ng", "hm", "hng"):
         return [(base, 0.0)]
@@ -629,6 +636,7 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
     elif init == "j" and fin == "yun":
         _merge_key_offset(results, "yuen", 0.0)
         _merge_key_offset(results, "uen", -0.35)
+        _merge_key_offset(results, "un", -0.35)
     elif init == "j" and fin == "yut":
         _merge_key_offset(results, "yuet", 0.0)
         _merge_key_offset(results, "uet", -0.35)
@@ -636,6 +644,7 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
         _merge_key_offset(results, "wu", 0.0)
         _merge_key_offset(results, "woo", -0.35)
         _merge_key_offset(results, "u", -0.35)
+        _merge_key_offset(results, "oo", -0.35)
     else:
         if init == "b":
             hk_inits = [("p", 0.0)]
@@ -657,7 +666,7 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
             hk_inits = [("s", 0.0), ("sh", 0.0)]
         elif init == "j":
             hk_inits = [("y", 0.0)]
-            if fin in ("ip", "ik", "im", "in", "ing", "it"):
+            if fin in ("i", "iu", "ip", "ik", "im", "in", "ing", "it"):
                 hk_inits.append(("", -0.35))
         else:
             hk_inits = [(init, 0.0)]
@@ -666,22 +675,11 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
             hk_fins = [("a", 0.0)]
             if init in ("", "w"):
                 hk_fins.append(("ah", -0.35))
-        elif fin in ("aai", "ai"):
-            hk_fins = [("ai", 0.0)]
-        elif fin in ("aau", "au"):
-            hk_fins = [("au", 0.0)]
-        elif fin in ("aam", "am"):
-            hk_fins = [("am", 0.0)]
-        elif fin in ("aan", "an"):
-            hk_fins = [("an", 0.0)]
-        elif fin in ("aang", "ang"):
-            hk_fins = [("ang", 0.0)]
-        elif fin in ("aap", "ap"):
-            hk_fins = [("ap", 0.0)]
-        elif fin in ("aat", "at"):
-            hk_fins = [("at", 0.0)]
-        elif fin in ("aak", "ak"):
-            hk_fins = [("ak", 0.0)]
+        elif fin in ("aai", "aau", "aam", "aan", "aang", "aap", "aat", "aak"):
+            # Stripped Eitel/Dyer-Ball single-`a` (0.0) + 1888 SR / 1947 Meyer-Wempe long `aa` (-0.30).
+            hk_fins = [(fin[1:], 0.0), (fin, -0.30)]
+        elif fin in ("ai", "au", "am", "an", "ang", "ap", "at", "ak"):
+            hk_fins = [(fin, 0.0)]
         elif fin == "ei":
             hk_fins = [("ei", 0.0), ("i", 0.0), ("ee", -0.35)]
         elif fin == "o":
@@ -727,26 +725,41 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
             for hk_fin, fin_pen in hk_fins:
                 _merge_key_offset(results, f"{hk_init}{hk_fin}", init_pen + fin_pen)
 
+        # 1888 Standard Romanization & 1935/1947 Meyer-Wempe unspelt [w] before ooi/oon/oot.
+        if init == "w" and fin in ("ui", "un", "ut"):
+            _merge_key_offset(results, f"oo{fin[1:]}", -0.35)
+
     # Bounded everyday HK / surname / English-style / Meyer-Wempe spelling habits across
     # both traditional and voiced-stop (Yale/Sidney Lau) initial sets.
     habitual_final_variants: dict[str, tuple[tuple[str, float], ...]] = {
         "oi": (("oy", -0.25),),       # choy/tsoy 蔡, hoy 開, loy 來, joy 在
         "am": (("um", -0.25),),       # yum 任/飲, lum 林, gum/kum 金/咁, sum/shum 岑/心
         "ap": (("up", -0.30),),       # up 噏 (via Layer A ngap->ap), yup 入, lup 粒, gup/kup 急, sup 十
+        "an": (
+            ("un", -0.35),            # sun/shun 新, chun/tsun 陳/真, mun 民/文, wun 雲/尹, bun/pun 濱/賓, kwun 君/坤
+            ("en", -0.45),            # sen 晨 (mid-20th-century HK code book)
+        ),
+        "at": (("ut", -0.35),),       # kut 吉 (Kut Shing St), put 畢, shut/sut 實, yut 日
+        "ang": (("eng", -0.40),),     # heng 恆/恒/杏 (Heng On / Heng Fa Chuen), teng 鄧, tseng/cheng 曾
         "au": (("ow", -0.25),),       # yow 丘/邱, chow 周, kow 九, low 劉, how 侯, ow 歐/牛
         "ou": (("oo", -0.25),),       # soo 蘇, loo 盧, too/doo 杜/都, koo 高, moo 毛, oo 澳
         "o": (
             ("or", -0.25),            # or 柯/哦/屙 (plus 我/餓/鵝 via Layer A ng-<->∅- & equivalence)
             ("aw", -0.35),            # law 羅, haw 何, jaw 咗, gaw 哥, ngaw 我
         ),
+        "e": (("eah", -0.35),),       # cheah 謝
         "ei": (("ay", -0.30),),       # may 美, kay 琪, gay 基, fay 飛, lay 嚟, day 哋, way 偉
         "ai": (("ay", -0.30),),       # lay 嚟, tay 睇, way 偉, say 細, kay 啟
         "aai": (("ay", -0.30),),      # day 大, tay 太, gay 街, fay 快
+        "ik": (("ick", -0.35),),      # yick 益/易/奕, chick, shick, lick
         "iu": (
             ("ew", -0.30),            # yew 姚, chew 趙, jew 照, lew 廖, sew 蕭
             ("iew", -0.30),           # chiew 趙, liew 廖, siew 蕭
         ),
-        "oe": (("ur", -0.30),),       # hur 靴, gur 鋸, dur 朵
+        "oe": (
+            ("oeh", -0.25),           # hoeh 靴, koeh 鋸, toeh 朵 (1935/1947 Meyer-Wempe & HK code book)
+            ("ur", -0.30),            # hur 靴, gur 鋸, dur 朵
+        ),
         "oeng": (
             ("eong", -0.25),          # cheong 張/昌, leong 梁, yeong 楊, heong 香
             ("oeng", -0.25),          # choeng 張, tsoeng 將, shoeng 上, yoeng 楊, koeng 強
@@ -759,6 +772,17 @@ def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
         for h_init in _both_habitual_inits(init):
             for v_fin, v_off in variants:
                 _merge_key_offset(results, f"{h_init}{v_fin}", v_off)
+
+    # Historical 19th-century [ɔm]/[ɔp] -> modern [ɐm]/[ɐp] preserved on velar, glottal,
+    # and zero initials in 1888 Standard Romanization, 1935/1947 Meyer-Wempe, and Hong Kong
+    # names (Hung Hom 紅磡, Wo Hop Shek 和合石, surname Kom 甘/柑, Om 庵, Op 噏 via Layer A).
+    if init in ("", "g", "k", "h", "ng"):
+        if fin == "am":
+            for h_init in _both_habitual_inits(init):
+                _merge_key_offset(results, f"{h_init}om", -0.25)
+        elif fin == "ap":
+            for h_init in _both_habitual_inits(init):
+                _merge_key_offset(results, f"{h_init}op", -0.30)
 
     # Specific attested HKID / colloquial forms.
     if base in ("zi", "ci"):
@@ -1305,6 +1329,9 @@ def render_cin_bytes(
         "# License & Attribution Notice:",
         "#   - Generator, clean-room phonological rules, and compilation:",
         "#     Copyright (c) 2026 Keith Li (MIT License).",
+        "#     Original clean-room historical-phonological synthesis referencing Eitel (1877),",
+        "#     Dyer Ball (1888), 1888 Standard Romanization, Meyer-Wempe (1947), and CUHK/EduHK",
+        "#     scholarship (Kataoka & Lee 2008; Kataoka 2014; Cheng 2014); zero tables copied.",
         "#     (Downstream redistribution of NewYale.cin as Adapted Material remains",
         "#     subject to the CC-BY-4.0 attribution terms below.)",
         "#   - Baseline Hong Kong character hygiene constants adapted from keithligh/KeyKeyWin",
