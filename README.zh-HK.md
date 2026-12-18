@@ -1,4 +1,4 @@
-# <img src="docs/assets/logo.png" alt="新耶魯粵語輸入法" width="36" height="36" align="absmiddle" /> 新耶魯粵語碼表 (`NewYale.cin`)
+# <img src="docs/assets/logo.png" alt="新耶魯粵語輸入法" width="56" height="56" align="absmiddle" /> 新耶魯粵語碼表 (`NewYale.cin`)
 
 [![按 Star 支持專案](docs/assets/badge-star-zh.svg)](https://github.com/keithligh/NewYale)
 [![對應引擎: KeyKeyWin .cin](docs/assets/badge-sister-zh.svg)](https://github.com/keithligh/KeyKeyWin)
@@ -110,22 +110,25 @@
 | `?` / `*` | 組字期間可使用 KeyKeyWin 萬用字元查詢不確定的字母 |
 | `Ctrl + \` | 於 `新耶魯` 與其他已啟用的 KeyKeyWin 輸入法之間快速切換 |
 
+### 為何必須配合 KeyKeyWin（而非系統內建靜態碼表載入器）？
+
+- **多習慣碼表必須搭配動態詞頻學習：** 由於 `NewYale.cin` 刻意把重疊的香港拼法習慣匯聚於同一組純英文字母鍵（如 `kwan`、`pak`、`chi`、`chun`），系統內建的靜態 `.cin` 載入器（例如 macOS 內建匯入或 Windows Table Text Service）無法記住個人選字偏好。配合 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 的本機離線 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），你常用的候選字會自動升上第 1 位。
+- **零數字鍵衝突與即時組字：** KeyKeyWin 原生完整支援 `%auto_compose true`、`%selkey 1234567890` 與純 `a..z` `%keyname`，毋須聲調數字或 `%endkey` 變通設定。
+
 ---
 
 ## 雙層音韻合成與四層零交錯排序
 
 ```mermaid
 flowchart LR
-  S["SHA-256 鎖定寬鬆語料 (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::src --> H["香港字頻衛生與口語讀音保護"]:::proc
-  H --> LA["Layer A：單步口語懶音 (聲母與韻尾)"]:::proc
-  LA --> LB["Layer B：六大獨立轉寫器 (耶魯 · 劉錫祥 · 1888–1947 港式 · 教院 · 廣東 · 粵拼)"]:::proc
-  LB --> T["四層零交錯排序 (Tier 0 港式/耶魯 -> Tier 1 粵拼 -> Tier 2/3 罕見字)"]:::tier
+  S["SHA-256 鎖定寬鬆語料 (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::step --> H["香港字頻衛生與口語讀音保護"]:::step
+  H --> LA["Layer A：單步口語懶音 (聲母與韻尾)"]:::step
+  LA --> LB["Layer B：六大獨立轉寫器 (耶魯 · 劉錫祥 · 1888–1947 港式 · 教院 · 廣東 · 粵拼)"]:::step
+  LB --> T["四層零交錯排序 (Tier 0 港式/耶魯 -> Tier 1 粵拼 -> Tier 2/3 罕見字)"]:::step
   T --> OUT["NewYale.cin (2,380 鍵 · 27,050 字 · 170,973 組配對)"]:::out
 
-  classDef src fill:#EFF6FF,stroke:#0088FF,stroke-width:1.5px,color:#0F172A;
-  classDef proc fill:#ECFDF5,stroke:#00B87C,stroke-width:1.5px,color:#0F172A;
-  classDef tier fill:#FFF7ED,stroke:#FF5A36,stroke-width:1.5px,color:#0F172A;
-  classDef out fill:#FEF9C3,stroke:#FFB800,stroke-width:2px,color:#111827;
+  classDef step fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#111827;
+  classDef out fill:#F0FDF4,stroke:#15803D,stroke-width:2px,color:#111827;
 ```
 
 `build_newyale_cin.py` 摒棄零散硬編碼字詞補丁或無節制笛卡兒乘積，透過確定性音韻合成管線將總配對數穩健控制在 KeyKeyWin `250,000` 上限之內（現為 `170,973` 組）。

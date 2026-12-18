@@ -1,21 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="162" height="20" viewBox="0 0 162 20" role="img" aria-label="releases: watch updates">
   <title>releases: watch updates</title>
-  <linearGradient id="s" x2="0" y2="100%">
-    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
-    <stop offset="1" stop-opacity=".08"/>
-  </linearGradient>
   <clipPath id="r">
     <rect width="162" height="20" rx="3" fill="#fff"/>
   </clipPath>
   <g clip-path="url(#r)">
-    <rect width="64" height="20" fill="#1e293b"/>
-    <rect x="64" width="98" height="20" fill="#0088ff"/>
-    <rect width="162" height="20" fill="url(#s)"/>
+    <rect width="64" height="20" fill="#24292f"/>
+    <rect x="64" width="98" height="20" fill="#2563eb"/>
   </g>
   <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text aria-hidden="true" x="32" y="15" fill="#010101" fill-opacity=".25">releases</text>
     <text x="32" y="14">releases</text>
-    <text aria-hidden="true" x="113" y="15" fill="#010101" fill-opacity=".25">watch updates</text>
     <text x="113" y="14">watch updates</text>
   </g>
 </svg>

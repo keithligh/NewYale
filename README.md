@@ -1,4 +1,4 @@
-# <img src="docs/assets/logo.png" alt="NewYale Cantonese IME" width="36" height="36" align="absmiddle" /> NewYale Cantonese (`新耶魯`)
+# <img src="docs/assets/logo.png" alt="NewYale Cantonese IME" width="56" height="56" align="absmiddle" /> NewYale Cantonese (`新耶魯`)
 
 [![Star on GitHub](docs/assets/badge-star-en.svg)](https://github.com/keithligh/NewYale)
 [![Engine: KeyKeyWin .cin](docs/assets/badge-sister-en.svg)](https://github.com/keithligh/KeyKeyWin)
@@ -110,22 +110,25 @@ To load the latest `NewYale.cin` from this repository as a custom table in KeyKe
 | `?` / `*` | KeyKeyWin wildcards available while composing to match uncertain letters |
 | `Ctrl + \` | Cycle between `新耶魯` and your other enabled KeyKeyWin input methods |
 
+### Why KeyKeyWin (and Not Static OS Table Loaders)?
+
+- **Dynamic frequency learning is essential for multi-habit typing:** Because `NewYale.cin` intentionally merges overlapping Hong Kong spelling conventions into shared plain-`a..z` keys (`kwan`, `pak`, `chi`, `chun`), a static table loader (such as macOS built-in `.cin` import or Windows Table Text Service) always keeps the same fixed candidate order. **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** tracks your personal selections in a local offline SQLite WAL database (`use_dynamic_frequency = true`) so the exact characters you choose automatically promote to `#1`.
+- **Zero digit conflicts & clean live composition:** KeyKeyWin natively honors `%auto_compose true`, `%selkey 1234567890`, and pure `a..z` `%keyname` without requiring tone numbers or `%endkey` workarounds.
+
 ---
 
 ## Phonological Synthesis & 4-Tier Ranking Design
 
 ```mermaid
 flowchart LR
-  S["Pinned Permissive Corpora (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::src --> H["HK Hygiene & Colloquial Protection"]:::proc
-  H --> LA["Layer A: 1-Hop Spoken 懶音 (Initial & Coda)"]:::proc
-  LA --> LB["Layer B: 6 Orthographic Renderers (Yale · Sidney Lau · HK 1888–1947 · EduHK · Guangdong · Jyutping)"]:::proc
-  LB --> T["4-Tier Zero-Interleaving Sort (Tier 0 HK/Yale -> Tier 1 Jyutping -> Tier 2/3 Rare)"]:::tier
+  S["Pinned Permissive Corpora (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::step --> H["HK Hygiene & Colloquial Protection"]:::step
+  H --> LA["Layer A: 1-Hop Spoken 懶音 (Initial & Coda)"]:::step
+  LA --> LB["Layer B: 6 Orthographic Renderers (Yale · Sidney Lau · HK 1888–1947 · EduHK · Guangdong · Jyutping)"]:::step
+  LB --> T["4-Tier Zero-Interleaving Sort (Tier 0 HK/Yale -> Tier 1 Jyutping -> Tier 2/3 Rare)"]:::step
   T --> OUT["NewYale.cin (2,380 keys · 27,050 chars · 170,973 pairs)"]:::out
 
-  classDef src fill:#EFF6FF,stroke:#0088FF,stroke-width:1.5px,color:#0F172A;
-  classDef proc fill:#ECFDF5,stroke:#00B87C,stroke-width:1.5px,color:#0F172A;
-  classDef tier fill:#FFF7ED,stroke:#FF5A36,stroke-width:1.5px,color:#0F172A;
-  classDef out fill:#FEF9C3,stroke:#FFB800,stroke-width:2px,color:#111827;
+  classDef step fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#111827;
+  classDef out fill:#F0FDF4,stroke:#15803D,stroke-width:2px,color:#111827;
 ```
 
 Rather than maintaining ad-hoc word overrides or multiplying every variation together, `build_newyale_cin.py` runs a deterministic synthesis pipeline that keeps total table size comfortably under KeyKeyWin's `250,000`-pair budget (`170,973` pairs).

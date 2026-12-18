@@ -1,21 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="110" height="20" viewBox="0 0 110 20" role="img" aria-label="docs: 繁體中文">
   <title>docs: 繁體中文</title>
-  <linearGradient id="s" x2="0" y2="100%">
-    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
-    <stop offset="1" stop-opacity=".08"/>
-  </linearGradient>
   <clipPath id="r">
     <rect width="110" height="20" rx="3" fill="#fff"/>
   </clipPath>
   <g clip-path="url(#r)">
-    <rect width="42" height="20" fill="#1e293b"/>
-    <rect x="42" width="68" height="20" fill="#ff5a36"/>
-    <rect width="110" height="20" fill="url(#s)"/>
+    <rect width="42" height="20" fill="#24292f"/>
+    <rect x="42" width="68" height="20" fill="#1d4ed8"/>
   </g>
   <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text aria-hidden="true" x="21" y="15" fill="#010101" fill-opacity=".25">docs</text>
     <text x="21" y="14">docs</text>
-    <text aria-hidden="true" x="76" y="15" fill="#010101" fill-opacity=".25">繁體中文</text>
     <text x="76" y="14">繁體中文</text>
   </g>
 </svg>

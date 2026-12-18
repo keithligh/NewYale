@@ -73,8 +73,17 @@ MD_ANCHOR_RE = re.compile(r"\]\(#([^)]+)\)")
 
 def inspect_png_rgba(
     raw_bytes: bytes,
-) -> tuple[int, int, int, dict[tuple[int, int], int], tuple[int, int, int, int]]:
-    """Pure-stdlib PNG IHDR/IDAT RGBA decoder checking dimensions, corner alpha, and top-field RGB."""
+) -> tuple[
+    int,
+    int,
+    int,
+    dict[tuple[int, int], int],
+    dict[tuple[int, int], tuple[int, int, int, int]],
+    tuple[int, int, int, int],
+    int,
+    int,
+]:
+    """Pure-stdlib PNG IHDR/IDAT RGBA decoder checking dimensions, corners, mid-edges, top field, Jade accent, and tonal richness."""
     if not raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
         raise AssertionError("Invalid PNG signature")
     pos = 8
@@ -149,9 +158,27 @@ def inspect_png_rgba(
         (width - 1, height - 1): rows[height - 1][(width - 1) * 4 + 3],
     }
     sample_x = width // 2
-    sample_y = min(20, height - 1)
-    top_sample = tuple(rows[sample_y][sample_x * 4 : sample_x * 4 + 4])
-    return width, height, color_type, corners, top_sample
+    sample_y = height // 2
+    mid_edges = {
+        (sample_x, 4): tuple(rows[4][sample_x * 4 : sample_x * 4 + 4]),
+        (sample_x, height - 5): tuple(rows[height - 5][sample_x * 4 : sample_x * 4 + 4]),
+        (4, sample_y): tuple(rows[sample_y][4 * 4 : 4 * 4 + 4]),
+        (width - 5, sample_y): tuple(rows[sample_y][(width - 5) * 4 : (width - 5) * 4 + 4]),
+    }
+    top_y = min(20, height - 1)
+    top_sample = tuple(rows[top_y][sample_x * 4 : sample_x * 4 + 4])
+
+    jade_pixels = 0
+    distinct_opaque_rgb: set[tuple[int, int, int]] = set()
+    for row in rows:
+        for offset in range(0, stride, 4):
+            r, g, b, a = row[offset], row[offset + 1], row[offset + 2], row[offset + 3]
+            if a == 255:
+                distinct_opaque_rgb.add((r, g, b))
+                if g >= 130 and (g - r) > 35 and g >= (b - 15):
+                    jade_pixels += 1
+
+    return width, height, color_type, corners, mid_edges, top_sample, jade_pixels, len(distinct_opaque_rgb)
 
 
 def github_heading_slugs(markdown_text: str) -> set[str]:
@@ -1065,10 +1092,15 @@ class TestNewYaleCin(unittest.TestCase):
                             f"Left-border blockquote/accent-bar line found in {label}:{lineno}: {raw_line!r}",
                         )
 
-                # Native styled Mermaid flowchart (explicit bright classDef colors for Light & Dark legibility)
+                # Native styled Mermaid flowchart (calm classic paper-and-ink, zero neon/orange rainbow slop)
                 self.assertIn("```mermaid\nflowchart LR\n", text, f"Missing native Mermaid flowchart in {label}")
-                self.assertIn("classDef src ", text, f"Missing explicit vibrant Mermaid classDef in {label}")
-                self.assertIn("classDef out ", text, f"Missing explicit vibrant Mermaid output classDef in {label}")
+                self.assertIn("classDef step ", text, f"Missing classic step Mermaid classDef in {label}")
+                self.assertIn("classDef out ", text, f"Missing classic out Mermaid classDef in {label}")
+                for bad_hex in (
+                    "#ff5a36", "#ff4d38", "#ff6b2b", "#ff5639", "#ffb800", "#f59e0b", "#f97316", "#fff7ed", "#fef9c3",
+                    "#0066ff", "#00b8ff", "#00b87c", "#0ea5e9", "#e11d48",
+                ):
+                    self.assertNotIn(bad_hex, text_low, f"Disliked orange/neon hex {bad_hex} found in {label}")
 
                 # Zero external badge hosts (local self-contained flat Shields SVGs for private repo safety)
                 for external_host in ("shields.io", "badgen.net"):
@@ -1133,23 +1165,50 @@ class TestNewYaleCin(unittest.TestCase):
             f"orphans={sorted(disk_rel - referenced_assets)}, missing={sorted(referenced_assets - disk_rel)}",
         )
 
-        # Validate vibrant barless logo.png (256x256 RGBA PNG, transparent outer corners, bright warm coral field)
+        # Validate tactile multi-tonal Sapphire-Cobalt + Jade-Emerald Spacebar logo.png (256x256 RGBA, transparent corners)
         logo_path = ASSETS_DIR / "logo.png"
         self.assertTrue(logo_path.is_file(), "Missing docs/assets/logo.png")
-        w, h, color_type, corner_alphas, top_rgba = inspect_png_rgba(logo_path.read_bytes())
+        (
+            w,
+            h,
+            color_type,
+            corner_alphas,
+            mid_edges,
+            top_rgba,
+            jade_pixels,
+            distinct_opaque_rgb,
+        ) = inspect_png_rgba(logo_path.read_bytes())
         self.assertEqual((w, h, color_type), (256, 256, 6))
         for corner, alpha in corner_alphas.items():
             self.assertEqual(alpha, 0, f"Expected transparent outer corner at {corner} in logo.png, got alpha={alpha}")
+        for pt, rgba in mid_edges.items():
+            er, eg, eb, ea = rgba
+            self.assertEqual(ea, 255, f"Expected opaque sapphire mid-edge at {pt} in logo.png, got {rgba}")
+            self.assertGreaterEqual(eb, 150, f"Expected blue mid-edge (zero white halo) at {pt} in logo.png, got {rgba}")
+            self.assertGreaterEqual(eb - er, 100, f"Expected blue-dominant mid-edge at {pt} in logo.png, got {rgba}")
         top_r, top_g, top_b, top_a = top_rgba
-        self.assertEqual(top_a, 255, f"Expected opaque top coral field in logo.png, got alpha={top_a}")
-        self.assertGreaterEqual(top_r, 210, f"Expected vibrant warm coral red channel (>=210) in logo.png, got {top_rgba}")
-        self.assertGreaterEqual(top_r - top_b, 100, f"Expected vibrant coral hue (not dull navy/gray) in logo.png, got {top_rgba}")
+        self.assertEqual(top_a, 255, f"Expected opaque Sapphire-Cobalt top field in logo.png, got {top_rgba}")
+        self.assertGreaterEqual(top_b, 175, f"Expected vibrant Sapphire-Cobalt B>=175 in logo.png, got {top_rgba}")
+        self.assertLessEqual(top_r, 80, f"Expected zero orange/purple R<=80 in logo.png, got {top_rgba}")
+        self.assertGreaterEqual(top_b - top_r, 115, f"Expected vivid blue dominance (B-R>=115) in logo.png, got {top_rgba}")
+        self.assertGreaterEqual(
+            jade_pixels,
+            50,
+            f"Expected multi-tonal Jade-Emerald Spacebar pixels (>=50) in logo.png, got {jade_pixels}",
+        )
+        self.assertGreaterEqual(
+            distinct_opaque_rgb,
+            100,
+            f"Expected tactile studio shading (>=100 distinct opaque RGB tones, not 1995 2-color flat) in logo.png, got {distinct_opaque_rgb}",
+        )
 
-        # Validate all 17 vibrant 20px flat GitHub SVG badges (zero dull/depressive gray/teal & zero KeyKeyWin purple)
+        # Validate all 17 pure flat matte 20px classic GitHub SVG badges (zero gradients, zero neon/orange/dull/purple)
         svg_ns = "{http://www.w3.org/2000/svg}"
         forbidden_palette = (
-            "#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6",  # KeyKeyWin purple
-            "#555555", '"#555"', "#0d3b66", "#0e7490", "#d97706",   # Dull/nerdy depressive colors
+            "#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6",                                  # KeyKeyWin purple
+            "#555555", '"#555"', "#0d3b66", "#0e7490", "#d97706",                                   # Dull/nerdy colors
+            "#ff5a36", "#ff4d38", "#ff6b2b", "#ff5639", "#ffb800", "#f59e0b", "#f97316", "#ea580c", # Orange/amber
+            "#0066ff", "#00b8ff", "#00b87c", "#0ea5e9", "#e11d48",                                  # Neon/cyber 2020s
         )
         disk_svgs = sorted(ASSETS_DIR.glob("*.svg"))
         self.assertEqual(len(disk_svgs), 17, f"Expected 17 flat badge SVGs, found {len(disk_svgs)}")
@@ -1159,8 +1218,9 @@ class TestNewYaleCin(unittest.TestCase):
             svg_text = svg_path.read_text(encoding="utf-8")
             svg_low = svg_text.lower()
             with self.subTest(svg=svg_path.name):
+                self.assertNotIn("<lineargradient", svg_low, f"2020s/gloss <linearGradient> found in {svg_path.name}")
                 for bad_hex in forbidden_palette:
-                    self.assertNotIn(bad_hex, svg_low, f"Forbidden dull/cloned color {bad_hex} found in {svg_path.name}")
+                    self.assertNotIn(bad_hex, svg_low, f"Forbidden dull/orange/neon/cloned color {bad_hex} found in {svg_path.name}")
                 self.assertNotIn("· ed", svg_low, f"Undefined 'ED' jargon leaked in {svg_path.name}")
 
                 root = ET.fromstring(svg_text)
@@ -1176,33 +1236,28 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
                 self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
 
-                # Verify crisp two-segment badge geometry (#1e293b ink left segment + vibrant right segment)
+                # Verify pure flat matte two-segment badge geometry (#24292f classic charcoal left + classic right)
                 clip_group = root.find(f"{svg_ns}g[@clip-path]")
                 self.assertIsNotNone(clip_group, f"Missing clipped background group in {svg_path.name}")
                 bg_rects = clip_group.findall(f"{svg_ns}rect")
-                self.assertGreaterEqual(len(bg_rects), 2, f"Expected >= 2 background rects in {svg_path.name}")
+                self.assertEqual(len(bg_rects), 2, f"Expected exactly 2 flat background rects in {svg_path.name}")
                 self.assertEqual(
                     bg_rects[0].attrib.get("fill", "").lower(),
-                    "#1e293b",
-                    f"Expected crisp #1e293b left segment in {svg_path.name}",
+                    "#24292f",
+                    f"Expected classic flat #24292f left segment in {svg_path.name}",
                 )
                 left_w = float(bg_rects[0].attrib["width"])
                 right_w = float(bg_rects[1].attrib["width"])
                 self.assertAlmostEqual(left_w + right_w, total_w, places=1)
 
-                # Verify text labels (2 foreground texts, or 4 with subtle shadow pairs) and generous width margins
+                # Verify exactly 2 clean <text> nodes (zero drop-shadow blur) and generous horizontal margins
                 all_texts = [
                     (t.text or "").strip()
                     for t in root.findall(f".//{svg_ns}text")
                     if (t.text or "").strip()
                 ]
-                self.assertIn(len(all_texts), (2, 4), f"Expected 2 or 4 <text> nodes in {svg_path.name}")
-                if len(all_texts) == 4:
-                    self.assertEqual(all_texts[0], all_texts[1], f"Left shadow/fg text mismatch in {svg_path.name}")
-                    self.assertEqual(all_texts[2], all_texts[3], f"Right shadow/fg text mismatch in {svg_path.name}")
-                    left_label, right_label = all_texts[1], all_texts[3]
-                else:
-                    left_label, right_label = all_texts[0], all_texts[1]
+                self.assertEqual(len(all_texts), 2, f"Expected 2 clean flat <text> nodes in {svg_path.name}")
+                left_label, right_label = all_texts[0], all_texts[1]
                 for seg_label, seg_w in ((left_label, left_w), (right_label, right_w)):
                     estimated_w = sum(
                         11.5 if ord(ch) > 0x2E80 else (7.1 if ch.isupper() else 5.9)
