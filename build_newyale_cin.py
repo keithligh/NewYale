@@ -13,14 +13,15 @@ romanisation habit:
       * Bidirectional initial mergers (m<->ng, n<->l, ng<->∅ on a/o/e, gw<->g and
         kw<->k before o) rendered across all Layer B schemes.
       * Bidirectional coda mergers (-ng<->-n, -k<->-t) rendered across primary
-        (offset 0.0) Layer B keys.
+        non-Jyutping (offset 0.0) Layer B keys.
   - Layer B (six orthogonal orthographic renderers):
       1. Cantonese Yale (toneless, explicit open-`aa`, low-register `-h` tones 4-6)
-      2. LSHK Jyutping (exact toneless Jyutping bases)
-      3. Sidney Lau / HK broadcaster phonetic romanisation
-      4. EduHK / ILE romanisation
+      2. Sidney Lau / HK broadcaster phonetic romanisation
+      3. Traditional Hong Kong / ID-name / place-name / English-style / Meyer-Wempe habits
+      4. EduHK / ILE romanisation (non-academic-`j` keys)
       5. Guangdong / Pinyin-influenced Cantonese (gw/kw->gu/ku, c/s->q/x, -aau/-au->-ao)
-      6. Traditional Hong Kong / ID-name / place-name / English-style / Meyer-Wempe habits
+      6. LSHK Jyutping & academic `j-` = /j/ spellings (accommodated last in a
+         dedicated lowest-priority tier behind all other schemes and 1-hop `懶音`)
   - Exact key-equivalence unification for configured sibling-key groups
     (`ngo`, `or`, `ngoh`, `ngor`, `oh`).
 
@@ -53,6 +54,14 @@ MAX_KEYSTROKE = 12
 MAX_LIGATURE_KEYS = 24
 SPOKEN_INITIAL_OFFSET = -0.60
 SPOKEN_CODA_OFFSET = -0.85
+# Explicit 4-tier candidate ranking (`0 < 1 < 2 < 3`, lower tier wins; higher raw score wins
+# within each tier) so non-Jyutping BMP/HKSCS entries strictly precede Jyutping-only / academic-`j`
+# BMP/HKSCS entries, and non-Jyutping rare-plane entries strictly precede Jyutping-only rare-plane
+# entries, with zero float compression, zero upward promotion, and zero interleaving.
+TIER_NON_JYUTPING_BMP = 0
+TIER_JYUTPING_BMP = 1
+TIER_NON_JYUTPING_RARE = 2
+TIER_JYUTPING_RARE = 3
 
 CODA_MERGER_MAP: dict[str, str] = {
     "aang": "aan", "aan": "aang",
@@ -460,12 +469,12 @@ def jyutping_to_yale_keys(base: str, tone: int) -> list[tuple[str, float]]:
 
 
 def jyutping_to_lshk_keys(base: str) -> list[tuple[str, float]]:
-    """Layer B (2): LSHK Jyutping (exact toneless base)."""
+    """Layer B (6, last): LSHK Jyutping (exact toneless base, routed to last-place tier)."""
     return [(base, 0.0)]
 
 
 def jyutping_to_sidney_lau_keys(base: str) -> list[tuple[str, float]]:
-    """Layer B (3): Sidney Lau / Hong Kong broadcaster phonetic romanisation."""
+    """Layer B (2): Sidney Lau / Hong Kong broadcaster phonetic romanisation."""
     if base in ("m", "ng", "hm", "hng"):
         return [(base, 0.0)]
 
@@ -519,7 +528,7 @@ def jyutping_to_sidney_lau_keys(base: str) -> list[tuple[str, float]]:
 
 
 def jyutping_to_eduhk_keys(base: str) -> list[tuple[str, float]]:
-    """Layer B (4): EduHK / ILE romanisation."""
+    """Layer B (4): EduHK / ILE romanisation (non-academic-j keys; academic j- = /j/ routed last)."""
     if base in ("m", "ng", "hm", "hng"):
         return [(base, -0.15)]
 
@@ -528,12 +537,14 @@ def jyutping_to_eduhk_keys(base: str) -> list[tuple[str, float]]:
         raise ValueError(f"Unrecognized Jyutping base: {base!r}")
     init, fin = parts
 
-    if init == "j" and fin == "yu":
-        return [("jy", -0.15), ("jyue", -0.15), ("y", -0.25)]
-    if init == "j" and fin == "yun":
-        return [("jyn", -0.15), ("jyuen", -0.15), ("yn", -0.25)]
-    if init == "j" and fin == "yut":
-        return [("jyt", -0.15), ("jyuet", -0.15), ("yt", -0.25)]
+    if init == "j":
+        if fin == "yu":
+            return [("y", -0.25)]
+        if fin == "yun":
+            return [("yn", -0.25)]
+        if fin == "yut":
+            return [("yt", -0.25)]
+        return []
 
     if init == "z":
         e_init = "dz"
@@ -596,7 +607,7 @@ def jyutping_to_guangdong_keys(base: str) -> list[tuple[str, float]]:
 
 
 def jyutping_to_hk_habitual_keys(base: str) -> list[tuple[str, float]]:
-    """Layer B (6): Traditional HK, personal/place-name, English-style, and Meyer-Wempe habits."""
+    """Layer B (3): Traditional HK, personal/place-name, English-style, and Meyer-Wempe habits."""
     results: dict[str, float] = {}
     if base in ("m", "ng", "hm", "hng"):
         return [(base, 0.0)]
@@ -823,8 +834,7 @@ def expand_spoken_coda_bases(base: str) -> list[str]:
 def _render_tone_invariant_layer_b(base: str) -> list[tuple[str, float]]:
     merged: dict[str, float] = {}
     for cin_key, off in (
-        jyutping_to_lshk_keys(base)
-        + jyutping_to_sidney_lau_keys(base)
+        jyutping_to_sidney_lau_keys(base)
         + jyutping_to_eduhk_keys(base)
         + jyutping_to_guangdong_keys(base)
         + jyutping_to_hk_habitual_keys(base)
@@ -834,15 +844,57 @@ def _render_tone_invariant_layer_b(base: str) -> list[tuple[str, float]]:
     return sorted(merged.items())
 
 
+def _render_jyutping_last_keys(base: str) -> list[tuple[str, float]]:
+    """Collects LSHK Jyutping and EduHK academic j- = /j/ keys routed to the last-place tier."""
+    merged: dict[str, float] = {}
+    for cin_key, off in jyutping_to_lshk_keys(base):
+        if len(cin_key) <= MAX_KEYSTROKE:
+            _merge_key_offset(merged, cin_key, off)
+    if base == "jyu":
+        _merge_key_offset(merged, "jy", -0.15)
+        _merge_key_offset(merged, "jyue", -0.15)
+    elif base == "jyun":
+        _merge_key_offset(merged, "jyn", -0.15)
+        _merge_key_offset(merged, "jyuen", -0.15)
+    elif base == "jyut":
+        _merge_key_offset(merged, "jyt", -0.15)
+        _merge_key_offset(merged, "jyuet", -0.15)
+    return sorted(merged.items())
+
+
+def _candidate_tier(ch: str, is_jyutping_last: bool) -> int:
+    """Assigns the explicit 4-tier priority bucket (0 < 1 < 2 < 3) for `(ch, scheme_class)`."""
+    if is_rare_cjk_plane(ch) and ch not in COMMON_HK_HKSCS_CHARS:
+        return TIER_JYUTPING_RARE if is_jyutping_last else TIER_NON_JYUTPING_RARE
+    return TIER_JYUTPING_BMP if is_jyutping_last else TIER_NON_JYUTPING_BMP
+
+
+def _is_better_rank(lhs: tuple[int, float], rhs: tuple[int, float]) -> bool:
+    """Returns True when `(tier, score)` `lhs` strictly outranks `rhs`."""
+    if lhs[0] != rhs[0]:
+        return lhs[0] < rhs[0]
+    return lhs[1] > rhs[1]
+
+
+def _merge_bucket_candidate(
+    bucket: dict[str, tuple[int, float]],
+    ch: str,
+    tier: int,
+    score: float,
+) -> None:
+    cand = (tier, score)
+    prev = bucket.get(ch)
+    if prev is None or _is_better_rank(cand, prev):
+        bucket[ch] = cand
+
+
 def _render_primary_layer_b(base: str) -> list[str]:
     # Yale's `off == 0.0` key is tone-invariant (low-register `-h` carries `-0.35`).
+    # Excludes LSHK Jyutping so Layer A coda mergers expand only across primary non-Jyutping habits.
     primary: set[str] = set()
     for cin_key, off in (
         jyutping_to_yale_keys(base, 1)
-        + jyutping_to_lshk_keys(base)
         + jyutping_to_sidney_lau_keys(base)
-        + jyutping_to_eduhk_keys(base)
-        + jyutping_to_guangdong_keys(base)
         + jyutping_to_hk_habitual_keys(base)
     ):
         if off == 0.0 and len(cin_key) <= MAX_KEYSTROKE:
@@ -884,37 +936,48 @@ def _compute_rime_only_score(
     return score
 
 
-def _unify_equivalent_key_groups(buckets: dict[str, dict[str, float]]) -> None:
-    """Assigns the max-score candidate union to every key inside each equivalence group."""
+def _unify_equivalent_key_groups(
+    buckets: dict[str, dict[str, tuple[int, float]]],
+) -> None:
+    """Assigns the best-(tier, score) candidate union to every key inside each equivalence group."""
     for group in EQUIVALENT_KEY_GROUPS:
-        merged: dict[str, float] = {}
+        merged: dict[str, tuple[int, float]] = {}
         for key in group:
-            for ch, score in buckets.get(key, {}).items():
-                _merge_key_offset(merged, ch, score)
+            for ch, ranked in buckets.get(key, {}).items():
+                _merge_bucket_candidate(merged, ch, ranked[0], ranked[1])
         if merged:
             for key in group:
                 buckets[key] = dict(merged)
 
 
-def _apply_archaic_variant_guard(buckets: dict[str, dict[str, float]]) -> None:
+def _apply_archaic_variant_guard(
+    buckets: dict[str, dict[str, tuple[int, float]]],
+) -> None:
     for candidates in buckets.values():
         if len(candidates) < 2:
             continue
         for archaic, standard in ARCHAIC_TO_STANDARD.items():
             if archaic in candidates and standard in candidates:
-                if candidates[archaic] > candidates[standard]:
+                if _is_better_rank(candidates[archaic], candidates[standard]):
                     candidates[standard] = candidates[archaic]
-                cap = max(-9.5, candidates[standard] - 1.25)
-                if candidates[archaic] > cap:
-                    candidates[archaic] = cap
+                s_tier, s_score = candidates[standard]
+                a_tier, a_score = candidates[archaic]
+                cap = s_score - 1.25
+                if a_tier == s_tier and a_score > cap:
+                    candidates[archaic] = (a_tier, cap)
         for left, right in HK_COSTANDARD_PAIRS:
             if left in candidates and right in candidates:
-                peak = max(candidates[left], candidates[right])
+                l_tier, l_score = candidates[left]
+                r_tier, r_score = candidates[right]
+                best_tier = min(l_tier, r_tier)
+                peak = max(
+                    sc for tr, sc in ((l_tier, l_score), (r_tier, r_score)) if tr == best_tier
+                )
                 floor = peak - COSTANDARD_PARITY_GAP
-                if candidates[left] < floor:
-                    candidates[left] = floor
-                if candidates[right] < floor:
-                    candidates[right] = floor
+                if l_tier > best_tier or l_score < floor:
+                    candidates[left] = (best_tier, floor)
+                if r_tier > best_tier or r_score < floor:
+                    candidates[right] = (best_tier, floor)
 
 
 def render_cin_bytes(
@@ -1054,8 +1117,9 @@ def render_cin_bytes(
 
     # 4. Score all valid (char, jyutping_base) pairs and expand via Layer A -> Layer B.
     all_pairs = set(pair_yy_rank.keys()) | set(rime_info.keys()) | set(essential_floor.keys())
-    buckets: dict[str, dict[str, float]] = defaultdict(dict)
+    buckets: dict[str, dict[str, tuple[int, float]]] = defaultdict(dict)
     inv_cache: dict[str, list[tuple[str, float]]] = {}
+    jp_last_cache: dict[str, list[tuple[str, float]]] = {}
     primary_cache: dict[str, list[str]] = {}
     yale_cache: dict[tuple[str, int], list[tuple[str, float]]] = {}
 
@@ -1064,6 +1128,13 @@ def render_cin_bytes(
         if cached is None:
             cached = _render_tone_invariant_layer_b(cand)
             inv_cache[cand] = cached
+        return cached
+
+    def get_jp_last(cand: str) -> list[tuple[str, float]]:
+        cached = jp_last_cache.get(cand)
+        if cached is None:
+            cached = _render_jyutping_last_keys(cand)
+            jp_last_cache[cand] = cached
         return cached
 
     def get_primary(cand: str) -> list[str]:
@@ -1130,27 +1201,33 @@ def render_cin_bytes(
             raise RuntimeError(f"Missing tones for surviving reading pair: {pair_key!r}")
 
         sorted_tones = sorted(tones)
+        non_jp_tier = _candidate_tier(ch, is_jyutping_last=False)
+        jp_last_tier = _candidate_tier(ch, is_jyutping_last=True)
 
         # Canonical reading + 1-hop Layer A spoken initial expansions -> all Layer B renderers.
         # Tone-invariant renderers run once per candidate base; only Yale low-register `-h` uses tones.
+        # LSHK Jyutping and academic `j-` = /j/ keys emit into the lower-priority `jp_last_tier`.
         for cand, layer_offset in [(base, 0.0)] + [
             (alt, SPOKEN_INITIAL_OFFSET) for alt in expand_spoken_initial_bases(base)
         ]:
             cand_score = base_score + layer_offset
             for cin_key, offset in get_inv(cand):
-                _merge_key_offset(buckets[cin_key], ch, cand_score + offset)
+                _merge_bucket_candidate(buckets[cin_key], ch, non_jp_tier, cand_score + offset)
             for tone in sorted_tones:
                 for cin_key, offset in get_yale(cand, tone):
-                    _merge_key_offset(buckets[cin_key], ch, cand_score + offset)
+                    _merge_bucket_candidate(buckets[cin_key], ch, non_jp_tier, cand_score + offset)
+            for cin_key, offset in get_jp_last(cand):
+                _merge_bucket_candidate(buckets[cin_key], ch, jp_last_tier, cand_score + offset)
 
-        # 1-hop Layer A spoken coda expansions -> primary (off == 0.0) Layer B keys only.
+        # 1-hop Layer A spoken coda expansions -> primary non-Jyutping (off == 0.0) Layer B keys only.
         for cand in expand_spoken_coda_bases(base):
             cand_score = base_score + SPOKEN_CODA_OFFSET
             for cin_key in get_primary(cand):
-                _merge_key_offset(buckets[cin_key], ch, cand_score)
+                _merge_bucket_candidate(buckets[cin_key], ch, non_jp_tier, cand_score)
 
     # 5. Multi-syllable single-character ligatures (e.g. 呎, 吋, 嗧, 瓩).
-    # Union pure-scheme primary Cartesian products separately (no mixed-scheme keys).
+    # Union pure-scheme primary Cartesian products separately (no mixed-scheme keys),
+    # placing LSHK Jyutping ligatures last in the demoted Jyutping tier.
     for ch, parsed_seq, explicit_pct in rime_ligatures:
         if explicit_pct == 0.0:
             continue
@@ -1162,15 +1239,12 @@ def render_cin_bytes(
         lig_score = _compute_rime_only_score(ch, info) - 0.10
 
         yale_per_syl: list[list[str]] = []
-        lshk_per_syl: list[list[str]] = []
         lau_per_syl: list[list[str]] = []
         hk_per_syl: list[list[str]] = []
+        lshk_per_syl: list[list[str]] = []
         for base, tone in parsed_seq:
             yale_per_syl.append(
                 sorted({k for k, off in jyutping_to_yale_keys(base, tone) if off == 0.0})
-            )
-            lshk_per_syl.append(
-                sorted({k for k, off in jyutping_to_lshk_keys(base) if off == 0.0})
             )
             lau_per_syl.append(
                 sorted({k for k, off in jyutping_to_sidney_lau_keys(base) if off == 0.0})
@@ -1178,22 +1252,39 @@ def render_cin_bytes(
             hk_per_syl.append(
                 sorted({k for k, off in jyutping_to_hk_habitual_keys(base) if off == 0.0})
             )
+            lshk_per_syl.append(
+                sorted({k for k, _off in jyutping_to_lshk_keys(base)})
+            )
 
-        joined_keys: list[str] = []
+        non_jp_joined: list[str] = []
+        jp_only_joined: list[str] = []
         seen_joined: set[str] = set()
-        for scheme_per_syl in (yale_per_syl, lshk_per_syl, lau_per_syl, hk_per_syl):
+        for scheme_per_syl in (yale_per_syl, lau_per_syl, hk_per_syl):
             for combo in itertools.product(*scheme_per_syl):
                 joined = "".join(combo)
                 if len(joined) <= MAX_KEYSTROKE and joined not in seen_joined:
                     seen_joined.add(joined)
-                    joined_keys.append(joined)
-                    if len(joined_keys) >= MAX_LIGATURE_KEYS:
+                    non_jp_joined.append(joined)
+                    if len(seen_joined) >= MAX_LIGATURE_KEYS:
                         break
-            if len(joined_keys) >= MAX_LIGATURE_KEYS:
+            if len(seen_joined) >= MAX_LIGATURE_KEYS:
                 break
 
-        for joined in joined_keys:
-            _merge_key_offset(buckets[joined], ch, lig_score)
+        if len(seen_joined) < MAX_LIGATURE_KEYS:
+            for combo in itertools.product(*lshk_per_syl):
+                joined = "".join(combo)
+                if len(joined) <= MAX_KEYSTROKE and joined not in seen_joined:
+                    seen_joined.add(joined)
+                    jp_only_joined.append(joined)
+                    if len(seen_joined) >= MAX_LIGATURE_KEYS:
+                        break
+
+        lig_non_jp_tier = _candidate_tier(ch, is_jyutping_last=False)
+        lig_jp_last_tier = _candidate_tier(ch, is_jyutping_last=True)
+        for joined in non_jp_joined:
+            _merge_bucket_candidate(buckets[joined], ch, lig_non_jp_tier, lig_score)
+        for joined in jp_only_joined:
+            _merge_bucket_candidate(buckets[joined], ch, lig_jp_last_tier, lig_score)
 
     # 6. Unify exact key-equivalence groups before archaic/Simplified-leakage capping.
     _unify_equivalent_key_groups(buckets)
@@ -1260,9 +1351,14 @@ def render_cin_bytes(
             max_key_len = len(cin_key)
         ordered = sorted(
             candidates.items(),
-            key=lambda item: (-item[1], best_yy_rank.get(item[0], 999_999), ord(item[0])),
+            key=lambda item: (
+                item[1][0],
+                -item[1][1],
+                best_yy_rank.get(item[0], 999_999),
+                ord(item[0]),
+            ),
         )
-        for ch, _score in ordered:
+        for ch, _ranked in ordered:
             lines.append(f"{cin_key}\t{ch}")
             unique_chars.add(ch)
             pair_count += 1

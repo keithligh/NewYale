@@ -489,6 +489,246 @@ class TestNewYaleCin(unittest.TestCase):
         self.assertLess(hang_vals.index("恒"), 10, "Expected 恒 on Page 1 under 'hang'")
         self.assertLess(han_vals.index("恒"), 30, "Expected 恒 in top 30 under coda-merged 'han'")
 
+    def test_jyutping_demoted_last_behind_yale_and_hk_habits(self) -> None:
+        entries = self.parsed["entries"]
+
+        # 1. Table-wide BMP/HKSCS-before-rare-plane invariant across every key.
+        for key, vals in entries.items():
+            seen_rare = False
+            for idx, ch in enumerate(vals):
+                is_rare = builder.is_rare_cjk_plane(ch) and ch not in builder.COMMON_HK_HKSCS_CHARS
+                if is_rare:
+                    seen_rare = True
+                elif seen_rare:
+                    self.fail(
+                        f"BMP/HKSCS char {ch} appeared after rare-plane char at #{idx + 1} under {key!r}"
+                    )
+
+        # 2. On all 15 colliding `j-` keys, Yale / Sidney Lau / HK habitual BMP entries
+        # (including low-scoring, minor, and habitual tail words) strictly outrank every
+        # LSHK Jyutping / academic `j = /j/` BMP entry with zero interleaving.
+        # Across the 14 colliding keys with < 256 tier-0 BMP entries, demoted Jyutping BMP
+        # words stay within KeyKeyWin's 256-candidate Space window; on `ji`, Yale `zi`
+        # alone has 274 legitimate tier-0 BMP entries so Jyutping `依` follows at #275
+        # while staying #1 on `yi` and `yee`.
+        colliding_j_checks = [
+            (
+                "ji",
+                ("知", "志"),
+                ("知", "字", "之", "志", "子", "址", "仔", "孖", "質", "氏", "識", "遲"),
+                ("依", "而", "以", "二"),
+                False,
+            ),
+            (
+                "jau",
+                ("就", "走", "周", "酒", "州"),
+                ("就", "走", "周", "酒", "州", "肘", "帚", "驟", "啄"),
+                ("有", "友", "又"),
+                True,
+            ),
+            (
+                "jan",
+                ("真", "陣", "震", "珍", "鎮"),
+                ("真", "陣", "震", "珍", "鎮", "甄", "疹", "診", "陳"),
+                ("人", "因"),
+                True,
+            ),
+            (
+                "jat",
+                ("疾", "質", "姪", "窒"),
+                ("疾", "質", "姪", "窒"),
+                ("一", "日"),
+                True,
+            ),
+            (
+                "jiu",
+                ("照", "招", "趙", "朝"),
+                ("照", "招", "趙", "朝"),
+                ("要",),
+                True,
+            ),
+            (
+                "je",
+                ("啫", "謝", "姐", "借", "者", "遮"),
+                ("啫", "謝", "姐", "借", "者", "遮", "堵", "闍", "姊"),
+                ("嘢", "野"),
+                True,
+            ),
+            (
+                "jyu",
+                ("住", "豬", "主"),
+                ("住", "豬", "主", "貯"),
+                ("語", "魚"),
+                True,
+            ),
+            (
+                "jyun",
+                ("轉", "專", "尊"),
+                ("轉", "專", "尊"),
+                ("完", "元"),
+                True,
+            ),
+            (
+                "jyut",
+                ("絕", "拙"),
+                ("絕", "拙"),
+                ("月", "粵"),
+                True,
+            ),
+            (
+                "joeng",
+                ("張", "將"),
+                ("張", "將"),
+                ("羊", "楊"),
+                True,
+            ),
+            (
+                "joek",
+                ("着", "雀", "爵"),
+                ("着", "雀", "爵", "桌", "鵲", "灼", "卓", "著"),
+                ("若", "約"),
+                True,
+            ),
+            (
+                "jing",
+                ("正", "整", "政"),
+                ("正", "整", "政", "靚", "剩", "鄭", "踐"),
+                ("應", "英"),
+                True,
+            ),
+            (
+                "jin",
+                ("剪", "箭", "戰", "展"),
+                ("剪", "箭", "戰", "展"),
+                ("現", "言"),
+                True,
+            ),
+            (
+                "jung",
+                ("中", "仲", "重", "眾"),
+                ("中", "仲", "重", "眾"),
+                ("用", "容"),
+                True,
+            ),
+            (
+                "juk",
+                ("捉", "足", "竹"),
+                ("捉", "足", "竹", "屬", "贖", "簇"),
+                ("肉", "玉"),
+                True,
+            ),
+        ]
+        for key, page1_chars, primary_chars, jp_chars, expect_within_256 in colliding_j_checks:
+            vals = entries.get(key, [])
+            with self.subTest(colliding_key=key):
+                for ch in page1_chars:
+                    self.assertIn(ch, vals, f"{ch} missing from {key!r}")
+                    self.assertLess(
+                        vals.index(ch),
+                        10,
+                        f"Expected {ch} on Page 1 under {key!r}, got #{vals.index(ch) + 1}",
+                    )
+                for jp_ch in jp_chars:
+                    self.assertIn(jp_ch, vals, f"Demoted Jyutping {jp_ch} missing from {key!r}")
+                    jp_idx = vals.index(jp_ch)
+                    if expect_within_256:
+                        self.assertLess(
+                            jp_idx,
+                            256,
+                            f"Demoted Jyutping {jp_ch} fell past KeyKeyWin 256 cap on {key!r}: #{jp_idx + 1}",
+                        )
+                    for pri_ch in primary_chars:
+                        self.assertIn(pri_ch, vals, f"{pri_ch} missing from {key!r}")
+                        self.assertLess(
+                            vals.index(pri_ch),
+                            jp_idx,
+                            f"{pri_ch} must outrank demoted Jyutping {jp_ch} under {key!r}",
+                        )
+                    for rare_idx, cand in enumerate(vals):
+                        if builder.is_rare_cjk_plane(cand) and cand not in builder.COMMON_HK_HKSCS_CHARS:
+                            self.assertLess(
+                                jp_idx,
+                                rare_idx,
+                                f"Demoted Jyutping {jp_ch} must outrank rare-plane {cand} under {key!r}",
+                            )
+                            break
+
+        # On `ji`, all 274 non-Jyutping `zi` BMP entries precede Jyutping `依` (#275).
+        self.assertEqual(entries["ji"].index("依"), 274)
+
+        # 3. Zero-interleaving rare-plane ordering: tier-2 (non-Jyutping rare-plane) strictly
+        # precedes tier-3 (Jyutping/academic-`j` rare-plane).
+        rare_pair_checks = [
+            ("joeng", ("䊢", "㯑"), ("䇦", "𡏆")),
+            ("joek", ("㒂", "𤏲"), ("㜰", "䤀")),
+            ("ji", ("䟡", "𢆶", "㞢", "䚦"), ("𠲖", "㐆", "䰮")),
+        ]
+        for key, non_jp_rare, jp_rare in rare_pair_checks:
+            vals = entries.get(key, [])
+            with self.subTest(rare_key=key):
+                for non_ch in non_jp_rare:
+                    self.assertIn(non_ch, vals, f"{non_ch} missing from {key!r}")
+                    for jp_ch in jp_rare:
+                        self.assertIn(jp_ch, vals, f"{jp_ch} missing from {key!r}")
+                        self.assertLess(
+                            vals.index(non_ch),
+                            vals.index(jp_ch),
+                            f"Non-Jyutping rare {non_ch} must outrank Jyutping rare {jp_ch} under {key!r}",
+                        )
+
+        for key, non_jp_ref, jp_ref in (
+            ("ji", "zi", "yi"),
+            ("joeng", "zoeng", "yeung"),
+            ("joek", "zoek", "yeuk"),
+        ):
+            vals = entries.get(key, [])
+            non_set = set(entries.get(non_jp_ref, []))
+            jp_set = set(entries.get(jp_ref, []))
+            rare_positions = [
+                (idx, ch)
+                for idx, ch in enumerate(vals)
+                if builder.is_rare_cjk_plane(ch) and ch not in builder.COMMON_HK_HKSCS_CHARS
+            ]
+            only_non = [idx for idx, ch in rare_positions if ch in non_set and ch not in jp_set]
+            only_jp = [idx for idx, ch in rare_positions if ch in jp_set and ch not in non_set]
+            with self.subTest(rare_disjoint_key=key):
+                self.assertTrue(only_non and only_jp)
+                self.assertLess(
+                    max(only_non),
+                    min(only_jp),
+                    f"Rare-plane tier interleaving detected on {key!r}",
+                )
+
+        # 4. EduHK academic `j*` keys remain accommodated.
+        for key, ch in (
+            ("jy", "魚"), ("jyue", "魚"),
+            ("jyn", "元"), ("jyuen", "元"),
+            ("jyt", "月"), ("jyuet", "月"),
+        ):
+            with self.subTest(eduhk_j_key=key, char=ch):
+                self.assertIn(ch, entries.get(key, []), f"{ch} missing from EduHK key {key!r}")
+
+        # 5. Pure-Jyutping keys preserve natural Page-1 rankings.
+        for key, ch in (
+            ("zi", "志"), ("zeon", "俊"), ("heoi", "去"), ("keoi", "佢"),
+            ("ceot", "出"), ("zoeng", "張"), ("coeng", "長"),
+        ):
+            vals = entries.get(key, [])
+            with self.subTest(pure_jp_key=key, char=ch):
+                self.assertIn(ch, vals, f"{ch} missing from pure-Jyutping key {key!r}")
+                self.assertLess(vals.index(ch), 10, f"Expected {ch} on Page 1 under {key!r}")
+
+        # 6. Yale / HK `y-` keys keep their natural Page-1 rankings.
+        for key, ch in (
+            ("yi", "依"), ("yee", "依"), ("yau", "有"), ("yan", "人"), ("yat", "一"),
+            ("yiu", "要"), ("ye", "嘢"), ("yu", "魚"), ("yuen", "完"),
+            ("yuet", "月"), ("yeung", "楊"),
+        ):
+            vals = entries.get(key, [])
+            with self.subTest(yale_y_key=key, char=ch):
+                self.assertIn(ch, vals, f"{ch} missing from Yale/HK key {key!r}")
+                self.assertLess(vals.index(ch), 10, f"Expected {ch} on Page 1 under {key!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
