@@ -5,10 +5,12 @@ from __future__ import annotations
 import hashlib
 import pathlib
 import re
+import struct
 import sys
 import unicodedata
 import unittest
 import xml.etree.ElementTree as ET
+import zlib
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -64,9 +66,92 @@ REQUIRED_CREATOR_TOKENS = (
     "https://keithli.com",
     "https://github.com/keithligh/KeyKeyWin",
 )
-ASSET_REF_RE = re.compile(r"docs/assets/[A-Za-z0-9_.-]+\.svg")
+ASSET_REF_RE = re.compile(r"docs/assets/[A-Za-z0-9_.-]+\.(?:svg|png)")
 HREF_ANCHOR_RE = re.compile(r'href="#([^"]+)"')
 MD_ANCHOR_RE = re.compile(r"\]\(#([^)]+)\)")
+
+
+def inspect_png_rgba(
+    raw_bytes: bytes,
+) -> tuple[int, int, int, dict[tuple[int, int], int], tuple[int, int, int, int]]:
+    """Pure-stdlib PNG IHDR/IDAT RGBA decoder checking dimensions, corner alpha, and top-field RGB."""
+    if not raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise AssertionError("Invalid PNG signature")
+    pos = 8
+    width = height = bit_depth = color_type = interlace = -1
+    idat_chunks: list[bytes] = []
+    while pos + 8 <= len(raw_bytes):
+        chunk_len, chunk_type = struct.unpack(">I4s", raw_bytes[pos : pos + 8])
+        data_start = pos + 8
+        data_end = data_start + chunk_len
+        chunk_data = raw_bytes[data_start:data_end]
+        pos = data_end + 4  # skip CRC
+        if chunk_type == b"IHDR":
+            width, height, bit_depth, color_type, _comp, _filt, interlace = struct.unpack(">IIBBBBB", chunk_data)
+        elif chunk_type == b"IDAT":
+            idat_chunks.append(chunk_data)
+        elif chunk_type == b"IEND":
+            break
+    if bit_depth != 8 or color_type != 6 or interlace != 0:
+        raise AssertionError(
+            f"Expected 8-bit non-interlaced RGBA PNG, got bit_depth={bit_depth}, "
+            f"color_type={color_type}, interlace={interlace}"
+        )
+    bpp = 4
+    stride = width * bpp
+    raw_scanlines = zlib.decompress(b"".join(idat_chunks))
+    expected_len = height * (1 + stride)
+    if len(raw_scanlines) != expected_len:
+        raise AssertionError(f"Unexpected PNG decompressed length: {len(raw_scanlines)} != {expected_len}")
+
+    def paeth(a: int, b: int, c: int) -> int:
+        p = a + b - c
+        pa = abs(p - a)
+        pb = abs(p - b)
+        pc = abs(p - c)
+        if pa <= pb and pa <= pc:
+            return a
+        return b if pb <= pc else c
+
+    rows: list[bytearray] = []
+    prev = bytearray(stride)
+    idx = 0
+    for _ in range(height):
+        ftype = raw_scanlines[idx]
+        idx += 1
+        row = bytearray(raw_scanlines[idx : idx + stride])
+        idx += stride
+        if ftype == 1:  # Sub
+            for i in range(bpp, stride):
+                row[i] = (row[i] + row[i - bpp]) & 0xFF
+        elif ftype == 2:  # Up
+            for i in range(stride):
+                row[i] = (row[i] + prev[i]) & 0xFF
+        elif ftype == 3:  # Average
+            for i in range(stride):
+                left = row[i - bpp] if i >= bpp else 0
+                row[i] = (row[i] + ((left + prev[i]) >> 1)) & 0xFF
+        elif ftype == 4:  # Paeth
+            for i in range(stride):
+                left = row[i - bpp] if i >= bpp else 0
+                up = prev[i]
+                up_left = prev[i - bpp] if i >= bpp else 0
+                row[i] = (row[i] + paeth(left, up, up_left)) & 0xFF
+        elif ftype != 0:
+            raise AssertionError(f"Unsupported PNG filter type: {ftype}")
+        rows.append(row)
+        prev = row
+
+    corners = {
+        (0, 0): rows[0][3],
+        (width - 1, 0): rows[0][(width - 1) * 4 + 3],
+        (0, height - 1): rows[height - 1][3],
+        (width - 1, height - 1): rows[height - 1][(width - 1) * 4 + 3],
+    }
+    sample_x = width // 2
+    sample_y = min(20, height - 1)
+    top_sample = tuple(rows[sample_y][sample_x * 4 : sample_x * 4 + 4])
+    return width, height, color_type, corners, top_sample
 
 
 def github_heading_slugs(markdown_text: str) -> set[str]:
@@ -84,7 +169,8 @@ def github_heading_slugs(markdown_text: str) -> set[str]:
         match = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
         if not match:
             continue
-        raw_title = match.group(1).replace("`", "").replace("*", "").strip().lower()
+        no_html = re.sub(r"<[^>]+>", "", match.group(1))
+        raw_title = no_html.replace("`", "").replace("*", "").strip().lower()
         cleaned = re.sub(r"[^\w\s-]", "", raw_title)
         base = re.sub(r"\s", "-", cleaned)
         seen = counts.get(base, 0)
@@ -874,19 +960,67 @@ class TestNewYaleCin(unittest.TestCase):
         self.assertTrue(README_ZH_PATH.is_file(), "Missing bilingual README.zh-HK.md")
         self.assertTrue(ASSETS_DIR.is_dir(), "Missing local visual assets directory docs/assets/")
 
+        # /impeccable released cleanly: zero website-design scaffolding in repo
+        for retired_impeccable in ("PRODUCT.md", "DESIGN.md", ".impeccable"):
+            self.assertFalse(
+                (REPO_ROOT / retired_impeccable).exists(),
+                f"Retired /impeccable artifact must not exist: {retired_impeccable}",
+            )
+
+        # Zero giant homemade SVG posters or wireframe logo SVGs
+        for retired_svg in (
+            "newyale-logo.svg",
+            "hero-showcase.svg",
+            "architecture-overview.svg",
+            "star-banner-en.svg",
+            "star-banner-zh.svg",
+            "badge-community-en.svg",
+            "badge-community-zh.svg",
+        ):
+            self.assertFalse(
+                (ASSETS_DIR / retired_svg).exists(),
+                f"Retired website-style SVG poster/asset must not exist: docs/assets/{retired_svg}",
+            )
+
         cin_sha256 = hashlib.sha256(self.raw_bytes).hexdigest()
+        entries = self.parsed["entries"]
+        quick_example_checks = (
+            ("gwaan", "關", 1, "`gwaan` (`#1`)"),
+            ("kwan", "關", 2, "`kwan` (`#2`)"),
+            ("kwaan", "關", 1, "`kwaan` (`#1`)"),
+            ("guan", "關", 1, "`guan` (`#1`)"),
+            ("jeun", "俊", 1, "`jeun` (`#1`)"),
+            ("chun", "俊", 2, "`chun` (`#2`)"),
+            ("jun", "俊", 2, "`jun` (`#2`)"),
+            ("dzoen", "俊", 1, "`dzoen` (`#1`)"),
+            ("zeon", "俊", 1, "`zeon` (`#1`)"),
+            ("hom", "磡", 9, "`hom` (`#9`)"),
+            ("iu", "姚", 6, "`iu` (`#6`)"),
+            ("sun", "新", 1, "`sun` (`#1`)"),
+            ("choy", "蔡", 10, "`choy` (`#10`)"),
+            ("lei", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
+            ("li", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
+            ("lee", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
+            ("sit", "識", 2, "`sit` (`#2`)"),
+            ("saan", "生", 4, "`saan` (`#4`)"),
+        )
+
         readme_specs = (
             (
                 "README.md",
                 README_PATH,
                 "## Author",
                 (
-                    "docs/assets/newyale-logo.svg",
-                    "docs/assets/hero-showcase.svg",
-                    "docs/assets/architecture-overview.svg",
-                    "docs/assets/star-banner-en.svg",
+                    "docs/assets/logo.png",
                     "docs/assets/badge-star-en.svg",
                     "docs/assets/badge-watch-en.svg",
+                    "docs/assets/badge-sister-en.svg",
+                    "docs/assets/badge-habits-en.svg",
+                    "docs/assets/badge-coverage-en.svg",
+                    "docs/assets/badge-cleanroom-en.svg",
+                    "docs/assets/badge-python-en.svg",
+                    "docs/assets/badge-license.svg",
+                    "docs/assets/badge-lang-zh.svg",
                 ),
             ),
             (
@@ -894,12 +1028,16 @@ class TestNewYaleCin(unittest.TestCase):
                 README_ZH_PATH,
                 "## 作者",
                 (
-                    "docs/assets/newyale-logo.svg",
-                    "docs/assets/hero-showcase.svg",
-                    "docs/assets/architecture-overview.svg",
-                    "docs/assets/star-banner-zh.svg",
+                    "docs/assets/logo.png",
                     "docs/assets/badge-star-zh.svg",
                     "docs/assets/badge-watch-zh.svg",
+                    "docs/assets/badge-sister-zh.svg",
+                    "docs/assets/badge-habits-zh.svg",
+                    "docs/assets/badge-coverage-zh.svg",
+                    "docs/assets/badge-cleanroom-zh.svg",
+                    "docs/assets/badge-python-zh.svg",
+                    "docs/assets/badge-license.svg",
+                    "docs/assets/badge-lang-en.svg",
                 ),
             ),
         )
@@ -915,7 +1053,24 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertNotIn("https://github.com/keithligh/NewYale/subscription", text)
                 self.assertIn("https://github.com/keithligh/KeyKeyWin", text)
 
-                # Zero external badge hosts (local self-contained SVG labels only)
+                # Anti-AI-slop accent-bar guard: zero leading '>' blockquotes or GitHub alert boxes outside fences
+                in_fence = False
+                for lineno, raw_line in enumerate(text.splitlines(), 1):
+                    if raw_line.strip().startswith("```"):
+                        in_fence = not in_fence
+                        continue
+                    if not in_fence:
+                        self.assertFalse(
+                            raw_line.lstrip().startswith(">"),
+                            f"Left-border blockquote/accent-bar line found in {label}:{lineno}: {raw_line!r}",
+                        )
+
+                # Native styled Mermaid flowchart (explicit bright classDef colors for Light & Dark legibility)
+                self.assertIn("```mermaid\nflowchart LR\n", text, f"Missing native Mermaid flowchart in {label}")
+                self.assertIn("classDef src ", text, f"Missing explicit vibrant Mermaid classDef in {label}")
+                self.assertIn("classDef out ", text, f"Missing explicit vibrant Mermaid output classDef in {label}")
+
+                # Zero external badge hosts (local self-contained flat Shields SVGs for private repo safety)
                 for external_host in ("shields.io", "badgen.net"):
                     self.assertNotIn(external_host, text_low, f"External badge host {external_host!r} in {label}")
 
@@ -936,15 +1091,24 @@ class TestNewYaleCin(unittest.TestCase):
                 for brand in DISALLOWED_BRANDING:
                     self.assertNotIn(brand.lower(), text_low, f"Disallowed branding {brand!r} in {label}")
 
+                # Live Page-1 (<= 10) verification of every Quick Examples rank against NewYale.cin
+                for key, ch, expected_rank, expected_snippet in quick_example_checks:
+                    actual_rank = entries[key].index(ch) + 1
+                    self.assertEqual(actual_rank, expected_rank)
+                    self.assertLessEqual(actual_rank, 10, f"Quick example {key!r}->{ch} is not Page 1 (#{actual_rank})")
+                    self.assertIn(expected_snippet, text, f"Missing verified rank {expected_snippet!r} in {label}")
+                self.assertEqual(entries["ngo"].index("我") + 1, 1)
+                self.assertEqual(len(entries["ngo"]), 156)
+                self.assertIn("`156`", text, f"Missing verified 156-entry equivalence figure in {label}")
+
                 # Visual asset references
                 found_assets = set(ASSET_REF_RE.findall(text))
-                self.assertGreaterEqual(
-                    len(found_assets),
-                    11,
-                    f"Expected >= 11 distinct local SVG assets in {label}, found {len(found_assets)}",
+                self.assertEqual(
+                    found_assets,
+                    set(required_assets),
+                    f"Unexpected asset references in {label}: extra={sorted(found_assets - set(required_assets))}, "
+                    f"missing={sorted(set(required_assets) - found_assets)}",
                 )
-                for req in required_assets:
-                    self.assertIn(req, found_assets, f"Missing required visual asset {req!r} in {label}")
                 referenced_assets.update(found_assets)
 
                 # Every internal #anchor link must resolve to an actual GitHub heading slug
@@ -958,202 +1122,98 @@ class TestNewYaleCin(unittest.TestCase):
                         f"Broken internal anchor #{anchor} in {label}; valid slugs: {sorted(valid_slugs)}",
                     )
 
-        # Exact bidirectional SVG set equality: zero missing and zero unreferenced orphan SVGs
-        disk_svgs = sorted(ASSETS_DIR.glob("*.svg"))
-        disk_rel = {f"docs/assets/{p.name}" for p in disk_svgs}
-        self.assertEqual(len(disk_svgs), 24, f"Expected 24 local SVGs in docs/assets/, found {len(disk_svgs)}")
+        # Exact bidirectional asset set equality: 18 files (logo.png + 17 flat Shields badges), zero orphans
+        disk_assets = sorted(p for p in ASSETS_DIR.iterdir() if p.is_file())
+        disk_rel = {f"docs/assets/{p.name}" for p in disk_assets}
+        self.assertEqual(len(disk_assets), 18, f"Expected 18 local assets in docs/assets/, found {len(disk_assets)}")
         self.assertEqual(
             disk_rel,
             referenced_assets,
-            f"Mismatch between docs/assets/*.svg and README references: "
+            f"Mismatch between docs/assets/* and README references: "
             f"orphans={sorted(disk_rel - referenced_assets)}, missing={sorted(referenced_assets - disk_rel)}",
         )
 
-        # Logo uses /impeccable-distilled Cantonese + IME composition mark (粵 + live caret + 3 pre-edit segments)
-        # Zero Latin letters ("abc", "NY", "NEWYALE"), zero 耶, zero monospace technical costume, zero nested boxes
-        logo_svg = (ASSETS_DIR / "newyale-logo.svg").read_text(encoding="utf-8")
-        logo_root = ET.fromstring(logo_svg)
+        # Validate vibrant barless logo.png (256x256 RGBA PNG, transparent outer corners, bright warm coral field)
+        logo_path = ASSETS_DIR / "logo.png"
+        self.assertTrue(logo_path.is_file(), "Missing docs/assets/logo.png")
+        w, h, color_type, corner_alphas, top_rgba = inspect_png_rgba(logo_path.read_bytes())
+        self.assertEqual((w, h, color_type), (256, 256, 6))
+        for corner, alpha in corner_alphas.items():
+            self.assertEqual(alpha, 0, f"Expected transparent outer corner at {corner} in logo.png, got alpha={alpha}")
+        top_r, top_g, top_b, top_a = top_rgba
+        self.assertEqual(top_a, 255, f"Expected opaque top coral field in logo.png, got alpha={top_a}")
+        self.assertGreaterEqual(top_r, 210, f"Expected vibrant warm coral red channel (>=210) in logo.png, got {top_rgba}")
+        self.assertGreaterEqual(top_r - top_b, 100, f"Expected vibrant coral hue (not dull navy/gray) in logo.png, got {top_rgba}")
+
+        # Validate all 17 vibrant 20px flat GitHub SVG badges (zero dull/depressive gray/teal & zero KeyKeyWin purple)
         svg_ns = "{http://www.w3.org/2000/svg}"
-        logo_texts = [(t.text or "").strip() for t in logo_root.findall(f".//{svg_ns}text")]
-        self.assertEqual(logo_texts, ["粵"], f"Expected distilled ['粵'] logo text, got {logo_texts!r}")
-        for forbidden_logo in ("ABC", "耶", "NY", "NEWYALE"):
-            self.assertNotIn(forbidden_logo, "".join(logo_texts).upper(), f"Forbidden logo text {forbidden_logo!r}")
-        for forbidden_mono in ("consolas", "monospace"):
-            self.assertNotIn(forbidden_mono, logo_svg.lower(), f"Monospace costume {forbidden_mono!r} in newyale-logo.svg")
-        logo_rects = [
-            (float(r.attrib["width"]), float(r.attrib["height"]))
-            for r in logo_root.findall(f".//{svg_ns}rect")
-        ]
-        self.assertEqual(len(logo_rects), 5, f"Expected 5 rects (1 field + 1 caret + 3 pre-edit segments), got {logo_rects}")
-        self.assertEqual(sum(1 for w, h in logo_rects if w >= 90 and h >= 90), 1, "Expected 1 monolithic outer field")
-        self.assertEqual(sum(1 for w, h in logo_rects if w <= 6 and h >= 36), 1, "Expected 1 live vertical IME caret")
-        self.assertEqual(sum(1 for w, h in logo_rects if h <= 6 and w >= 12), 3, "Expected 3 horizontal pre-edit segments")
-
-        # Hero showcase must be a pure phonological convergence map (zero hallucinated KeyKeyWin UI chrome)
-        # and every stated rank must match live NewYale.cin AND strictly sit on Page 1 (<= 10)
-        hero_svg = (ASSETS_DIR / "hero-showcase.svg").read_text(encoding="utf-8")
-        for fake_ui_token in ("Live Popup", "%auto_compose", "1–9, 0 select", "Space ▸", "Floating Reading Buffer"):
-            self.assertNotIn(fake_ui_token, hero_svg, f"Hallucinated UI token {fake_ui_token!r} found in hero-showcase.svg")
-
-        entries = self.parsed["entries"]
-        hero_rank_checks = (
-            ("gwaan", "關", 1, "gwaan (#1)"),
-            ("kwan", "關", 2, "kwan (#2)"),
-            ("kwaan", "關", 1, "kwaan (#1)"),
-            ("guan", "關", 1, "guan (#1)"),
-            ("jeun", "俊", 1, "jeun (#1)"),
-            ("chun", "俊", 2, "chun (#2)"),
-            ("jun", "俊", 2, "jun (#2)"),
-            ("dzoen", "俊", 1, "dzoen (#1)"),
-            ("zeon", "俊", 1, "zeon (#1)"),
-            ("hom", "磡", 9, "hom (#9)"),
-            ("iu", "姚", 6, "iu (#6)"),
-            ("sun", "新", 1, "sun (#1)"),
-            ("choy", "蔡", 10, "choy (#10)"),
-            ("lei", "你", 1, "lei/li/lee (#1)"),
-            ("li", "你", 1, "lei/li/lee (#1)"),
-            ("lee", "你", 1, "lei/li/lee (#1)"),
-            ("sit", "識", 2, "sit (#2)"),
-            ("saan", "生", 4, "saan (#4)"),
+        forbidden_palette = (
+            "#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6",  # KeyKeyWin purple
+            "#555555", '"#555"', "#0d3b66", "#0e7490", "#d97706",   # Dull/nerdy depressive colors
         )
-        for key, ch, expected_rank, expected_snippet in hero_rank_checks:
-            with self.subTest(hero_rank_key=key, char=ch):
-                actual_rank = entries[key].index(ch) + 1
-                self.assertEqual(actual_rank, expected_rank)
-                self.assertLessEqual(actual_rank, 10, f"Hero showcase example {key!r}->{ch} is not Page 1 (#{actual_rank})")
-                self.assertIn(expected_snippet, hero_svg)
-        self.assertEqual(entries["ngo"].index("我") + 1, 1)
-        self.assertEqual(len(entries["ngo"]), 156)
-        self.assertIn("(156 identical ordered entries)", hero_svg)
-
-        # Clean-room badges must never leak cryptic internal "ED" jargon
-        for cleanroom_badge in ("badge-cleanroom-en.svg", "badge-cleanroom-zh.svg"):
-            badge_text = (ASSETS_DIR / cleanroom_badge).read_text(encoding="utf-8")
-            self.assertNotIn("· ED", badge_text, f"Undefined 'ED' jargon leaked in {cleanroom_badge}")
-
-        # Bespoke NewYale palette guard: zero KeyKeyWin cloned royal-purple hex colors across docs/assets/*.svg
-        forbidden_keykey_purple = ("#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6")
+        disk_svgs = sorted(ASSETS_DIR.glob("*.svg"))
+        self.assertEqual(len(disk_svgs), 17, f"Expected 17 flat badge SVGs, found {len(disk_svgs)}")
 
         for svg_path in disk_svgs:
+            self.assertTrue(svg_path.name.startswith("badge-"), f"Unexpected non-badge SVG: {svg_path.name}")
             svg_text = svg_path.read_text(encoding="utf-8")
             svg_low = svg_text.lower()
             with self.subTest(svg=svg_path.name):
-                for kk_hex in forbidden_keykey_purple:
-                    self.assertNotIn(kk_hex, svg_low, f"Copied KeyKeyWin purple {kk_hex} found in {svg_path.name}")
+                for bad_hex in forbidden_palette:
+                    self.assertNotIn(bad_hex, svg_low, f"Forbidden dull/cloned color {bad_hex} found in {svg_path.name}")
+                self.assertNotIn("· ed", svg_low, f"Undefined 'ED' jargon leaked in {svg_path.name}")
 
                 root = ET.fromstring(svg_text)
                 self.assertEqual(root.tag, f"{svg_ns}svg", f"Root tag is not <svg> in {svg_path.name}")
-                self.assertTrue(root.attrib.get("width"), f"Missing width in {svg_path.name}")
-                self.assertTrue(root.attrib.get("height"), f"Missing height in {svg_path.name}")
-                self.assertTrue(root.attrib.get("viewBox"), f"Missing viewBox in {svg_path.name}")
+                total_w = float(root.attrib["width"])
+                self.assertEqual(root.attrib.get("height"), "20", f"Expected standard 20px height in {svg_path.name}")
+                self.assertEqual(
+                    root.attrib.get("viewBox"),
+                    f"0 0 {int(total_w)} 20",
+                    f"Unexpected viewBox in {svg_path.name}",
+                )
                 title_el = root.find(f"{svg_ns}title")
                 self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
                 self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
 
-                # /impeccable craft-floor guard: zero one-sided accent bars on rounded boxes
-                all_rects = [
-                    (
-                        float(r.attrib.get("x", "0")),
-                        float(r.attrib.get("y", "0")),
-                        float(r.attrib.get("width", "0")),
-                        float(r.attrib.get("height", "0")),
-                    )
-                    for r in root.findall(f".//{svg_ns}rect")
+                # Verify crisp two-segment badge geometry (#1e293b ink left segment + vibrant right segment)
+                clip_group = root.find(f"{svg_ns}g[@clip-path]")
+                self.assertIsNotNone(clip_group, f"Missing clipped background group in {svg_path.name}")
+                bg_rects = clip_group.findall(f"{svg_ns}rect")
+                self.assertGreaterEqual(len(bg_rects), 2, f"Expected >= 2 background rects in {svg_path.name}")
+                self.assertEqual(
+                    bg_rects[0].attrib.get("fill", "").lower(),
+                    "#1e293b",
+                    f"Expected crisp #1e293b left segment in {svg_path.name}",
+                )
+                left_w = float(bg_rects[0].attrib["width"])
+                right_w = float(bg_rects[1].attrib["width"])
+                self.assertAlmostEqual(left_w + right_w, total_w, places=1)
+
+                # Verify text labels (2 foreground texts, or 4 with subtle shadow pairs) and generous width margins
+                all_texts = [
+                    (t.text or "").strip()
+                    for t in root.findall(f".//{svg_ns}text")
+                    if (t.text or "").strip()
                 ]
-                wide_boxes = {(rx, ry) for (rx, ry, rw, rh) in all_rects if rw >= 100.0 and rh >= 24.0}
-                for rx, ry, rw, rh in all_rects:
-                    if rw <= 10.0 and rh >= 20.0:
-                        self.assertNotIn(
-                            (rx, ry),
-                            wide_boxes,
-                            f"One-sided accent bar (craft-floor refusal) at ({rx}, {ry}) in {svg_path.name}",
-                        )
-
-                # Offline geometric width-margin guard for every bespoke editorial capsule badge
-                if svg_path.name.startswith("badge-"):
-                    total_w = float(root.attrib["width"])
-                    texts = [
-                        (t.text or "").strip()
-                        for t in root.findall(f".//{svg_ns}text")
-                        if (t.text or "").strip()
-                    ]
-                    divider = root.find(f".//{svg_ns}line")
-                    if divider is not None:
-                        sep_x = float(divider.attrib["x1"])
-                        self.assertEqual(len(texts), 2, f"Expected 2 labels in split capsule {svg_path.name}")
-                        avail_widths = [sep_x - 20.0, total_w - sep_x - 8.0]
-                    else:
-                        self.assertEqual(len(texts), 1, f"Expected 1 label in action capsule {svg_path.name}")
-                        avail_widths = [total_w - 32.0]
-                    for half_label, avail_w in zip(texts, avail_widths):
-                        estimated_w = sum(
-                            11.5 if ord(ch) > 0x2E80 else (7.1 if ch.isupper() else 5.9)
-                            for ch in half_label
-                        )
-                        self.assertLessEqual(
-                            estimated_w,
-                            avail_w - 6.0,
-                            f"Capsule {svg_path.name} label {half_label!r} too tight: "
-                            f"est={estimated_w:.1f}px vs avail={avail_w:.1f}px",
-                        )
-
-                # Offline card-width geometric guard for bespoke linguistic diagrams
-                if svg_path.name in ("hero-showcase.svg", "architecture-overview.svg"):
-                    parent_map = {child: parent for parent in root.iter() for child in parent}
-                    card_rects = [
-                        (
-                            float(r.attrib.get("x", "0")),
-                            float(r.attrib.get("y", "0")),
-                            float(r.attrib.get("width", "0")),
-                            float(r.attrib.get("height", "0")),
-                        )
-                        for r in root.findall(f".//{svg_ns}rect")
-                        if float(r.attrib.get("width", "0")) >= 150.0
-                        and float(r.attrib.get("height", "0")) >= 24.0
-                    ]
-                    for t in root.findall(f".//{svg_ns}text"):
-                        label = (t.text or "").strip()
-                        if not label:
-                            continue
-                        tx = float(t.attrib.get("x", "0"))
-                        ty = float(t.attrib.get("y", "0"))
-                        fs = float(t.attrib.get("font-size", "11"))
-                        scale = fs / 11.0
-                        est_w = sum(
-                            (11.2 if ord(ch) > 0x2E80 else (6.8 if ch.isupper() else 5.7)) * scale
-                            for ch in label
-                        )
-                        anchor = t.attrib.get("text-anchor")
-                        if not anchor:
-                            parent_el = parent_map.get(t)
-                            anchor = parent_el.attrib.get("text-anchor", "start") if parent_el is not None else "start"
-                        enclosing = [
-                            (rx, ry, rw, rh)
-                            for (rx, ry, rw, rh) in card_rects
-                            if rx <= tx <= rx + rw and ry <= ty <= ry + rh
-                        ]
-                        if enclosing:
-                            rx, _, rw, _ = min(enclosing, key=lambda b: b[2] * b[3])
-                            if anchor == "middle":
-                                self.assertLessEqual(
-                                    est_w,
-                                    rw - 12.0,
-                                    f"Diagram {svg_path.name} centered text {label!r} exceeds box width: "
-                                    f"est={est_w:.1f}px vs box={rw:.1f}px",
-                                )
-                            elif anchor == "end":
-                                self.assertGreaterEqual(
-                                    tx - est_w,
-                                    rx + 8.0,
-                                    f"Diagram {svg_path.name} right-aligned text {label!r} exceeds box left edge",
-                                )
-                            else:
-                                self.assertLessEqual(
-                                    tx + est_w,
-                                    rx + rw - 10.0,
-                                    f"Diagram {svg_path.name} text {label!r} exceeds card right edge: "
-                                    f"end={tx + est_w:.1f}px vs card_right={rx + rw:.1f}px",
-                                )
+                self.assertIn(len(all_texts), (2, 4), f"Expected 2 or 4 <text> nodes in {svg_path.name}")
+                if len(all_texts) == 4:
+                    self.assertEqual(all_texts[0], all_texts[1], f"Left shadow/fg text mismatch in {svg_path.name}")
+                    self.assertEqual(all_texts[2], all_texts[3], f"Right shadow/fg text mismatch in {svg_path.name}")
+                    left_label, right_label = all_texts[1], all_texts[3]
+                else:
+                    left_label, right_label = all_texts[0], all_texts[1]
+                for seg_label, seg_w in ((left_label, left_w), (right_label, right_w)):
+                    estimated_w = sum(
+                        11.5 if ord(ch) > 0x2E80 else (7.1 if ch.isupper() else 5.9)
+                        for ch in seg_label
+                    )
+                    self.assertLessEqual(
+                        estimated_w,
+                        seg_w - 8.0,
+                        f"Badge {svg_path.name} label {seg_label!r} too tight: "
+                        f"est={estimated_w:.1f}px vs seg_w={seg_w:.1f}px",
+                    )
 
                 for token in EXCLUDED_PROJECTS:
                     self.assertNotIn(token.lower(), svg_low, f"Excluded project {token!r} in {svg_path.name}")

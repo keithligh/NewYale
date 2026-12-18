@@ -1,8 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="342" height="26" viewBox="0 0 342 26" role="img" aria-label="Clean-Room: Eitel · 1888 SR · Meyer-Wempe">
-  <title>Clean-Room: Eitel · 1888 SR · Meyer-Wempe</title>
-  <rect x="1" y="1" width="340" height="24" rx="12" fill="#FAF7F2" stroke="#C9C0B1" stroke-width="1.2"/>
-  <circle cx="13" cy="13" r="3.8" fill="#0D7A6F"/>
-  <text x="69" y="16.5" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.4" fill="#475569">CLEAN-ROOM</text>
-  <line x1="118" y1="6" x2="118" y2="20" stroke="#D5CEC2" stroke-width="1.2"/>
-  <text x="228" y="16.8" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#0B253A">Eitel · 1888 SR · Meyer-Wempe</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="20" viewBox="0 0 222 20" role="img" aria-label="phonology: clean-room 1888–1947">
+  <title>phonology: clean-room 1888–1947</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".08"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="222" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="74" height="20" fill="#1e293b"/>
+    <rect x="74" width="148" height="20" fill="#ff5a36"/>
+    <rect width="222" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text aria-hidden="true" x="37" y="15" fill="#010101" fill-opacity=".25">phonology</text>
+    <text x="37" y="14">phonology</text>
+    <text aria-hidden="true" x="148" y="15" fill="#010101" fill-opacity=".25">clean-room 1888–1947</text>
+    <text x="148" y="14">clean-room 1888–1947</text>
+  </g>
 </svg>

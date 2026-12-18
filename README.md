@@ -1,33 +1,35 @@
-<table>
-  <tr>
-    <td width="116" align="center" valign="middle">
-      <img src="docs/assets/newyale-logo.svg" alt="Cantonese Phonetic Input Method Emblem" width="96" height="96" />
-    </td>
-    <td valign="middle">
-      <h1>NewYale Cantonese (<code>新耶魯</code>)</h1>
-      <strong>Multi-Habit Hong Kong Cantonese <code>.cin</code> Phonetic Table</strong><br />
-      A clean-room, deterministic, license-firewalled single-character table uniting six everyday Hong Kong spelling habits plus 1-hop spoken lazy sounds (<code>懶音</code>)—built for <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong>'s offline dynamic frequency learning.<br />
-      <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong> — <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> · <a href="https://keithli.com">keithli.com</a> · Sister engine: <a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a> &nbsp;|&nbsp; <strong>English</strong> / <a href="README.zh-HK.md">繁體中文</a></sub>
-    </td>
-  </tr>
-</table>
+# <img src="docs/assets/logo.png" alt="NewYale Cantonese IME" width="36" height="36" align="absmiddle" /> NewYale Cantonese (`新耶魯`)
 
-<p>
-  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-en.svg" alt="Star on GitHub" height="26" /></a>
-  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-en.svg" alt="Engine: KeyKeyWin .cin Table" height="26" /></a>
-  <a href="#supported-spelling-habits--page-1-benchmarks"><img src="docs/assets/badge-habits-en.svg" alt="6 Habits + 懶音: 2,380 Keys · 170,973 Pairs" height="26" /></a>
-  <a href="#supported-spelling-habits--page-1-benchmarks"><img src="docs/assets/badge-coverage-en.svg" alt="Lexicon: 27,050 CJK + HKSCS" height="26" /></a>
-  <a href="#historical-lineage-clean-room-research--license-firewall"><img src="docs/assets/badge-cleanroom-en.svg" alt="Clean-Room: Eitel · 1888 SR · Meyer-Wempe" height="26" /></a>
-  <a href="#building-verification--repository-layout"><img src="docs/assets/badge-python-en.svg" alt="Builder: Python Stdlib · 0 Deps" height="26" /></a>
-  <a href="LICENSE"><img src="docs/assets/badge-license.svg" alt="License: MIT / CC-BY-4.0" height="26" /></a>
-  <a href="README.zh-HK.md"><img src="docs/assets/badge-lang-zh.svg" alt="繁體中文版" height="26" /></a>
-</p>
+[![Star on GitHub](docs/assets/badge-star-en.svg)](https://github.com/keithligh/NewYale)
+[![Engine: KeyKeyWin .cin](docs/assets/badge-sister-en.svg)](https://github.com/keithligh/KeyKeyWin)
+[![Keys: 2,380 · 170,973 pairs](docs/assets/badge-habits-en.svg)](#supported-spelling-habits--page-1-benchmarks)
+[![Lexicon: 27,050 CJK + HKSCS](docs/assets/badge-coverage-en.svg)](#supported-spelling-habits--page-1-benchmarks)
+[![Phonology: Clean-Room 1888–1947](docs/assets/badge-cleanroom-en.svg)](#historical-lineage-clean-room-research--license-firewall)
+[![Python: 3.8+ · 0 deps](docs/assets/badge-python-en.svg)](#building-verification--repository-layout)
+[![License: MIT / CC-BY-4.0](docs/assets/badge-license.svg)](LICENSE)
+[![繁體中文](docs/assets/badge-lang-zh.svg)](README.zh-HK.md)
 
-**Jump to:** [Why NewYale Exists](#why-newyale-exists) · [Spelling Habits & Benchmarks](#supported-spelling-habits--page-1-benchmarks) · [Using in KeyKeyWin](#using-newyale-in-keykeywin) · [4-Tier Ranking Design](#phonological-synthesis--4-tier-ranking-design) · [Historical Research & Firewall](#historical-lineage-clean-room-research--license-firewall) · [Build & Verify](#building-verification--repository-layout) · [Star & Updates](#star--follow-updates)
+**Multi-habit Hong Kong Cantonese `.cin` phonetic input table** — a clean-room, deterministic, license-firewalled single-character table uniting six everyday Hong Kong spelling habits plus 1-hop spoken lazy sounds (`懶音`) without tone numbers, built for **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**'s offline dynamic frequency learning.
 
-<p>
-  <img src="docs/assets/hero-showcase.svg" alt="NewYale Multi-Habit Hong Kong Cantonese Convergence Map" width="100%" />
-</p>
+NewYale (`新耶魯`) created by **Keith Li** — [LinkedIn](https://www.linkedin.com/in/keithlihk/) · [keithli.com](https://keithli.com) · Sister engine: **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** &nbsp;|&nbsp; **English** / [繁體中文](README.zh-HK.md)
+
+Enjoying `NewYale`? Give **[keithligh/NewYale](https://github.com/keithligh/NewYale)** a **★ Star** on GitHub (and check out **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**) so more Hong Kong and overseas Cantonese typists can discover it.
+
+**Contents:** [Quick Examples](#quick-examples-type-the-way-you-already-spell) · [Why NewYale Exists](#why-newyale-exists) · [Spelling Habits & Benchmarks](#supported-spelling-habits--page-1-benchmarks) · [Using in KeyKeyWin](#using-newyale-in-keykeywin) · [4-Tier Ranking Design](#phonological-synthesis--4-tier-ranking-design) · [Historical Research & Firewall](#historical-lineage-clean-room-research--license-firewall) · [Build & Verify](#building-verification--repository-layout) · [Star & Updates](#star--follow-updates)
+
+---
+
+## Quick Examples: Type the Way You Already Spell
+
+Every example below lands directly on **Page 1 (`#1–#10`)** in `NewYale.cin` with plain `a..z` keys and zero tone numbers—before KeyKeyWin's dynamic usage learning even starts:
+
+| Target | Everyday Hong Kong Keys That All Find It (Initial Rank) | Habits Demonstrated |
+| :---: | :--- | :--- |
+| **關** | `gwaan` (`#1`) · `kwan` (`#2`) · `kwaan` (`#1`) · `guan` (`#1`) | Yale · Eitel/HKID · 1888 SR / Meyer–Wempe · Guangdong |
+| **我** | `ngo` · `or` · `ngoh` · `ngor` · `oh` (`#1`, exact same `156` ordered entries) | Exact sibling key equivalence (`EQUIVALENT_KEY_GROUPS`) |
+| **俊** | `jeun` (`#1`) · `chun` (`#2`) · `jun` (`#2`) · `dzoen` (`#1`) · `zeon` (`#1`) | Yale · HKID · Sidney Lau · EduHK · Pure Jyutping |
+| **磡 / 姚 / 新 / 蔡** | `hom` (`#9`) · `iu` (`#6`) · `sun` (`#1`) · `choy` (`#10`) | 1888 SR / Meyer–Wempe `-om`, unspelt `i-`, HK `[ɐ]`, surname `-oy` |
+| **你 / 識 / 生** | `lei`/`li`/`lee` (`#1`) · `sit` (`#2`) · `saan` (`#4`) | 1-hop spoken `懶音` (`n ↔ l`, `-k ↔ -t`, `-ng ↔ -n`) |
 
 ---
 
@@ -49,12 +51,6 @@ Cantonese speakers in Hong Kong never grew up with one single universal romanisa
 | **Lexicon & Key Scope** | `2,380` distinct keys · `27,050` unique single characters (including common HKSCS Plane-2 glyphs and multi-syllable single-character ligatures) · `170,973` `(key, char)` pairs · max key length `9` |
 | **File Size & SHA-256** | `1,487,210` bytes (`~1.42 MiB`) · `3e5a66617c50d1a6db0d93a8628a4c3ff7699a4586f89abaa05b48295c1bce41` |
 | **Licensing** | Generator, clean-room phonological converters, and tests: **MIT** · Generated `NewYale.cin`: **MIT** compilation / **CC-BY-4.0** Adapted Material |
-
-<p>
-  <a href="https://github.com/keithligh/NewYale">
-    <img src="docs/assets/star-banner-en.svg" alt="Star keithligh/NewYale on GitHub" width="100%" />
-  </a>
-</p>
 
 ---
 
@@ -118,9 +114,19 @@ To load the latest `NewYale.cin` from this repository as a custom table in KeyKe
 
 ## Phonological Synthesis & 4-Tier Ranking Design
 
-<p>
-  <img src="docs/assets/architecture-overview.svg" alt="NewYale Clean-Room Synthesis Funnel and 4-Tier Priority Strata" width="100%" />
-</p>
+```mermaid
+flowchart LR
+  S["Pinned Permissive Corpora (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::src --> H["HK Hygiene & Colloquial Protection"]:::proc
+  H --> LA["Layer A: 1-Hop Spoken 懶音 (Initial & Coda)"]:::proc
+  LA --> LB["Layer B: 6 Orthographic Renderers (Yale · Sidney Lau · HK 1888–1947 · EduHK · Guangdong · Jyutping)"]:::proc
+  LB --> T["4-Tier Zero-Interleaving Sort (Tier 0 HK/Yale -> Tier 1 Jyutping -> Tier 2/3 Rare)"]:::tier
+  T --> OUT["NewYale.cin (2,380 keys · 27,050 chars · 170,973 pairs)"]:::out
+
+  classDef src fill:#EFF6FF,stroke:#0088FF,stroke-width:1.5px,color:#0F172A;
+  classDef proc fill:#ECFDF5,stroke:#00B87C,stroke-width:1.5px,color:#0F172A;
+  classDef tier fill:#FFF7ED,stroke:#FF5A36,stroke-width:1.5px,color:#0F172A;
+  classDef out fill:#FEF9C3,stroke:#FFB800,stroke-width:2px,color:#111827;
+```
 
 Rather than maintaining ad-hoc word overrides or multiplying every variation together, `build_newyale_cin.py` runs a deterministic synthesis pipeline that keeps total table size comfortably under KeyKeyWin's `250,000`-pair budget (`170,973` pairs).
 
@@ -204,7 +210,7 @@ python build_newyale_cin.py --verify
 # 3. Run the 10-test suite (license firewall & creator credit, KeyKeyWin .cin conformance,
 #    ngo/or/ngoh equivalence, 7-char benchmarks, multi-habit & 懶音 coverage, hygiene,
 #    colloquial/morpheme/HK-variant rankings, 4-tier Jyutping demotion, 1888/1947 rules,
-#    and bilingual README / bespoke SVG asset & CTA integrity)
+#    and bilingual README / flat badge, logo, Mermaid & CTA integrity)
 python -m unittest discover -s tests -v
 ```
 
@@ -215,9 +221,9 @@ NewYale/
 ├── NewYale.cin                 # Deterministically built UTF-8 (no BOM), LF table for KeyKeyWin
 ├── build_newyale_cin.py        # Clean-room Python 3.8+ stdlib-only generator & --verify checker
 ├── docs/
-│   └── assets/                 # Bespoke Cantonese+IME emblem, editorial capsules, Star CTA cards & diagrams
+│   └── assets/                 # Clean inline icon (logo.png) + 20px flat GitHub badges
 ├── tests/
-│   └── test_newyale_cin.py     # Automated firewall, KeyKeyWin .cin parser, ranking & SVG/README tests
+│   └── test_newyale_cin.py     # Automated firewall, KeyKeyWin .cin parser, ranking & README/asset tests
 ├── THIRD_PARTY_NOTICES.md      # Complete upstream attributions, SHA-256 pins & firewall scope
 ├── LICENSE                     # MIT License
 ├── README.md                   # English documentation
@@ -228,12 +234,9 @@ NewYale/
 
 ## Star & Follow Updates
 
-<p>
-  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-en.svg" alt="Star on GitHub" height="26" /></a>
-  <a href="https://github.com/keithligh/NewYale/releases"><img src="docs/assets/badge-watch-en.svg" alt="Watch Releases" height="26" /></a>
-  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-en.svg" alt="Engine: KeyKeyWin .cin Table" height="26" /></a>
-  <a href="#why-newyale-exists"><img src="docs/assets/badge-community-en.svg" alt="Heritage: Keep 我手寫我口 Alive" height="26" /></a>
-</p>
+[![Star on GitHub](docs/assets/badge-star-en.svg)](https://github.com/keithligh/NewYale)
+[![Watch Releases](docs/assets/badge-watch-en.svg)](https://github.com/keithligh/NewYale/releases)
+[![Engine: KeyKeyWin .cin](docs/assets/badge-sister-en.svg)](https://github.com/keithligh/KeyKeyWin)
 
 If **`NewYale` (`新耶魯`)** lets you write Hong Kong Cantonese naturally in the spelling habit you already use:
 

@@ -1,33 +1,35 @@
-<table>
-  <tr>
-    <td width="116" align="center" valign="middle">
-      <img src="docs/assets/newyale-logo.svg" alt="粵語拼音輸入法標誌" width="96" height="96" />
-    </td>
-    <td valign="middle">
-      <h1>新耶魯粵語碼表 (<code>NewYale.cin</code>)</h1>
-      <strong>多習慣香港粵語拼音 <code>.cin</code> 單字碼表</strong><br />
-      一套 100% 淨室研發、可重現建置、嚴守寬鬆開源防火牆的香港粵語碼表——融會六大日常拼法習慣及單步口語<code>懶音</code>，專為姊妹引擎 <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong> 的離線動態詞頻學習而設。<br />
-      <sub>新耶魯 (<code>NewYale</code>) created by <strong>Keith Li</strong>（由 <strong>Keith Li</strong> 原創研發）— <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> · <a href="https://keithli.com">keithli.com</a> · 姊妹引擎：<a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a> &nbsp;|&nbsp; <a href="README.md">English</a> / <strong>繁體中文</strong></sub>
-    </td>
-  </tr>
-</table>
+# <img src="docs/assets/logo.png" alt="新耶魯粵語輸入法" width="36" height="36" align="absmiddle" /> 新耶魯粵語碼表 (`NewYale.cin`)
 
-<p>
-  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-zh.svg" alt="按 Star 支持專案" height="26" /></a>
-  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-zh.svg" alt="對應引擎: KeyKeyWin 專用 .cin" height="26" /></a>
-  <a href="#支援拼法層級與首頁基準實測"><img src="docs/assets/badge-habits-zh.svg" alt="六大習慣 + 懶音: 2,380 鍵 · 170,973 項" height="26" /></a>
-  <a href="#支援拼法層級與首頁基準實測"><img src="docs/assets/badge-coverage-zh.svg" alt="收字規模: 27,050 漢字 + HKSCS" height="26" /></a>
-  <a href="#歷史音韻考證淨室研發與授權防火牆"><img src="docs/assets/badge-cleanroom-zh.svg" alt="淨室考證: 歐德理 · 1888 標準 · Meyer-Wempe" height="26" /></a>
-  <a href="#可重現建置驗證與檔案結構"><img src="docs/assets/badge-python-zh.svg" alt="建置工具: 純 Python · 零依賴" height="26" /></a>
-  <a href="LICENSE"><img src="docs/assets/badge-license.svg" alt="License: MIT / CC-BY-4.0" height="26" /></a>
-  <a href="README.md"><img src="docs/assets/badge-lang-en.svg" alt="English Docs" height="26" /></a>
-</p>
+[![按 Star 支持專案](docs/assets/badge-star-zh.svg)](https://github.com/keithligh/NewYale)
+[![對應引擎: KeyKeyWin .cin](docs/assets/badge-sister-zh.svg)](https://github.com/keithligh/KeyKeyWin)
+[![拼鍵規模: 2,380 鍵 · 170,973 項](docs/assets/badge-habits-zh.svg)](#支援拼法層級與首頁基準實測)
+[![收字規模: 27,050 漢字 + HKSCS](docs/assets/badge-coverage-zh.svg)](#支援拼法層級與首頁基準實測)
+[![音韻考證: 淨室考證 1888–1947](docs/assets/badge-cleanroom-zh.svg)](#歷史音韻考證淨室研發與授權防火牆)
+[![建置工具: Python 3.8+ 零依賴](docs/assets/badge-python-zh.svg)](#可重現建置驗證與檔案結構)
+[![License: MIT / CC-BY-4.0](docs/assets/badge-license.svg)](LICENSE)
+[![English Docs](docs/assets/badge-lang-en.svg)](README.md)
 
-**快速目錄：** [設計初衷](#設計初衷兼容每位香港人的拼字習慣) · [拼法與基準實測](#支援拼法層級與首頁基準實測) · [KeyKeyWin 啟用](#在-keykeywin-中啟用與輸入) · [雙層合成與四層排序](#雙層音韻合成與四層零交錯排序) · [歷史考證與防火牆](#歷史音韻考證淨室研發與授權防火牆) · [建置與驗證](#可重現建置驗證與檔案結構) · [Star 支持](#star-支持與版本追蹤)
+**多習慣香港粵語拼音 `.cin` 單字碼表** — 一套 100% 淨室研發、可重現建置、嚴守寬鬆開源防火牆的香港粵語碼表，融會六大日常拼法習慣及單步口語 `懶音`，免輸入聲調數字，專為姊妹引擎 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 的離線動態詞頻學習而設。
 
-<p>
-  <img src="docs/assets/hero-showcase.svg" alt="新耶魯 NewYale 六大香港粵語拼法習慣匯流圖" width="100%" />
-</p>
+新耶魯（`NewYale`）created by **Keith Li**（由 **Keith Li** 原創研發）— [LinkedIn](https://www.linkedin.com/in/keithlihk/) · [keithli.com](https://keithli.com) · 姊妹引擎：**[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** &nbsp;|&nbsp; [English](README.md) / **繁體中文**
+
+覺得「新耶魯」實用？歡迎在 **[keithligh/NewYale](https://github.com/keithligh/NewYale)** 右上角點按 **★ Star**（同時探索姊妹引擎 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**），讓更多香港及海外粵語用家認識這套開源碼表。
+
+**快速目錄：** [快速體驗](#快速體驗沿用你最熟悉的香港拼法) · [設計初衷](#設計初衷兼容每位香港人的拼字習慣) · [拼法與基準實測](#支援拼法層級與首頁基準實測) · [KeyKeyWin 啟用](#在-keykeywin-中啟用與輸入) · [雙層合成與四層排序](#雙層音韻合成與四層零交錯排序) · [歷史考證與防火牆](#歷史音韻考證淨室研發與授權防火牆) · [建置與驗證](#可重現建置驗證與檔案結構) · [Star 支持](#star-支持與版本追蹤)
+
+---
+
+## 快速體驗：沿用你最熟悉的香港拼法
+
+以下日常例子全數僅需純 `a..z` 字母、毋須聲調數字，並於 KeyKeyWin 開始動態學習前即直接落在 **第 1 頁（`#1–#10`）**：
+
+| 目標漢字 | 全部可即時打出該字的常見拼法（初始順位） | 對應拼法傳統 |
+| :---: | :--- | :--- |
+| **關** | `gwaan` (`#1`) · `kwan` (`#2`) · `kwaan` (`#1`) · `guan` (`#1`) | 耶魯 · 歐德理／香港證件 · 1888 標準／Meyer–Wempe · 廣東拼法 |
+| **我** | `ngo` · `or` · `ngoh` · `ngor` · `oh`（`#1`，完全一致的 `156` 個候選字序） | 完全等效同義鍵組（`EQUIVALENT_KEY_GROUPS`） |
+| **俊** | `jeun` (`#1`) · `chun` (`#2`) · `jun` (`#2`) · `dzoen` (`#1`) · `zeon` (`#1`) | 耶魯 · 港式證件 · 劉錫祥 · 教院 · 純粵拼 |
+| **磡 / 姚 / 新 / 蔡** | `hom` (`#9`) · `iu` (`#6`) · `sun` (`#1`) · `choy` (`#10`) | 1888 標準／Meyer–Wempe `-om`、省寫 `i-`、港式 `[ɐ]`、姓氏 `-oy` |
+| **你 / 識 / 生** | `lei`/`li`/`lee` (`#1`) · `sit` (`#2`) · `saan` (`#4`) | 單步香港口語 `懶音`（`n ↔ l`、`-k ↔ -t`、`-ng ↔ -n`） |
 
 ---
 
@@ -49,12 +51,6 @@
 | **收字與鍵數規模** | `2,380` 個獨立拼鍵 · `27,050` 個單字（涵蓋常用 HKSCS 第二平面字及單字多音節合體字）· `170,973` 組 `(鍵, 字)` 配對 · 最長鍵長 `9` |
 | **檔案大小與 SHA-256** | `1,487,210` 位元組（約 `1.42 MiB`）· `3e5a66617c50d1a6db0d93a8628a4c3ff7699a4586f89abaa05b48295c1bce41` |
 | **開源授權** | 生成程式、淨室音韻轉寫器與測試套件：**MIT** · 生成之 `NewYale.cin`：**MIT** 編纂 / **CC-BY-4.0** 改作素材 |
-
-<p>
-  <a href="https://github.com/keithligh/NewYale">
-    <img src="docs/assets/star-banner-zh.svg" alt="在 GitHub 為 NewYale 點按 Star" width="100%" />
-  </a>
-</p>
 
 ---
 
@@ -118,9 +114,19 @@
 
 ## 雙層音韻合成與四層零交錯排序
 
-<p>
-  <img src="docs/assets/architecture-overview.svg" alt="新耶魯 NewYale 淨室合成管線與四層零交錯優先架構圖" width="100%" />
-</p>
+```mermaid
+flowchart LR
+  S["SHA-256 鎖定寬鬆語料 (yuetyam CC0 + CanCLID CC-BY-4.0)"]:::src --> H["香港字頻衛生與口語讀音保護"]:::proc
+  H --> LA["Layer A：單步口語懶音 (聲母與韻尾)"]:::proc
+  LA --> LB["Layer B：六大獨立轉寫器 (耶魯 · 劉錫祥 · 1888–1947 港式 · 教院 · 廣東 · 粵拼)"]:::proc
+  LB --> T["四層零交錯排序 (Tier 0 港式/耶魯 -> Tier 1 粵拼 -> Tier 2/3 罕見字)"]:::tier
+  T --> OUT["NewYale.cin (2,380 鍵 · 27,050 字 · 170,973 組配對)"]:::out
+
+  classDef src fill:#EFF6FF,stroke:#0088FF,stroke-width:1.5px,color:#0F172A;
+  classDef proc fill:#ECFDF5,stroke:#00B87C,stroke-width:1.5px,color:#0F172A;
+  classDef tier fill:#FFF7ED,stroke:#FF5A36,stroke-width:1.5px,color:#0F172A;
+  classDef out fill:#FEF9C3,stroke:#FFB800,stroke-width:2px,color:#111827;
+```
 
 `build_newyale_cin.py` 摒棄零散硬編碼字詞補丁或無節制笛卡兒乘積，透過確定性音韻合成管線將總配對數穩健控制在 KeyKeyWin `250,000` 上限之內（現為 `170,973` 組）。
 
@@ -203,7 +209,7 @@ python build_newyale_cin.py --verify
 
 # 3. 執行 10 項自動化單元測試（授權防火牆與作者署名、KeyKeyWin .cin 規格、
 #    ngo/or/ngoh 等效鍵、七大基準字、六大習慣與懶音、字形衛生、口語與香港變體排名、
-#    四層粵拼置底、1888/1947 歷史規則，以及雙語 README／原創 SVG 與 CTA 完整性）
+#    四層粵拼置底、1888/1947 歷史規則，以及雙語 README／標準徽章、圖示、Mermaid 與 CTA 完整性）
 python -m unittest discover -s tests -v
 ```
 
@@ -214,9 +220,9 @@ NewYale/
 ├── NewYale.cin                 # 確定性生成之 KeyKeyWin 專用 UTF-8（無 BOM）LF 碼表
 ├── build_newyale_cin.py        # 淨室 Python 3.8+ 零依賴建置與 --verify 校驗工具
 ├── docs/
-│   └── assets/                 # 原創粵語輸入法標誌、膠囊標籤、Star 卡片與匯流／架構圖
+│   └── assets/                 # 簡約標題圖示 (logo.png) 與 20px 標準扁平 GitHub 徽章
 ├── tests/
-│   └── test_newyale_cin.py     # 授權防火牆、KeyKeyWin .cin 規格、排序與 SVG/README 測試
+│   └── test_newyale_cin.py     # 授權防火牆、KeyKeyWin .cin 規格、排序與 README／素材測試
 ├── THIRD_PARTY_NOTICES.md      # 完整第三方授權聲明、SHA-256 鎖定值與防火牆範圍
 ├── LICENSE                     # MIT 開源授權條款
 ├── README.md                   # English documentation
@@ -227,12 +233,9 @@ NewYale/
 
 ## Star 支持與版本追蹤
 
-<p>
-  <a href="https://github.com/keithligh/NewYale"><img src="docs/assets/badge-star-zh.svg" alt="按 Star 支持專案" height="26" /></a>
-  <a href="https://github.com/keithligh/NewYale/releases"><img src="docs/assets/badge-watch-zh.svg" alt="追蹤新版本發佈" height="26" /></a>
-  <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-zh.svg" alt="對應引擎: KeyKeyWin 專用 .cin" height="26" /></a>
-  <a href="#設計初衷兼容每位香港人的拼字習慣"><img src="docs/assets/badge-community-zh.svg" alt="粵語傳承: 守護香港 我手寫我口" height="26" /></a>
-</p>
+[![按 Star 支持專案](docs/assets/badge-star-zh.svg)](https://github.com/keithligh/NewYale)
+[![追蹤新版本發佈](docs/assets/badge-watch-zh.svg)](https://github.com/keithligh/NewYale/releases)
+[![對應引擎: KeyKeyWin .cin](docs/assets/badge-sister-zh.svg)](https://github.com/keithligh/KeyKeyWin)
 
 如果 **「新耶魯 `NewYale`」** 讓你終於可以用自己最順手的香港拼法流暢打粵語，而毋須硬背全新學術方案：
 
