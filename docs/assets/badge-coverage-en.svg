@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="20" viewBox="0 0 192 20" role="img" aria-label="lexicon: 27,050 CJK + HKSCS">
-  <title>lexicon: 27,050 CJK + HKSCS</title>
-  <clipPath id="r">
-    <rect width="192" height="20" rx="3" fill="#fff"/>
-  </clipPath>
-  <g clip-path="url(#r)">
-    <rect width="56" height="20" fill="#24292f"/>
-    <rect x="56" width="136" height="20" fill="#15803d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="24" viewBox="0 0 220 24" role="img" aria-label="Lexicon: 27,050 Chars · HKSCS">
+  <title>Lexicon: 27,050 Chars · HKSCS</title>
+  <defs>
+    <linearGradient id="satin-coverage-en" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="clip-coverage-en">
+      <rect width="220" height="24" rx="6" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-coverage-en)">
+    <rect width="72" height="24" fill="#0F172A"/>
+    <rect x="72" width="148" height="24" fill="#334155"/>
+    <rect width="220" height="24" fill="url(#satin-coverage-en)"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="28" y="14">lexicon</text>
-    <text x="124" y="14">27,050 CJK + HKSCS</text>
+  <rect x="0.5" y="0.5" width="219" height="23" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g text-anchor="middle" font-family="Segoe UI,-apple-system,BlinkMacSystemFont,Microsoft JhengHei UI,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="36" y="16" fill="#E2E8F0" letter-spacing="0.5">LEXICON</text>
+    <text x="146" y="16" fill="#FFFFFF">27,050 Chars · HKSCS</text>
   </g>
 </svg>

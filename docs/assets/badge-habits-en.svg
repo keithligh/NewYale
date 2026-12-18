@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="186" height="20" viewBox="0 0 186 20" role="img" aria-label="keys: 2,380 · 170,973 pairs">
-  <title>keys: 2,380 · 170,973 pairs</title>
-  <clipPath id="r">
-    <rect width="186" height="20" rx="3" fill="#fff"/>
-  </clipPath>
-  <g clip-path="url(#r)">
-    <rect width="42" height="20" fill="#24292f"/>
-    <rect x="42" width="144" height="20" fill="#15803d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="24" viewBox="0 0 222 24" role="img" aria-label="Spelling: 6 HK Habits + 懶音">
+  <title>Spelling: 6 HK Habits + 懶音</title>
+  <defs>
+    <linearGradient id="satin-habits-en" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="clip-habits-en">
+      <rect width="222" height="24" rx="6" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-habits-en)">
+    <rect width="78" height="24" fill="#0F172A"/>
+    <rect x="78" width="144" height="24" fill="#047857"/>
+    <rect width="222" height="24" fill="url(#satin-habits-en)"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="21" y="14">keys</text>
-    <text x="114" y="14">2,380 · 170,973 pairs</text>
+  <rect x="0.5" y="0.5" width="221" height="23" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g text-anchor="middle" font-family="Segoe UI,-apple-system,BlinkMacSystemFont,Microsoft JhengHei UI,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="39" y="16" fill="#E2E8F0" letter-spacing="0.5">SPELLING</text>
+    <text x="150" y="16" fill="#FFFFFF">6 HK Habits + 懶音</text>
   </g>
 </svg>

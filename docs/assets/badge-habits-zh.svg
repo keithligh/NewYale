@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="222" height="20" viewBox="0 0 222 20" role="img" aria-label="拼鍵規模: 2,380 鍵 · 170,973 項">
-  <title>拼鍵規模: 2,380 鍵 · 170,973 項</title>
-  <clipPath id="r">
-    <rect width="222" height="20" rx="3" fill="#fff"/>
-  </clipPath>
-  <g clip-path="url(#r)">
-    <rect width="68" height="20" fill="#24292f"/>
-    <rect x="68" width="154" height="20" fill="#15803d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="24" viewBox="0 0 178 24" role="img" aria-label="拼法兼容: 六大習慣 + 懶音">
+  <title>拼法兼容: 六大習慣 + 懶音</title>
+  <defs>
+    <linearGradient id="satin-habits-zh" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="clip-habits-zh">
+      <rect width="178" height="24" rx="6" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-habits-zh)">
+    <rect width="68" height="24" fill="#0F172A"/>
+    <rect x="68" width="110" height="24" fill="#047857"/>
+    <rect width="178" height="24" fill="url(#satin-habits-zh)"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="34" y="14">拼鍵規模</text>
-    <text x="145" y="14">2,380 鍵 · 170,973 項</text>
+  <rect x="0.5" y="0.5" width="177" height="23" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g text-anchor="middle" font-family="Segoe UI,-apple-system,BlinkMacSystemFont,Microsoft JhengHei UI,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="34" y="16" fill="#E2E8F0">拼法兼容</text>
+    <text x="123" y="16" fill="#FFFFFF">六大習慣 + 懶音</text>
   </g>
 </svg>

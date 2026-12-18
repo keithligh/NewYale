@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="96" viewBox="0 0 960 96" role="img" aria-label="在 GitHub 為新耶魯點按 Star，讓更多香港及海外粵語用家認識這套開源碼表">
+  <title>在 GitHub 為新耶魯點按 Star</title>
+  <defs>
+    <linearGradient id="banner-shell-zh" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="pill-jade-zh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <!-- Double-Bezel Outer Shell -->
+  <rect x="1" y="1" width="958" height="94" rx="16" fill="url(#banner-shell-zh)" stroke="#334155" stroke-width="1.2"/>
+  <!-- Double-Bezel Inner Recessed Chamber -->
+  <rect x="7" y="7" width="946" height="82" rx="12" fill="#111C2D" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Left Jade Emblem -->
+  <rect x="24" y="24" width="48" height="48" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1.2"/>
+  <polygon points="0,-6 1.41,-1.94 5.71,-1.85 2.28,0.74 3.53,4.85 0,2.40 -3.53,4.85 -2.28,0.74 -5.71,-1.85 -1.41,-1.94" transform="translate(48 48.2) scale(2.0)" fill="#FDE047"/>
+  <!-- Editorial Copy -->
+  <g font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif">
+    <text x="90" y="42" font-size="15.5" font-weight="700" fill="#F8FAFC">珍惜「我手寫我口」、喜歡沿用自己習慣打香港粵語？</text>
+    <text x="90" y="65" font-size="12.5" font-weight="400" fill="#CBD5E1">歡迎在 GitHub 右上角點按 Star，讓更多香港及海外粵語用家認識「新耶魯」。</text>
+  </g>
+  <!-- Button-in-Button Island Pill CTA -->
+  <rect x="732" y="24" width="204" height="48" rx="24" fill="url(#pill-jade-zh)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="812" y="53" text-anchor="middle" font-family="Segoe UI,Microsoft JhengHei UI,-apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">在 GitHub 按 Star</text>
+  <circle cx="911" cy="48" r="17" fill="#064E3B" stroke="#34D399" stroke-opacity="0.35" stroke-width="1"/>
+  <polygon points="0,-6 1.41,-1.94 5.71,-1.85 2.28,0.74 3.53,4.85 0,2.40 -3.53,4.85 -2.28,0.74 -5.71,-1.85 -1.41,-1.94" transform="translate(911 48.2) scale(1.22)" fill="#FDE047"/>
+</svg>

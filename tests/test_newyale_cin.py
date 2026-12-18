@@ -165,8 +165,7 @@ def inspect_png_rgba(
         (4, sample_y): tuple(rows[sample_y][4 * 4 : 4 * 4 + 4]),
         (width - 5, sample_y): tuple(rows[sample_y][(width - 5) * 4 : (width - 5) * 4 + 4]),
     }
-    top_y = min(20, height - 1)
-    top_sample = tuple(rows[top_y][sample_x * 4 : sample_x * 4 + 4])
+    center_sample = tuple(rows[sample_y][sample_x * 4 : sample_x * 4 + 4])
 
     jade_pixels = 0
     distinct_opaque_rgb: set[tuple[int, int, int]] = set()
@@ -175,10 +174,10 @@ def inspect_png_rgba(
             r, g, b, a = row[offset], row[offset + 1], row[offset + 2], row[offset + 3]
             if a == 255:
                 distinct_opaque_rgb.add((r, g, b))
-                if g >= 130 and (g - r) > 35 and g >= (b - 15):
+                if g >= 100 and (g - r) >= 25 and g >= (b - 15):
                     jade_pixels += 1
 
-    return width, height, color_type, corners, mid_edges, top_sample, jade_pixels, len(distinct_opaque_rgb)
+    return width, height, color_type, corners, mid_edges, center_sample, jade_pixels, len(distinct_opaque_rgb)
 
 
 def github_heading_slugs(markdown_text: str) -> set[str]:
@@ -994,42 +993,42 @@ class TestNewYaleCin(unittest.TestCase):
                 f"Retired /impeccable artifact must not exist: {retired_impeccable}",
             )
 
-        # Zero giant homemade SVG posters or wireframe logo SVGs
+        # Retired nerdy/legacy assets must stay absent
         for retired_svg in (
             "newyale-logo.svg",
             "hero-showcase.svg",
             "architecture-overview.svg",
-            "star-banner-en.svg",
-            "star-banner-zh.svg",
+            "badge-python-en.svg",
+            "badge-python-zh.svg",
             "badge-community-en.svg",
             "badge-community-zh.svg",
         ):
             self.assertFalse(
                 (ASSETS_DIR / retired_svg).exists(),
-                f"Retired website-style SVG poster/asset must not exist: docs/assets/{retired_svg}",
+                f"Retired legacy/nerdy SVG asset must not exist: docs/assets/{retired_svg}",
             )
 
         cin_sha256 = hashlib.sha256(self.raw_bytes).hexdigest()
         entries = self.parsed["entries"]
         quick_example_checks = (
-            ("gwaan", "關", 1, "`gwaan` (`#1`)"),
-            ("kwan", "關", 2, "`kwan` (`#2`)"),
-            ("kwaan", "關", 1, "`kwaan` (`#1`)"),
-            ("guan", "關", 1, "`guan` (`#1`)"),
-            ("jeun", "俊", 1, "`jeun` (`#1`)"),
-            ("chun", "俊", 2, "`chun` (`#2`)"),
-            ("jun", "俊", 2, "`jun` (`#2`)"),
-            ("dzoen", "俊", 1, "`dzoen` (`#1`)"),
-            ("zeon", "俊", 1, "`zeon` (`#1`)"),
-            ("hom", "磡", 9, "`hom` (`#9`)"),
-            ("iu", "姚", 6, "`iu` (`#6`)"),
-            ("sun", "新", 1, "`sun` (`#1`)"),
-            ("choy", "蔡", 10, "`choy` (`#10`)"),
-            ("lei", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
-            ("li", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
-            ("lee", "你", 1, "`lei`/`li`/`lee` (`#1`)"),
-            ("sit", "識", 2, "`sit` (`#2`)"),
-            ("saan", "生", 4, "`saan` (`#4`)"),
+            ("gwaan", "關", 1, "<kbd>gwaan</kbd> <sub>#1</sub>"),
+            ("kwan", "關", 2, "<kbd>kwan</kbd> <sub>#2</sub>"),
+            ("kwaan", "關", 1, "<kbd>kwaan</kbd> <sub>#1</sub>"),
+            ("guan", "關", 1, "<kbd>guan</kbd> <sub>#1</sub>"),
+            ("jeun", "俊", 1, "<kbd>jeun</kbd> <sub>#1</sub>"),
+            ("chun", "俊", 2, "<kbd>chun</kbd> <sub>#2</sub>"),
+            ("jun", "俊", 2, "<kbd>jun</kbd> <sub>#2</sub>"),
+            ("dzoen", "俊", 1, "<kbd>dzoen</kbd> <sub>#1</sub>"),
+            ("zeon", "俊", 1, "<kbd>zeon</kbd> <sub>#1</sub>"),
+            ("hom", "磡", 9, "<kbd>hom</kbd> <sub>#9</sub>"),
+            ("iu", "姚", 6, "<kbd>iu</kbd> <sub>#6</sub>"),
+            ("sun", "新", 1, "<kbd>sun</kbd> <sub>#1</sub>"),
+            ("choy", "蔡", 10, "<kbd>choy</kbd> <sub>#10</sub>"),
+            ("lei", "你", 1, "<kbd>lei</kbd>/<kbd>li</kbd>/<kbd>lee</kbd> <sub>#1</sub>"),
+            ("li", "你", 1, "<kbd>lei</kbd>/<kbd>li</kbd>/<kbd>lee</kbd> <sub>#1</sub>"),
+            ("lee", "你", 1, "<kbd>lei</kbd>/<kbd>li</kbd>/<kbd>lee</kbd> <sub>#1</sub>"),
+            ("sit", "識", 2, "<kbd>sit</kbd> <sub>#2</sub>"),
+            ("saan", "生", 4, "<kbd>saan</kbd> <sub>#4</sub>"),
         )
 
         readme_specs = (
@@ -1039,13 +1038,15 @@ class TestNewYaleCin(unittest.TestCase):
                 "## Author",
                 (
                     "docs/assets/logo.png",
+                    "docs/assets/hero-showcase.png",
+                    "docs/assets/star-banner-en.svg",
+                    "docs/assets/architecture-overview-en.svg",
                     "docs/assets/badge-star-en.svg",
                     "docs/assets/badge-watch-en.svg",
                     "docs/assets/badge-sister-en.svg",
                     "docs/assets/badge-habits-en.svg",
                     "docs/assets/badge-coverage-en.svg",
                     "docs/assets/badge-cleanroom-en.svg",
-                    "docs/assets/badge-python-en.svg",
                     "docs/assets/badge-license.svg",
                     "docs/assets/badge-lang-zh.svg",
                 ),
@@ -1056,17 +1057,26 @@ class TestNewYaleCin(unittest.TestCase):
                 "## 作者",
                 (
                     "docs/assets/logo.png",
+                    "docs/assets/hero-showcase.png",
+                    "docs/assets/star-banner-zh.svg",
+                    "docs/assets/architecture-overview-zh.svg",
                     "docs/assets/badge-star-zh.svg",
                     "docs/assets/badge-watch-zh.svg",
                     "docs/assets/badge-sister-zh.svg",
                     "docs/assets/badge-habits-zh.svg",
                     "docs/assets/badge-coverage-zh.svg",
                     "docs/assets/badge-cleanroom-zh.svg",
-                    "docs/assets/badge-python-zh.svg",
                     "docs/assets/badge-license.svg",
                     "docs/assets/badge-lang-en.svg",
                 ),
             ),
+        )
+
+        forbidden_palette = (
+            "#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6",                                  # KeyKeyWin purple
+            "#555555", '"#555"', "#0d3b66", "#0e7490", "#d97706",                                   # Dull/nerdy colors
+            "#ff5a36", "#ff4d38", "#ff6b2b", "#ff5639", "#ffb800", "#f59e0b", "#f97316", "#ea580c", # Orange/amber
+            "#0066ff", "#00b8ff", "#00b87c", "#0ea5e9", "#e11d48",                                  # Neon/cyber 2020s
         )
 
         referenced_assets: set[str] = set()
@@ -1080,10 +1090,19 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertNotIn("https://github.com/keithligh/NewYale/subscription", text)
                 self.assertIn("https://github.com/keithligh/KeyKeyWin", text)
 
-                # Anti-AI-slop accent-bar guard: zero leading '>' blockquotes or GitHub alert boxes outside fences
+                # Editorial luxury GitHub showcase structure (matching/surpassing KeyKeyWin)
+                self.assertIn('<div align="center">', text, f"Missing centered editorial hero in {label}")
+                self.assertIn("<kbd>", text, f"Missing tactile <kbd> keystroke micro-UI in {label}")
+                self.assertIn("<details>", text, f"Missing <details> progressive disclosure in {label}")
+                self.assertNotIn("```mermaid", text_low, f"Raw Mermaid flowchart found in {label}; use architecture-overview SVG")
+
+                # Anti-AI-slop accent-bar & zero-em-dash / zero-double-dash prose guard
+                self.assertNotIn("\u2014", text, f"Em-dash '—' found in {label}")
+                self.assertNotIn("\u2015", text, f"Horizontal bar '―' found in {label}")
                 in_fence = False
                 for lineno, raw_line in enumerate(text.splitlines(), 1):
-                    if raw_line.strip().startswith("```"):
+                    stripped_line = raw_line.strip()
+                    if stripped_line.startswith("```"):
                         in_fence = not in_fence
                         continue
                     if not in_fence:
@@ -1091,18 +1110,20 @@ class TestNewYaleCin(unittest.TestCase):
                             raw_line.lstrip().startswith(">"),
                             f"Left-border blockquote/accent-bar line found in {label}:{lineno}: {raw_line!r}",
                         )
+                        is_hr = stripped_line == "---"
+                        is_table_sep = stripped_line.startswith("|") and set(stripped_line) <= set("|-: ")
+                        is_html_comment = stripped_line.startswith("<!--") and stripped_line.endswith("-->")
+                        if not (is_hr or is_table_sep or is_html_comment):
+                            self.assertNotIn(
+                                "--",
+                                raw_line,
+                                f"Double dash '--' found in prose at {label}:{lineno}: {raw_line!r}",
+                            )
 
-                # Native styled Mermaid flowchart (calm classic paper-and-ink, zero neon/orange rainbow slop)
-                self.assertIn("```mermaid\nflowchart LR\n", text, f"Missing native Mermaid flowchart in {label}")
-                self.assertIn("classDef step ", text, f"Missing classic step Mermaid classDef in {label}")
-                self.assertIn("classDef out ", text, f"Missing classic out Mermaid classDef in {label}")
-                for bad_hex in (
-                    "#ff5a36", "#ff4d38", "#ff6b2b", "#ff5639", "#ffb800", "#f59e0b", "#f97316", "#fff7ed", "#fef9c3",
-                    "#0066ff", "#00b8ff", "#00b87c", "#0ea5e9", "#e11d48",
-                ):
-                    self.assertNotIn(bad_hex, text_low, f"Disliked orange/neon hex {bad_hex} found in {label}")
+                for bad_hex in forbidden_palette:
+                    self.assertNotIn(bad_hex, text_low, f"Forbidden color {bad_hex} found in {label}")
 
-                # Zero external badge hosts (local self-contained flat Shields SVGs for private repo safety)
+                # Zero external badge hosts (local self-contained assets for private repo safety)
                 for external_host in ("shields.io", "badgen.net"):
                     self.assertNotIn(external_host, text_low, f"External badge host {external_host!r} in {label}")
 
@@ -1154,10 +1175,10 @@ class TestNewYaleCin(unittest.TestCase):
                         f"Broken internal anchor #{anchor} in {label}; valid slugs: {sorted(valid_slugs)}",
                     )
 
-        # Exact bidirectional asset set equality: 18 files (logo.png + 17 flat Shields badges), zero orphans
+        # Exact bidirectional asset set equality: 21 files (2 PNGs + 2 star banners + 2 arch cards + 15 badges), zero orphans
         disk_assets = sorted(p for p in ASSETS_DIR.iterdir() if p.is_file())
         disk_rel = {f"docs/assets/{p.name}" for p in disk_assets}
-        self.assertEqual(len(disk_assets), 18, f"Expected 18 local assets in docs/assets/, found {len(disk_assets)}")
+        self.assertEqual(len(disk_assets), 21, f"Expected 21 local assets in docs/assets/, found {len(disk_assets)}")
         self.assertEqual(
             disk_rel,
             referenced_assets,
@@ -1165,7 +1186,7 @@ class TestNewYaleCin(unittest.TestCase):
             f"orphans={sorted(disk_rel - referenced_assets)}, missing={sorted(referenced_assets - disk_rel)}",
         )
 
-        # Validate tactile multi-tonal Sapphire-Cobalt + Jade-Emerald Spacebar logo.png (256x256 RGBA, transparent corners)
+        # Validate architectural single-keycap Harbour-Ink + Imperial Jade collar logo.png (256x256 RGBA)
         logo_path = ASSETS_DIR / "logo.png"
         self.assertTrue(logo_path.is_file(), "Missing docs/assets/logo.png")
         (
@@ -1174,7 +1195,7 @@ class TestNewYaleCin(unittest.TestCase):
             color_type,
             corner_alphas,
             mid_edges,
-            top_rgba,
+            _logo_center,
             jade_pixels,
             distinct_opaque_rgb,
         ) = inspect_png_rgba(logo_path.read_bytes())
@@ -1183,99 +1204,128 @@ class TestNewYaleCin(unittest.TestCase):
             self.assertEqual(alpha, 0, f"Expected transparent outer corner at {corner} in logo.png, got alpha={alpha}")
         for pt, rgba in mid_edges.items():
             er, eg, eb, ea = rgba
-            self.assertEqual(ea, 255, f"Expected opaque sapphire mid-edge at {pt} in logo.png, got {rgba}")
-            self.assertGreaterEqual(eb, 150, f"Expected blue mid-edge (zero white halo) at {pt} in logo.png, got {rgba}")
-            self.assertGreaterEqual(eb - er, 100, f"Expected blue-dominant mid-edge at {pt} in logo.png, got {rgba}")
-        top_r, top_g, top_b, top_a = top_rgba
-        self.assertEqual(top_a, 255, f"Expected opaque Sapphire-Cobalt top field in logo.png, got {top_rgba}")
-        self.assertGreaterEqual(top_b, 175, f"Expected vibrant Sapphire-Cobalt B>=175 in logo.png, got {top_rgba}")
-        self.assertLessEqual(top_r, 80, f"Expected zero orange/purple R<=80 in logo.png, got {top_rgba}")
-        self.assertGreaterEqual(top_b - top_r, 115, f"Expected vivid blue dominance (B-R>=115) in logo.png, got {top_rgba}")
+            self.assertEqual(ea, 255, f"Expected opaque slate housing mid-edge at {pt} in logo.png, got {rgba}")
+            self.assertLess(er, 160, f"Expected non-white dark slate mid-edge (zero halo) at {pt} in logo.png, got {rgba}")
+            self.assertLess(eg, 170, f"Expected non-white dark slate mid-edge (zero halo) at {pt} in logo.png, got {rgba}")
+            self.assertLess(eb, 190, f"Expected non-white dark slate mid-edge (zero halo) at {pt} in logo.png, got {rgba}")
         self.assertGreaterEqual(
             jade_pixels,
             50,
-            f"Expected multi-tonal Jade-Emerald Spacebar pixels (>=50) in logo.png, got {jade_pixels}",
+            f"Expected Imperial Cantonese Jade collar pixels (>=50) in logo.png, got {jade_pixels}",
         )
         self.assertGreaterEqual(
             distinct_opaque_rgb,
-            100,
-            f"Expected tactile studio shading (>=100 distinct opaque RGB tones, not 1995 2-color flat) in logo.png, got {distinct_opaque_rgb}",
+            500,
+            f"Expected tactile studio shading (>=500 distinct opaque RGB tones) in logo.png, got {distinct_opaque_rgb}",
         )
 
-        # Validate all 17 pure flat matte 20px classic GitHub SVG badges (zero gradients, zero neon/orange/dull/purple)
+        # Validate wide industrial-design hero-showcase.png (1440x640 RGBA, transparent rounded corners)
+        hero_path = ASSETS_DIR / "hero-showcase.png"
+        self.assertTrue(hero_path.is_file(), "Missing docs/assets/hero-showcase.png")
+        (
+            hw,
+            hh,
+            h_color_type,
+            h_corners,
+            _h_edges,
+            h_center,
+            h_jade_pixels,
+            h_distinct_rgb,
+        ) = inspect_png_rgba(hero_path.read_bytes())
+        self.assertEqual((hw, hh, h_color_type), (1440, 640, 6))
+        for corner, alpha in h_corners.items():
+            self.assertEqual(alpha, 0, f"Expected transparent rounded corner at {corner} in hero-showcase.png, got alpha={alpha}")
+        self.assertEqual(h_center[3], 255, f"Expected opaque center in hero-showcase.png, got {h_center}")
+        self.assertGreaterEqual(h_jade_pixels, 200, f"Expected Imperial Jade traces/collar in hero-showcase.png, got {h_jade_pixels}")
+        self.assertGreaterEqual(h_distinct_rgb, 1000, f"Expected rich studio shading in hero-showcase.png, got {h_distinct_rgb}")
+
+        # Validate all 19 SVGs (15 24px couture badges + 2 960x96 star banners + 2 1120x380 architecture cards)
         svg_ns = "{http://www.w3.org/2000/svg}"
-        forbidden_palette = (
-            "#2d1b4e", "#3b1f68", "#7c3aed", "#4c2882", "#5b21b6",                                  # KeyKeyWin purple
-            "#555555", '"#555"', "#0d3b66", "#0e7490", "#d97706",                                   # Dull/nerdy colors
-            "#ff5a36", "#ff4d38", "#ff6b2b", "#ff5639", "#ffb800", "#f59e0b", "#f97316", "#ea580c", # Orange/amber
-            "#0066ff", "#00b8ff", "#00b87c", "#0ea5e9", "#e11d48",                                  # Neon/cyber 2020s
-        )
+        allowed_badge_right = {"#059669", "#047857", "#1e3a8a", "#334155"}
         disk_svgs = sorted(ASSETS_DIR.glob("*.svg"))
-        self.assertEqual(len(disk_svgs), 17, f"Expected 17 flat badge SVGs, found {len(disk_svgs)}")
+        self.assertEqual(len(disk_svgs), 19, f"Expected 19 SVGs in docs/assets/, found {len(disk_svgs)}")
 
         for svg_path in disk_svgs:
-            self.assertTrue(svg_path.name.startswith("badge-"), f"Unexpected non-badge SVG: {svg_path.name}")
             svg_text = svg_path.read_text(encoding="utf-8")
             svg_low = svg_text.lower()
             with self.subTest(svg=svg_path.name):
-                self.assertNotIn("<lineargradient", svg_low, f"2020s/gloss <linearGradient> found in {svg_path.name}")
                 for bad_hex in forbidden_palette:
-                    self.assertNotIn(bad_hex, svg_low, f"Forbidden dull/orange/neon/cloned color {bad_hex} found in {svg_path.name}")
+                    self.assertNotIn(bad_hex, svg_low, f"Forbidden color {bad_hex} found in {svg_path.name}")
                 self.assertNotIn("· ed", svg_low, f"Undefined 'ED' jargon leaked in {svg_path.name}")
-
-                root = ET.fromstring(svg_text)
-                self.assertEqual(root.tag, f"{svg_ns}svg", f"Root tag is not <svg> in {svg_path.name}")
-                total_w = float(root.attrib["width"])
-                self.assertEqual(root.attrib.get("height"), "20", f"Expected standard 20px height in {svg_path.name}")
-                self.assertEqual(
-                    root.attrib.get("viewBox"),
-                    f"0 0 {int(total_w)} 20",
-                    f"Unexpected viewBox in {svg_path.name}",
-                )
-                title_el = root.find(f"{svg_ns}title")
-                self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
-                self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
-
-                # Verify pure flat matte two-segment badge geometry (#24292f classic charcoal left + classic right)
-                clip_group = root.find(f"{svg_ns}g[@clip-path]")
-                self.assertIsNotNone(clip_group, f"Missing clipped background group in {svg_path.name}")
-                bg_rects = clip_group.findall(f"{svg_ns}rect")
-                self.assertEqual(len(bg_rects), 2, f"Expected exactly 2 flat background rects in {svg_path.name}")
-                self.assertEqual(
-                    bg_rects[0].attrib.get("fill", "").lower(),
-                    "#24292f",
-                    f"Expected classic flat #24292f left segment in {svg_path.name}",
-                )
-                left_w = float(bg_rects[0].attrib["width"])
-                right_w = float(bg_rects[1].attrib["width"])
-                self.assertAlmostEqual(left_w + right_w, total_w, places=1)
-
-                # Verify exactly 2 clean <text> nodes (zero drop-shadow blur) and generous horizontal margins
-                all_texts = [
-                    (t.text or "").strip()
-                    for t in root.findall(f".//{svg_ns}text")
-                    if (t.text or "").strip()
-                ]
-                self.assertEqual(len(all_texts), 2, f"Expected 2 clean flat <text> nodes in {svg_path.name}")
-                left_label, right_label = all_texts[0], all_texts[1]
-                for seg_label, seg_w in ((left_label, left_w), (right_label, right_w)):
-                    estimated_w = sum(
-                        11.5 if ord(ch) > 0x2E80 else (7.1 if ch.isupper() else 5.9)
-                        for ch in seg_label
-                    )
-                    self.assertLessEqual(
-                        estimated_w,
-                        seg_w - 8.0,
-                        f"Badge {svg_path.name} label {seg_label!r} too tight: "
-                        f"est={estimated_w:.1f}px vs seg_w={seg_w:.1f}px",
-                    )
-
                 for token in EXCLUDED_PROJECTS:
                     self.assertNotIn(token.lower(), svg_low, f"Excluded project {token!r} in {svg_path.name}")
                 for lic in EXCLUDED_LICENSES:
                     self.assertNotIn(lic.lower(), svg_low, f"Excluded license {lic!r} in {svg_path.name}")
                 for brand in DISALLOWED_BRANDING:
                     self.assertNotIn(brand.lower(), svg_low, f"Disallowed branding {brand!r} in {svg_path.name}")
+
+                root = ET.fromstring(svg_text)
+                self.assertEqual(root.tag, f"{svg_ns}svg", f"Root tag is not <svg> in {svg_path.name}")
+                title_el = root.find(f"{svg_ns}title")
+                self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
+                self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
+                visible_svg_copy = [root.attrib.get("aria-label", ""), title_el.text or ""] + [
+                    (t.text or "") for t in root.findall(f".//{svg_ns}text")
+                ]
+                for copy_str in visible_svg_copy:
+                    self.assertNotIn("\u2014", copy_str, f"Em-dash '—' found in {svg_path.name}: {copy_str!r}")
+                    self.assertNotIn("\u2015", copy_str, f"Horizontal bar '―' found in {svg_path.name}: {copy_str!r}")
+                    self.assertNotIn("--", copy_str, f"Double dash '--' found in {svg_path.name}: {copy_str!r}")
+
+                if svg_path.name.startswith("badge-"):
+                    total_w = float(root.attrib["width"])
+                    self.assertEqual(root.attrib.get("height"), "24", f"Expected couture 24px height in {svg_path.name}")
+                    self.assertEqual(
+                        root.attrib.get("viewBox"),
+                        f"0 0 {int(total_w)} 24",
+                        f"Unexpected viewBox in {svg_path.name}",
+                    )
+                    clip_group = root.find(f"{svg_ns}g[@clip-path]")
+                    self.assertIsNotNone(clip_group, f"Missing clipped background group in {svg_path.name}")
+                    bg_rects = clip_group.findall(f"{svg_ns}rect")
+                    self.assertEqual(len(bg_rects), 3, f"Expected 2 couture segments + satin overlay in {svg_path.name}")
+                    self.assertEqual(
+                        bg_rects[0].attrib.get("fill", "").lower(),
+                        "#0f172a",
+                        f"Expected Deep Harbour Ink #0f172a left segment in {svg_path.name}",
+                    )
+                    self.assertIn(
+                        bg_rects[1].attrib.get("fill", "").lower(),
+                        allowed_badge_right,
+                        f"Unexpected non-couture right segment color in {svg_path.name}: {bg_rects[1].attrib.get('fill')}",
+                    )
+                    left_w = float(bg_rects[0].attrib["width"])
+                    right_w = float(bg_rects[1].attrib["width"])
+                    self.assertAlmostEqual(left_w + right_w, total_w, places=1)
+
+                    all_texts = [
+                        (t.text or "").strip()
+                        for t in root.findall(f".//{svg_ns}text")
+                        if (t.text or "").strip()
+                    ]
+                    self.assertEqual(len(all_texts), 2, f"Expected 2 clean <text> nodes in {svg_path.name}")
+                    left_label, right_label = all_texts[0], all_texts[1]
+                    for seg_label, seg_w in ((left_label, left_w), (right_label, right_w)):
+                        estimated_w = sum(
+                            11.5 if ord(ch) > 0x2E80 else (7.1 if ch.isupper() else 5.9)
+                            for ch in seg_label
+                        )
+                        self.assertLessEqual(
+                            estimated_w,
+                            seg_w - 8.0,
+                            f"Badge {svg_path.name} label {seg_label!r} too tight: "
+                            f"est={estimated_w:.1f}px vs seg_w={seg_w:.1f}px",
+                        )
+                elif svg_path.name.startswith("star-banner-"):
+                    self.assertEqual(root.attrib.get("width"), "960", f"Unexpected width in {svg_path.name}")
+                    self.assertEqual(root.attrib.get("height"), "96", f"Unexpected height in {svg_path.name}")
+                    self.assertEqual(root.attrib.get("viewBox"), "0 0 960 96", f"Unexpected viewBox in {svg_path.name}")
+                elif svg_path.name.startswith("architecture-overview-"):
+                    self.assertEqual(root.attrib.get("width"), "1120", f"Unexpected width in {svg_path.name}")
+                    self.assertEqual(root.attrib.get("height"), "380", f"Unexpected height in {svg_path.name}")
+                    self.assertEqual(root.attrib.get("viewBox"), "0 0 1120 380", f"Unexpected viewBox in {svg_path.name}")
+                else:
+                    self.fail(f"Unexpected SVG file in docs/assets/: {svg_path.name}")
 
 
 if __name__ == "__main__":

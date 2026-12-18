@@ -1,14 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="166" height="20" viewBox="0 0 166 20" role="img" aria-label="版本更新: 追蹤 Releases">
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="24" viewBox="0 0 168 24" role="img" aria-label="版本更新: 追蹤 Releases">
   <title>版本更新: 追蹤 Releases</title>
-  <clipPath id="r">
-    <rect width="166" height="20" rx="3" fill="#fff"/>
-  </clipPath>
-  <g clip-path="url(#r)">
-    <rect width="68" height="20" fill="#24292f"/>
-    <rect x="68" width="98" height="20" fill="#2563eb"/>
+  <defs>
+    <linearGradient id="satin-watch-zh" x2="0" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".08"/>
+    </linearGradient>
+    <clipPath id="clip-watch-zh">
+      <rect width="168" height="24" rx="6" fill="#fff"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-watch-zh)">
+    <rect width="68" height="24" fill="#0F172A"/>
+    <rect x="68" width="100" height="24" fill="#334155"/>
+    <rect width="168" height="24" fill="url(#satin-watch-zh)"/>
   </g>
-  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
-    <text x="34" y="14">版本更新</text>
-    <text x="117" y="14">追蹤 Releases</text>
+  <rect x="0.5" y="0.5" width="167" height="23" rx="5.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g text-anchor="middle" font-family="Segoe UI,-apple-system,BlinkMacSystemFont,Microsoft JhengHei UI,Helvetica Neue,Arial,sans-serif" font-size="11" font-weight="600">
+    <text x="34" y="16" fill="#E2E8F0">版本更新</text>
+    <text x="118" y="16" fill="#FFFFFF">追蹤 Releases</text>
   </g>
 </svg>
