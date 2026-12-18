@@ -2,7 +2,7 @@
 
 A clean-room, deterministic, license-firewalled Cantonese `.cin` input table (**`新耶魯`** / **`NewYale`**) built for **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**.
 
-Every Hong Kong speaker has their own romanisation habit—some type Yale, some type Jyutping, some type Sidney Lau or EduHK/ILE, some type traditional Hong Kong personal/place-name spellings or casual English-style spellings, and many mix them from word to word. **`NewYale.cin`** brings those popular methods together in one balanced, compact table so you can spell naturally and still find the character you want—while KeyKeyWin's built-in dynamic frequency (`use_dynamic_frequency = true`) automatically pushes your most frequently and recently chosen words to the front.
+Every Hong Kong speaker has their own romanisation habit—most type Cantonese Yale, traditional Hong Kong personal/place-name spellings, casual English-style spellings, Sidney Lau, or EduHK/ILE, and many mix them from word to word. **`NewYale.cin`** brings these practical methods together in one balanced, compact table so you can spell naturally and still find the character you want—while strict LSHK Jyutping is still accommodated for completeness at the **lowest priority** because far fewer people practically type it in everyday use (and KeyKeyWin's built-in dynamic frequency, `use_dynamic_frequency = true`, still automatically pushes your most frequently and recently chosen words to the front).
 
 ## Table Summary (`NewYale.cin`)
 
@@ -29,7 +29,7 @@ Rather than using brittle single-word patches or brute-force cross-products, `bu
    - Everyday surname, English-style, and Meyer-Wempe habits: `-oi -> -oy` (`choy`/`tsoy` 蔡, `hoy` 開, `loy` 來, `joy` 在), `-am -> -um` (`yum` 任/飲, `lum` 林, `gum`/`kum` 金/咁, `sum`/`shum` 岑/心), `-ap -> -up` (`up` 噏 via Layer A `ngap -> ap`, `yup` 入, `lup` 粒, `sup` 十), `-au -> -ow` (`yow` 丘/邱, `chow` 周, `kow` 九, `low` 劉, `how` 侯, `ow` 歐/牛), `-ou -> -oo` (`soo` 蘇, `loo` 盧, `too` 杜, `koo` 高), `-o -> -or, -aw` across all habitual initials (`or` 柯/哦/屙/我/餓/鵝, `chor` 楚, `jor` 咗, `gor`/`kor` 個/哥/過, `lor` 囉, `wor` 喎, `sor` 傻, `ngor` 我; `law` 羅, `haw` 何, `jaw` 咗), `-ei`/`-ai`/`-aai -> -ay` (`may` 美, `kay` 琪, `gay` 基, `fay` 飛, `lay` 嚟, `day` 哋, `tay` 睇, `way` 偉), `-iu -> -ew, -iew` (`yew` 姚, `chew` 趙, `lew` 廖, `siew` 蕭), `-oe -> -ur` (`hur` 靴), `-oeng -> -eong, -oeng` and `-oek -> -oek` (`cheong`/`choeng` 張, `leong` 梁, `yeong`/`yoeng` 楊, `tsoeng` 將, `shoeng` 上, `koeng` 強, `choek` 著) + `young` (楊), open `-i -> -ee` (`dee` 啲, `see` 詩/思, `chee`/`jee` 志/知, `yee` 怡/意), and `d` (`啲`).
 4. **EduHK / ILE (`教院拼音`):** `dz-`/`ts-` initials (`dzoeng` 張, `tsoeng` 長), `-oey`/`-oen`/`-oet` (`hoey` 去, `soey` 水, `dzoen` 俊, `tsoet` 出), and `-y`/`-yn`/`-yt` (`sy` 書, `syn` 孫, `syt` 雪, plus `y` 魚, `yn` 元, `yt` 月). EduHK's academic `j- = /j/` spellings (`jy*` and `j-` bases) follow LSHK Jyutping in the last-place tier below.
 5. **Guangdong / Pinyin-Influenced Cantonese:** Labiovelar `gw-`/`kw-` -> `gu-`/`ku-` with `aa -> a` reduction and `-ong -> -ong, -ang` (`guaan`/`guan` 關, `guong`/`guang` 廣, `gua` 瓜, `kuai` 葵, `guo` 過, `guok` 國), palatal `c-`/`s-` -> `q-`/`x-` before `i*` and `yu*` (`qi` 次, `qing` 青, `xi` 思, `xu` 書), and `-aau`/`-au -> -ao` across habitual initials plus `z -> zao` (`bao` 包, `mao` 貓, `gao` 搞, `chao` 炒, `zao`/`jao` 走).
-6. **LSHK Jyutping (`粵拼`, Last-Place Accommodation Tier):** Exact toneless Jyutping bases (`zi`, `ci`, `zoeng` 張, `coeng` 長, `hoeng` 香, `heoi` 去, `keoi` 佢, `seoi` 水, `zeon` 俊, `ceot` 出, `jau` 有, `jan` 人, `jat` 一, `jyu` 魚, `jyun` 元, `jyut` 月, `goek` 腳) and EduHK's academic `j- = /j/` spellings are ranked using an explicit 4-tier `(tier, score)` tuple (`0`: non-Jyutping BMP/HKSCS, `1`: Jyutping/academic-`j` BMP/HKSCS, `2`: non-Jyutping rare-plane, `3`: Jyutping/academic-`j` rare-plane) — behind Cantonese Yale, Sidney Lau, Traditional HK, EduHK (non-`j*`), Guangdong, and 1-hop spoken `懶音` expansions, with zero interleaving across BMP or rare-plane tiers. On shared `j-` keys (`ji`, `jau`, `jan`, `jat`, `jiu`, `je`, `jyu`, `jyun`, `jyut`, `joeng`, `joek`, `jing`, `jin`, `jung`, `juk`), Yale/HK words own Page 1 and every attested non-Jyutping BMP word precedes every Jyutping BMP word (remaining inside KeyKeyWin's 256-candidate `Space` window across the 14 colliding `j-` keys with `< 256` non-Jyutping BMP entries; on `ji`, all `274` non-Jyutping `zi` BMP entries precede `依` at `#275`, while `依` remains `#1` on `yi` and `yee`). Pure-Jyutping keys (`zi`, `zeon`, `heoi`, `caang`, `ceng`, `cong`) retain their full natural Page-1 order.
+6. **LSHK Jyutping (`粵拼`, Lowest-Priority Accommodation Tier):** Because far fewer Hong Kong speakers practically use strict academic Jyutping for everyday input—and its `j- = /j/` convention clashes directly with everyday Yale and English-style `j-` spellings—Jyutping is kept accommodated for completeness at the lowest priority rather than competing with mainstream habits. Exact toneless Jyutping bases (`zi`, `ci`, `zoeng` 張, `coeng` 長, `hoeng` 香, `heoi` 去, `keoi` 佢, `seoi` 水, `zeon` 俊, `ceot` 出, `jau` 有, `jan` 人, `jat` 一, `jyu` 魚, `jyun` 元, `jyut` 月, `goek` 腳) and EduHK's academic `j- = /j/` spellings are ranked using an explicit 4-tier `(tier, score)` tuple (`0`: non-Jyutping BMP/HKSCS, `1`: Jyutping/academic-`j` BMP/HKSCS, `2`: non-Jyutping rare-plane, `3`: Jyutping/academic-`j` rare-plane) — behind Cantonese Yale, Sidney Lau, Traditional HK, EduHK (non-`j*`), Guangdong, and 1-hop spoken `懶音` expansions, with zero interleaving across BMP or rare-plane tiers. On shared `j-` keys (`ji`, `jau`, `jan`, `jat`, `jiu`, `je`, `jyu`, `jyun`, `jyut`, `joeng`, `joek`, `jing`, `jin`, `jung`, `juk`), Yale/HK words own Page 1 and every attested non-Jyutping BMP word precedes every Jyutping BMP word (remaining inside KeyKeyWin's 256-candidate `Space` window across the 14 colliding `j-` keys with `< 256` non-Jyutping BMP entries; on `ji`, all `274` non-Jyutping `zi` BMP entries precede `依` at `#275`, while `依` remains `#1` on `yi` and `yee`). Pure-Jyutping keys (`zi`, `zeon`, `heoi`, `caang`, `ceng`, `cong`) retain their full natural Page-1 order.
 
 ### Exact Key-Equivalence Unification & Hong Kong Frequency Hygiene
 
@@ -42,17 +42,17 @@ Candidate ranking also uses multi-character rows already present in `yuetyam/jyu
 
 ## Sample Cross-Method Lookup (Initial Spot-Check Ranks Before Learning)
 
-| Character | Traditional HK | Yale | Jyutping | Sidney Lau |
+| Character | Traditional HK | Yale | Sidney Lau | Jyutping (Lowest Priority) |
 | :---: | :--- | :--- | :--- | :--- |
 | 關 | `kwan` (`#2 / 211`) | `gwaan` (`#1 / 27`) | `gwaan` (`#1 / 27`) | `gwaan` (`#1 / 27`) |
 | 柏 | `pak` (`#10 / 172`) | `paak` (`#2 / 24`) | `paak` (`#2 / 24`) | `paak` (`#2 / 24`) |
-| 志 | `chi` (`#7 / 627`) | `ji` (`#5 / 740`) | `zi` (`#5 / 383`) | `ji` (`#5 / 740`) |
-| 家 | `ka` (`#1 / 106`) | `ga` (`#1 / 88`) | `gaa` (`#1 / 88`) | `ga` (`#1 / 88`) |
+| 志 | `chi` (`#7 / 627`) | `ji` (`#5 / 740`) | `ji` (`#5 / 740`) | `zi` (`#5 / 383`) |
+| 家 | `ka` (`#1 / 106`) | `ga` (`#1 / 88`) | `ga` (`#1 / 88`) | `gaa` (`#1 / 88`) |
 | 賓 | `pan` (`#10 / 257`) | `ban` (`#3 / 113`) | `ban` (`#3 / 113`) | `ban` (`#3 / 113`) |
 | 傑 | `kit` (`#3 / 148`) | `git` (`#2 / 94`) | `git` (`#2 / 94`) | `git` (`#2 / 94`) |
-| 俊 | `chun` (`#1 / 196`) | `jeun` (`#1 / 131`) | `zeon` (`#1 / 131`) | `jun` (`#1 / 131`) |
+| 俊 | `chun` (`#1 / 196`) | `jeun` (`#1 / 131`) | `jun` (`#1 / 131`) | `zeon` (`#1 / 131`) |
 
-*Note: `關` also ranks `#1 / 109` under `guan` (Guangdong / Pinyin-influenced renderer). These are static initial positions observed before KeyKeyWin's dynamic-frequency learning (`use_dynamic_frequency = true`).*
+*Note: `關` also ranks `#1 / 109` under `guan` (Guangdong / Pinyin-influenced renderer). Uncontested pure-Jyutping keys (`zi`, `zeon`) still surface on Page 1, whereas colliding Jyutping `j-` keys yield Page 1 to Yale and everyday Hong Kong spellings. All positions above are static initial ranks observed before KeyKeyWin's dynamic-frequency learning (`use_dynamic_frequency = true`).*
 
 ## Installation in KeyKeyWin
 
