@@ -46,6 +46,8 @@
 
 **Hong Kong Cantonese has never belonged to a single romanisation classroom.** One speaker instinctively types <kbd>gwaan</kbd> (Yale), another types <kbd>kwan</kbd> from Hong Kong ID cards, passports, and street plaques, another writes <kbd>guan</kbd>, and almost everyone glides seamlessly between habits mid-sentence, without ever wanting to memorize tone numbers `1–6`.
 
+**What is Yale Cantonese input?** Developed in the 1950s at Yale University by Parker Po-fei Huang (`黃伯飛`) and Gerard P. Kok (*Speak Cantonese*, 1958) and taught for decades at CUHK's Yale-China Chinese Language Centre, **Cantonese Yale (`耶魯粵語拼音`)** spells Cantonese with intuitive English-friendly consonants (`b/p`, `d/t`, `g/k`, `gw/kw`, `j/ch`, and `y-` for `/j/`) instead of unfamiliar academic symbols. Stripped of textbook tone marks for computer keyboards, toneless **Yale input** became a classic phonetic way to type Cantonese on desktop and `.cin` systems, and **`NewYale` (`新耶魯`)** carries that intuitive Yale backbone forward while welcoming every other spelling habit Hong Kongers naturally type.
+
 **`NewYale` (`新耶魯`) exists to honour 「我手寫我口」 (*writing naturally as Hong Kong speaks*) by adapting the table to people, never the reverse:**
 
 - **Accommodate, never simplify:** Rather than enforcing one orthodox standard or patching fragile word lists by hand, `NewYale` synthesizes Hong Kong's living spelling traditions systematically through clean-room phonological rules while keeping the complete table compact (`2,488` keys · `27,050` characters · `179,651` pairs).
@@ -203,6 +205,7 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the `#` header inside
   - Ernst Johann Eitel (1877), *A Chinese Dictionary in the Cantonese Dialect* (Hong Kong: Lane, Crawford & Co.).
   - James Dyer Ball (1883; 2nd ed. 1888), *Cantonese Made Easy* (Hong Kong: China Mail Office).
   - Bernard F. Meyer & Theodore F. Wempe (1935; 3rd ed. 1947), *The Student's Cantonese-English Dictionary* (Hong Kong / Maryknoll, NY).
+  - Parker Po-fei Huang / 黃伯飛 & Gerard P. Kok (1958), *Speak Cantonese* (New Haven: Institute of Far Eastern Languages, Yale University).
   - Sidney Lau / 劉錫祥 (1977), *A Practical Cantonese-English Dictionary* (Hong Kong).
 - **Hong Kong Cantonese Phonology & Historical Linguistics Scholarship:**
   - Shin Kataoka (片岡新) & Cream Lee (李燕萍) (2008), *"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*, *Hong Kong Journal of Applied Linguistics* 11(1): 79–98.

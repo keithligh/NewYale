@@ -46,6 +46,8 @@
 
 **香港人的粵語拼音從來不是單一標準。** 有人從小跟從耶魯拼音打 <kbd>gwaan</kbd>，有人習慣香港身份證、護照與街道名牌的 <kbd>kwan</kbd>，有人慣打 <kbd>guan</kbd>，更多人會在同一句話內自然混用不同拼法與口語懶音，而且日常打字幾乎不會輸入聲調數字 `1–6`。
 
+**甚麼是「耶魯粵語輸入法」？** **耶魯粵語拼音（`Cantonese Yale`）** 由黃伯飛（Parker Po-fei Huang）與 Gerard P. Kok 於 1950 年代在美國耶魯大學創製（1958 年出版《*Speak Cantonese*》），並經香港中文大學雅禮中國語文研習所沿用數十年，以貼近英語直覺的聲母（`b/p`、`d/t`、`g/k`、`gw/kw`、`j/ch` 及代表 `/j/` 的 `y-`）拼寫粵音而廣受歡迎。省去教科書聲調符號後，免打數字的 **耶魯拼音輸入法** 成為早期電腦與 `.cin` 平台最經典易上手的粵語輸入方案之一；**「新耶魯」（`NewYale`）** 正是承襲這套直覺易讀的耶魯骨架，再全面兼容香港人日常慣用的各種拼法。
+
 **「新耶魯」（`NewYale`）以「我手寫我口」為核心，由碼表去遷就每位香港人，而非要人遷就碼表：**
 
 - **只包容，不簡化：** 不強行將全港習慣削足適履為單一「正統」標準，也不靠零碎人手補丁，而是透過系統化淨室音韻規則融會各大香港常用拼法，同時保持整份碼表輕巧精煉（`2,488` 個拼鍵 · `27,050` 個單字 · `179,651` 項鍵字對應）。
@@ -203,6 +205,7 @@
   - Ernst Johann Eitel／歐德理（1877），*A Chinese Dictionary in the Cantonese Dialect*（香港：Lane, Crawford & Co.）。
   - James Dyer Ball／波爾（1883；1888 年二版），*Cantonese Made Easy*（香港：China Mail Office）。
   - Bernard F. Meyer & Theodore F. Wempe（1935；1947 年三版），*The Student's Cantonese-English Dictionary*（香港／紐約 Maryknoll）。
+  - Parker Po-fei Huang／黃伯飛 & Gerard P. Kok（1958），*Speak Cantonese*（New Haven: Institute of Far Eastern Languages, Yale University）。
   - Sidney Lau／劉錫祥（1977），*A Practical Cantonese-English Dictionary*（香港）。
 - **香港粵語音韻與歷史語言學研究：**
   - 片岡新（Shin Kataoka）＆ 李燕萍（Cream Lee）（2008），*"A System without a System: Cantonese Romanization Used in Hong Kong Place and Personal Names"*，*Hong Kong Journal of Applied Linguistics* 11(1): 79–98。
