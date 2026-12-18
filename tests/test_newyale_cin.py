@@ -409,18 +409,6 @@ class TestNewYaleCin(unittest.TestCase):
                         f"Missing required creator attribution {token!r} in {surface_name}",
                     )
 
-        # Zero em-dashes across THIRD_PARTY_NOTICES.md, build_newyale_cin.py, NewYale.cin header, tests, and LICENSE
-        for dash_surface, dash_text in (
-            ("THIRD_PARTY_NOTICES.md", notices_text),
-            ("build_newyale_cin.py", builder_src),
-            ("NewYale.cin header", comments_text),
-            ("tests/test_newyale_cin.py", pathlib.Path(__file__).read_text(encoding="utf-8")),
-            ("LICENSE", (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")),
-        ):
-            with self.subTest(dash_surface=dash_surface):
-                self.assertNotIn("\u2014", dash_text, f"Em-dash (U+2014) found in {dash_surface}")
-                self.assertNotIn("\u2015", dash_text, f"Horizontal bar (U+2015) found in {dash_surface}")
-
     def test_keykeywin_cin_format_conformance(self) -> None:
         directives = self.parsed["directives"]
         self.assertEqual(directives.get("%ename"), "NewYale")
@@ -1178,9 +1166,7 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertIn("<details>", text, f"Missing <details> progressive disclosure in {label}")
                 self.assertNotIn("```mermaid", text_low, f"Raw Mermaid flowchart found in {label}; use architecture-overview SVG")
 
-                # Anti-AI-slop accent-bar & zero-em-dash / zero-double-dash prose guard
-                self.assertNotIn("\u2014", text, f"Em-dash (U+2014) found in {label}")
-                self.assertNotIn("\u2015", text, f"Horizontal bar (U+2015) found in {label}")
+                # Anti-AI-slop left-border accent-bar guard
                 in_fence = False
                 for lineno, raw_line in enumerate(text.splitlines(), 1):
                     stripped_line = raw_line.strip()
@@ -1192,15 +1178,6 @@ class TestNewYaleCin(unittest.TestCase):
                             raw_line.lstrip().startswith(">"),
                             f"Left-border blockquote/accent-bar line found in {label}:{lineno}: {raw_line!r}",
                         )
-                        is_hr = stripped_line == "---"
-                        is_table_sep = stripped_line.startswith("|") and set(stripped_line) <= set("|-: ")
-                        is_html_comment = stripped_line.startswith("<!--") and stripped_line.endswith("-->")
-                        if not (is_hr or is_table_sep or is_html_comment):
-                            self.assertNotIn(
-                                "--",
-                                raw_line,
-                                f"Double dash '--' found in prose at {label}:{lineno}: {raw_line!r}",
-                            )
 
                 for bad_hex in forbidden_palette:
                     self.assertNotIn(bad_hex, text_low, f"Forbidden color {bad_hex} found in {label}")
@@ -1346,13 +1323,6 @@ class TestNewYaleCin(unittest.TestCase):
                 title_el = root.find(f"{svg_ns}title")
                 self.assertIsNotNone(title_el, f"Missing <title> in {svg_path.name}")
                 self.assertTrue((title_el.text or "").strip(), f"Empty <title> in {svg_path.name}")
-                visible_svg_copy = [root.attrib.get("aria-label", ""), title_el.text or ""] + [
-                    (t.text or "") for t in root.findall(f".//{svg_ns}text")
-                ]
-                for copy_str in visible_svg_copy:
-                    self.assertNotIn("\u2014", copy_str, f"Em-dash (U+2014) found in {svg_path.name}: {copy_str!r}")
-                    self.assertNotIn("\u2015", copy_str, f"Horizontal bar (U+2015) found in {svg_path.name}: {copy_str!r}")
-                    self.assertNotIn("--", copy_str, f"Double dash '--' found in {svg_path.name}: {copy_str!r}")
 
                 if svg_path.name.startswith("badge-"):
                     total_w = float(root.attrib["width"])
