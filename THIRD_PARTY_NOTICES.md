@@ -57,7 +57,7 @@ Scholarly & primary historical references consulted strictly for phonological me
 
 ## 4. Excluded Upstream Sources (Not Used)
 
-The items below are **not used, not included, not downloaded, and not derived from** in this project. This section documents license-firewall scope only and does **not** grant attribution or credit (excluded sources are intentionally omitted from `NewYale.cin`, `README.md`, and `README.zh-HK.md`):
+The items below are **not used, not included, not downloaded, and not derived from** in this project. This section documents license-firewall scope only and does **not** grant attribution or credit (excluded sources are intentionally omitted from `NewYale.cin`, `README.md`, and `README.en.md`):
 
 - `GPL` / `GPL-2.0` / `GPL-3.0` / `AGPL`: `chinese-opendesktop/cin-tables` (`cantonhk.cin` and other GPL-licensed `.cin` tables).
 - `LGPL-2.1+` / `LGPL-3.0`: `CanCLID/rime-cantonese-schemes`, `rime/rime-essay`, `rime/rime-stroke`, `rime/rime-cangjie`, `chewing/libchewing-data`.

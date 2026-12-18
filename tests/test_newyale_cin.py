@@ -22,7 +22,7 @@ CIN_PATH = REPO_ROOT / "NewYale.cin"
 BUILDER_PATH = REPO_ROOT / "build_newyale_cin.py"
 NOTICES_PATH = REPO_ROOT / "THIRD_PARTY_NOTICES.md"
 README_PATH = REPO_ROOT / "README.md"
-README_ZH_PATH = REPO_ROOT / "README.zh-HK.md"
+README_EN_PATH = REPO_ROOT / "README.en.md"
 ASSETS_DIR = REPO_ROOT / "docs" / "assets"
 
 ALLOWED_LICENSES = frozenset({"MIT", "CC0-1.0", "CC-BY-4.0", "Apache-2.0"})
@@ -1026,7 +1026,11 @@ class TestNewYaleCin(unittest.TestCase):
                 self.assertIn(ch, entries.get(key, []), f"{ch} missing from HK coda key {key!r}")
 
     def test_readme_bilingual_visual_assets_and_cta_integrity(self) -> None:
-        self.assertTrue(README_ZH_PATH.is_file(), "Missing bilingual README.zh-HK.md")
+        self.assertTrue(README_EN_PATH.is_file(), "Missing bilingual README.en.md")
+        self.assertFalse(
+            (REPO_ROOT / "README.zh-HK.md").exists(),
+            "Retired README.zh-HK.md must not exist after Chinese-default swap",
+        )
         self.assertTrue(ASSETS_DIR.is_dir(), "Missing local visual assets directory docs/assets/")
 
         # /impeccable released cleanly: zero website-design scaffolding in repo
@@ -1084,26 +1088,8 @@ class TestNewYaleCin(unittest.TestCase):
             (
                 "README.md",
                 README_PATH,
-                "## Author",
-                (
-                    "docs/assets/logo.png",
-                    "docs/assets/hero-showcase.png",
-                    "docs/assets/star-banner-en.svg",
-                    "docs/assets/architecture-overview-en.svg",
-                    "docs/assets/badge-star-en.svg",
-                    "docs/assets/badge-watch-en.svg",
-                    "docs/assets/badge-sister-en.svg",
-                    "docs/assets/badge-habits-en.svg",
-                    "docs/assets/badge-coverage-en.svg",
-                    "docs/assets/badge-cleanroom-en.svg",
-                    "docs/assets/badge-license.svg",
-                    "docs/assets/badge-lang-zh.svg",
-                ),
-            ),
-            (
-                "README.zh-HK.md",
-                README_ZH_PATH,
                 "## 作者",
+                "README.en.md",
                 (
                     "docs/assets/logo.png",
                     "docs/assets/hero-showcase.png",
@@ -1119,6 +1105,26 @@ class TestNewYaleCin(unittest.TestCase):
                     "docs/assets/badge-lang-en.svg",
                 ),
             ),
+            (
+                "README.en.md",
+                README_EN_PATH,
+                "## Author",
+                "README.md",
+                (
+                    "docs/assets/logo.png",
+                    "docs/assets/hero-showcase.png",
+                    "docs/assets/star-banner-en.svg",
+                    "docs/assets/architecture-overview-en.svg",
+                    "docs/assets/badge-star-en.svg",
+                    "docs/assets/badge-watch-en.svg",
+                    "docs/assets/badge-sister-en.svg",
+                    "docs/assets/badge-habits-en.svg",
+                    "docs/assets/badge-coverage-en.svg",
+                    "docs/assets/badge-cleanroom-en.svg",
+                    "docs/assets/badge-license.svg",
+                    "docs/assets/badge-lang-zh.svg",
+                ),
+            ),
         )
 
         forbidden_palette = (
@@ -1129,11 +1135,21 @@ class TestNewYaleCin(unittest.TestCase):
         )
 
         referenced_assets: set[str] = set()
-        for label, path, author_heading, required_assets in readme_specs:
+        for label, path, author_heading, sibling_readme, required_assets in readme_specs:
             text = path.read_text(encoding="utf-8")
             text_low = text.lower()
             with self.subTest(readme=label):
                 self.assertIn(cin_sha256, text, f"Stale or missing NewYale.cin SHA-256 in {label}")
+                self.assertIn(
+                    f'href="{sibling_readme}"',
+                    text,
+                    f"Missing cross-language link to {sibling_readme} in {label}",
+                )
+                self.assertNotIn(
+                    "README.zh-HK.md",
+                    text,
+                    f"Stale README.zh-HK.md reference found in {label}",
+                )
                 self.assertIn("https://github.com/keithligh/NewYale", text)
                 self.assertIn("https://github.com/keithligh/NewYale/releases", text)
                 self.assertNotIn("https://github.com/keithligh/NewYale/subscription", text)
