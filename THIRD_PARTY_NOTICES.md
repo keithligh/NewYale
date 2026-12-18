@@ -4,6 +4,10 @@ This project (`build_newyale_cin.py`, `tests/test_newyale_cin.py`, and the clean
 
 Consistent with `keithligh/KeyKeyWin`'s `THIRD_PARTY_NOTICES.md`, this repository enforces a **strict permissive-only license firewall**. Every upstream corpus input is a plain-text dataset pinned by exact 40-character Git commit SHA and verified by 64-character SHA-256 digest before ingestion. All Cantonese romanisation mappings in `NewYale.cin` are synthesized clean-room from standard phonological rules. Although the upstream datasets annotate Cantonese readings in Jyutping, Jyutping serves solely as the internal phonological pivot: in `NewYale.cin`, literal LSHK Jyutping input keys are placed in the lowest-priority tier behind Cantonese Yale, Sidney Lau, traditional Hong Kong / English-style habits, EduHK/ILE, and Guangdong spellings because far fewer people practically use strict Jyutping for everyday typing.
 
+### Historical Linguistic Lineage & Clean-Room Romanisation Rules
+
+Traditional Hong Kong personal-name, surname, and place-name spellings in `NewYale.cin` credit **19th-century British Cantonese romanization** (*Standard Romanization* of 1888 and *Meyer–Wempe* of 1947), alongside Cantonese Yale, Sidney Lau, EduHK/ILE, and everyday Hong Kong English-style spelling habits. Every romanisation mapping in `build_newyale_cin.py` (`jyutping_to_hk_habitual_keys()` and sibling converters) was written **clean-room** from public-domain phonological sound-correspondence rules applied to the two SHA-256-pinned pronunciation datasets below—no external romanisation tables, ID/name lists, or third-party `.cin` files were copied, scraped, or consulted.
+
 ---
 
 ## 1. YuetYam / Jyutping Frequency Data (`CC0-1.0`)
