@@ -3,12 +3,21 @@
   <h1>新耶魯 &nbsp;·&nbsp; NewYale</h1>
   <p>
     <strong>沿用你最熟悉的香港粵語拼法，毋須重新學過一套拼音。</strong><br />
-    一套 100% 淨室研發的多習慣<strong>香港粵語拼音 <code>.cin</code> 單字碼表</strong>，融會六大日常香港拼法傳統與單步口語 <code>懶音</code>，免打聲調數字，專為姊妹引擎 <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong> 的離線動態詞頻學習而設。<br />
-    <sub>A clean-room, multi-habit Hong Kong Cantonese <code>.cin</code> table uniting Yale, ID-card &amp; street-sign English, Sidney Lau, EduHK, Guangdong, and spoken lazy sounds without tone numbers, built for KeyKeyWin.</sub>
+    一套 100% 淨室研發的多習慣<strong>香港粵語拼音 <code>.cin</code> 單字碼表</strong>，融會六大日常香港拼法傳統與單步口語 <code>懶音</code>，免打聲調數字，專為姊妹輸入法引擎 <strong><a href="https://github.com/keithligh/KeyKeyMac">KeyKeyMac</a></strong>（macOS）與 <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong>（Windows 11）的離線動態詞頻學習而設。<br />
+    <sub>A clean-room, multi-habit Hong Kong Cantonese <code>.cin</code> table uniting Yale, ID-card &amp; street-sign English, Sidney Lau, EduHK, Guangdong, and spoken lazy sounds without tone numbers, built for KeyKeyMac (macOS) and KeyKeyWin (Windows 11).</sub>
   </p>
 
+  <table>
+    <tr>
+      <td align="center">
+        🍎 <strong>macOS 版（KeyKeyMac 免費下載）：</strong><a href="https://github.com/keithligh/KeyKeyMac">https://github.com/keithligh/KeyKeyMac</a><br />
+        🪟 <strong>Windows 版（KeyKeyWin 免費下載）：</strong><a href="https://github.com/keithligh/KeyKeyWin">https://github.com/keithligh/KeyKeyWin</a>
+      </td>
+    </tr>
+  </table>
+
   <p>
-    <sub>新耶魯（<code>NewYale</code>）created by <strong>Keith Li</strong>（由 <strong>Keith Li</strong> 原創研發），歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹輸入法引擎：<a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a></sub>
+    <sub>新耶魯（<code>NewYale</code>）created by <strong>Keith Li</strong>（由 <strong>Keith Li</strong> 原創研發），歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹輸入法引擎：<a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a>（macOS）／ <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>（Windows）</sub>
   </p>
 
   <p>
@@ -28,7 +37,7 @@
   <p>
     <a href="#設計初衷">設計初衷</a> &nbsp;·&nbsp;
     <a href="#即打即有沿用你最自然的香港拼法"><strong>即打即有</strong></a> &nbsp;·&nbsp;
-    <a href="#在-keykeywin-即開即用">啟用教學</a> &nbsp;·&nbsp;
+    <a href="#在-macos-與-windows-即開即用">啟用教學</a> &nbsp;·&nbsp;
     <a href="#六大香港拼法傳統與口語懶音">六大拼法</a> &nbsp;·&nbsp;
     <a href="#底層架構淨室音韻合成與四層排序">底層架構</a> &nbsp;·&nbsp;
     <a href="#百年音韻傳承與寬鬆授權防火牆">考證與防火牆</a> &nbsp;·&nbsp;
@@ -51,7 +60,7 @@
 **「新耶魯」（`NewYale`）以「我手寫我口」為核心，由碼表去遷就每位香港人，而非要人遷就碼表：**
 
 - **只包容，不簡化：** 不強行將全港習慣削足適履為單一「正統」標準，也不靠零碎人手補丁，而是透過系統化淨室音韻規則融會各大香港常用拼法，同時保持整份碼表輕巧精煉（`2,488` 個拼鍵 · `27,050` 個單字 · `179,651` 項鍵字對應）。
-- **為 KeyKeyWin 動態學習而生：** 多習慣拼法會自然共用純 `a–z` 拼鍵；配合姊妹輸入法引擎 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 的離線本地 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），無論起初用哪種拼法都即時搵到目標字，而且愈打愈自動排到第一位。
+- **為 KeyKeyMac 與 KeyKeyWin 動態學習而生：** 多習慣拼法會自然共用純 `a–z` 拼鍵；配合姊妹輸入法引擎 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)**（macOS）與 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（Windows 11）的離線本地 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），無論起初用哪種拼法都即時搵到目標字，而且愈打愈自動排到第一位。
 - **香港日常拼法優先；LSHK 粵拼殿後兼容：** 由於現實中較少香港人以學院派粵拼（`Jyutping`）作日常輸入，且其 `j- = /j/` 規則（如 <kbd>jau</kbd> 有、<kbd>jan</kbd> 人、<kbd>ji</kbd> 依）會與耶魯及港式英文 `j-`（<kbd>jau</kbd> 就/走、<kbd>jan</kbd> 真、<kbd>ji</kbd> 知/志）正面衝突，故「新耶魯」將 LSHK 粵拼及教院學術 `j-` 設為**最低優先層級**。無衝突的純粵拼鍵（<kbd>zi</kbd>、<kbd>zeon</kbd>、<kbd>heoi</kbd>、<kbd>keoi</kbd>、<kbd>ceot</kbd>）完全保留自然首頁排序，碰撞 `j-` 鍵則始終讓耶魯與日常港式拼法穩佔首頁。
 
 <p align="center">
@@ -62,7 +71,7 @@
 
 ## 即打即有：沿用你最自然的香港拼法
 
-以下日常例子全數僅需純 `a–z` 字母、毋須聲調數字，在 KeyKeyWin 開始動態學習前即直接落在 **第 1 頁（`#1–#10`）**：
+以下日常例子全數僅需純 `a–z` 字母、毋須聲調數字，在 KeyKeyMac／KeyKeyWin 開始動態學習前即直接落在 **第 1 頁（`#1–#10`）**：
 
 | 目標漢字 | 全部可即時打出該字的常見香港拼法（初始順位） | 融會拼法傳統 |
 | :---: | :--- | :--- |
@@ -93,15 +102,22 @@
 
 ---
 
-## 在 KeyKeyWin 即開即用
+## 在 macOS 與 Windows 即開即用
 
-### 方式一：KeyKeyWin 原生內建（開箱即用）
-**[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 已內建 **新耶魯粵語（`新耶魯`）**。於 Windows 11 安裝 KeyKeyWin 後按 <kbd>Win</kbd> + <kbd>Space</kbd> 切換至 **KeyKey**，再透過 <kbd>Ctrl</kbd> + <kbd>\</kbd> 或懸浮工具列選取 **`新耶魯`** 即可打字。
+🍎 **macOS 版（KeyKeyMac 免費下載）：**
+https://github.com/keithligh/KeyKeyMac
+
+🪟 **Windows 版（KeyKeyWin 免費下載）：**
+https://github.com/keithligh/KeyKeyWin
+
+### 方式一：KeyKeyMac（macOS）與 KeyKeyWin（Windows 11）原生內建（開箱即用）
+- **🍎 macOS（[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)，支援 macOS 13+ Apple Silicon 與 Intel 通用版）：** 安裝 KeyKeyMac 後按 <kbd>Control</kbd> + <kbd>Space</kbd>（或地球儀鍵 `🌐`）切換至 **KeyKey**。連續整句**智慧粵語**已預設採用**新耶魯**方案，亦同時內建 **`新耶魯`** 單字碼表，可透過浮動工具列或選單列隨時切換。
+- **🪟 Windows 11（[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)，支援 `x64` 與 `WOW64 x86`）：** 安裝 KeyKeyWin 後按 <kbd>Win</kbd> + <kbd>Space</kbd> 切換至 **KeyKey**。連續整句**智慧粵語**同樣預設採用**新耶魯**方案，亦可按 <kbd>Ctrl</kbd> + <kbd>\</kbd> 或懸浮工具列選取 **`新耶魯`** 單字碼表即可打字。
 
 ### 方式二：直接匯入本儲存庫最新版本
-1. **一鍵匯入（推薦）：** 在 Windows 檔案總管直接雙擊 `NewYale.cin`，或開啟 **KeyKeyWin 偏好設定 → 通用 `.cin` 碼表** 匯入 `NewYale.cin`。KeyKeyWin 會自動設定 `ComposeWhileTyping = true`、保留 NTFS AppContainer（`ALL APPLICATION PACKAGES`）讀取權限並即時重載。
-2. **手動複製：** 將 `NewYale.cin` **複製**（請勿剪下移動，以免遺失 NTFS AppContainer 繼承權限）至 `%APPDATA%\KeyKey\DataTables\Generic\NewYale.cin` 後重新載入 KeyKeyWin。
-3. 於 KeyKeyWin 輸入法選單揀選 **`新耶魯`**（`NewYale`）即可流暢書寫。
+1. **🍎 macOS（KeyKeyMac）：** 開啟 **KeyKey 偏好設定（`KeyKeyPreferences.app`）→ 通用** 一鍵匯入 `NewYale.cin`（或直接以 `KeyKeyPreferences.app` 開啟 `NewYale.cin`；設定與個人詞庫存放於 `~/Library/Application Support/KeyKey`）。
+2. **🪟 Windows 11（KeyKeyWin）：** 在 Windows 檔案總管直接雙擊 `NewYale.cin`，或開啟 **KeyKeyWin 偏好設定 → 通用 `.cin` 碼表** 匯入 `NewYale.cin`。KeyKeyWin 會自動設定 `ComposeWhileTyping = true`、保留 NTFS AppContainer（`ALL APPLICATION PACKAGES`）讀取權限並即時重載（若需手動放置，請**複製**至 `%APPDATA%\KeyKey\DataTables\Generic\NewYale.cin` 而非剪下移動）。
+3. 於 KeyKey 輸入法選單揀選 **`新耶魯`**（`NewYale`）即可流暢書寫（macOS 與 Windows 雙平台完全相容 `.plist` 設定及本地 SQLite WAL 個人詞庫）。
 
 ### 日常打字按鍵
 
@@ -109,12 +125,12 @@
 | :--- | :--- |
 | <kbd>a</kbd>–<kbd>z</kbd> | 直接輸入香港粵語拼音，免打聲調數字（`%auto_compose true` 逐鍵即時刷新候選字） |
 | <kbd>1</kbd>–<kbd>9</kbd>、<kbd>0</kbd> | 組字期間即時選字；空閒狀態正常輸出數字（絕無數字 `%keyname` 或 `%endkey` 衝突） |
-| <kbd>Space</kbd> | 送出首位／反白候選字，或翻往下一頁（可於 KeyKeyWin 偏好設定自由切換） |
-| <kbd>?</kbd> / <kbd>*</kbd> | 組字期間忘記個別字母時可直接使用 KeyKeyWin 萬用字元查詢 |
-| <kbd>Ctrl</kbd> + <kbd>\</kbd> | 在 `新耶魯` 與其他已啟用的 KeyKeyWin 輸入法之間一鍵輪換 |
+| <kbd>Space</kbd> | 送出首位／反白候選字，或翻往下一頁（可於 KeyKey 偏好設定自由切換） |
+| <kbd>?</kbd> / <kbd>*</kbd> | 組字期間忘記個別字母時可直接使用 KeyKey 萬用字元查詢 |
+| <kbd>Ctrl</kbd> + <kbd>\</kbd> | 在 `新耶魯` 與其他已啟用的 KeyKey 輸入法之間一鍵輪換 |
 
-### 為何必須配合 KeyKeyWin（而非系統內建靜態碼表載入器）？
-正因 `NewYale.cin` 刻意將多種日常香港拼法匯聚於共用純 `a–z` 拼鍵（如 <kbd>kwan</kbd>、<kbd>pak</kbd>、<kbd>chi</kbd>、<kbd>chun</kbd>），一般靜態碼表載入器（例如 macOS 內建 `.cin` 匯入或 Windows Table Text Service）永遠只會維持固定排序；唯有搭配 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 的本地離線 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），你習慣選用的漢字才會自動攀升至 `#1`，同時原生支援 `%auto_compose true`、`%selkey 1234567890` 與純 `a–z` 即時組字。
+### 為何必須配合 KeyKeyMac 與 KeyKeyWin（而非系統內建靜態碼表載入器）？
+正因 `NewYale.cin` 刻意將多種日常香港拼法匯聚於共用純 `a–z` 拼鍵（如 <kbd>kwan</kbd>、<kbd>pak</kbd>、<kbd>chi</kbd>、<kbd>chun</kbd>），一般靜態碼表載入器（例如 macOS 內建 `.cin` 匯入或 Windows Table Text Service）永遠只會維持固定排序；唯有搭配 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)**（macOS）與 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（Windows 11）的本地離線 SQLite WAL 動態詞頻學習（`use_dynamic_frequency = true`），你習慣選用的漢字才會自動攀升至 `#1`，同時原生支援 `%auto_compose true`、`%selkey 1234567890` 與純 `a–z` 即時組字。
 
 ---
 
@@ -138,7 +154,7 @@
   <img src="docs/assets/architecture-overview-zh.svg" alt="新耶魯淨室雙層音韻合成與四層零交錯排序架構" width="100%" />
 </p>
 
-`build_newyale_cin.py` 摒棄零碎特例表與無節制笛卡兒乘積，以清晰可重現的淨室管線將全表精準控制在 KeyKeyWin `250,000` 項上限之內（實測 `179,651` 項）：
+`build_newyale_cin.py` 摒棄零碎特例表與無節制笛卡兒乘積，以清晰可重現的淨室管線將全表精準控制在 KeyKeyMac 與 KeyKeyWin `250,000` 項上限之內（實測 `179,651` 項）：
 
 - **Layer A × Layer B 有界雙層合成：** 單步口語 `懶音`（聲母橫跨所有 Layer B 轉換器；韻尾 `-ng ↔ -n` 與 `-k ↔ -t` 僅作用於非粵拼主拼鍵）絕不連環擴展；多音節單字合文（`呎`、`吋`、`嗧`、`瓩`）只在單一方案內作純方案組合，避免跨系統混拼雜訊。
 - **顯式四層零交錯排序：** 每個 `(key, char)` 候選項以 `(tier, score)` 決定先後，確保日常香港及耶魯常用字（`Tier 0`）在全部 **15 個碰撞 `j-` 鍵**上嚴格領先退居其後的 LSHK 粵拼（`Tier 1`），且罕用擴展平面字（`Tier 2`／`Tier 3`）永不倒插常用字前。
@@ -156,7 +172,7 @@
 | **`2`** | 非粵拼罕用擴展平面字（`COMMON_HK_HKSCS_CHARS` 以外之 CJK Ext A／Plane-2+） | 橫跨全表 `2,488` 個鍵嚴格置於常用字之後（`0` 宗倒置） |
 | **`3`** | 粵拼／學術 `j-` 罕用擴展平面字 | 嚴格置於 `tier 2` 罕用字之後且零交錯 |
 
-- **全部 15 個碰撞 `j-` 鍵（`ji`、`jau`、`jan`、`jat`、`jiu`、`je`、`jyu`、`jyun`、`jyut`、`joeng`、`joek`、`jing`、`jin`、`jung`、`juk`）：** 耶魯與日常港式常用字嚴格領先全部粵拼常用字。於 `14` 個 `tier 0` 常用字少於 `256` 個的碰撞鍵中，殿後粵拼常用字仍完整留在 KeyKeyWin `256` 候選 `Space` 翻頁視窗內；`ji` 鍵則由 `274` 個正統非粵拼 `zi` 常用字先行、`依` 緊隨其後（`#275`），而 `依` 於 `yi` 及 `yee` 保持 `#1`。
+- **全部 15 個碰撞 `j-` 鍵（`ji`、`jau`、`jan`、`jat`、`jiu`、`je`、`jyu`、`jyun`、`jyut`、`joeng`、`joek`、`jing`、`jin`、`jung`、`juk`）：** 耶魯與日常港式常用字嚴格領先全部粵拼常用字。於 `14` 個 `tier 0` 常用字少於 `256` 個的碰撞鍵中，殿後粵拼常用字仍完整留在 KeyKeyMac／KeyKeyWin `256` 候選 `Space` 翻頁視窗內；`ji` 鍵則由 `274` 個正統非粵拼 `zi` 常用字先行、`依` 緊隨其後（`#275`），而 `依` 於 `yi` 及 `yee` 保持 `#1`。
 - **Layer A 有界權重偏移：** 雙向聲母合併（`-0.60` 基礎偏移：`m ↔ ng` 排除 `hm`/`hng`、`n- ↔ l-`、`ng- ↔ ∅-` 配 `a/o/e`、`gw/kw ↔ g/k` 配 `o`）及雙向韻尾合併（`-0.85` 偏移：`-ng ↔ -n`、`-k ↔ -t` 僅作用於 `0.0` 偏移非粵拼主鍵）。
 - **完全等效鍵組（`EQUIVALENT_KEY_GROUPS`）：** 彙整 `ngo`、`or`、`ngoh`、`ngor`、`oh` 各自最佳 `(tier, score)` 聯集，向組內每鍵輸出完全一致的 `156` 個排序候選字。
 - **香港字頻清洗規則：** 排除 Rime `0%` 幽靈讀音（除非於 YuetYam 實證前段 `SingleRank < 15,000` 或核心粵語字表有載）；保護香港高頻口語讀音（`SingleRank < 15,000`、`>= 20` 詞組、CanCLID `>= 5%` 活躍口語層）免受次要讀音扣分，並將零 YuetYam 之純 Rime 常用字封頂於 `-7.40`；為出現在 `>= 25` 個詞組的常用語素（如 `麼`）設 `-6.58` 保底，使 `麼` 在 `moh` 穩居 `#5` 領先 `仫`/`耱`；提升香港常用字形（`床 > 牀`、`群 > 羣`、`撐 > 撑`、`恆`/`恒` 相差 `0.05` 並肩），並歸一化單字 YuetYam 古本字（`為`/`偽`/`眾`/`呃`/`掂`）。
@@ -171,7 +187,7 @@
 | 檔案規格 | 實測數值 |
 | :--- | :--- |
 | **輸入法名稱** | `NewYale`（`en`）· `新耶魯`（`zh-HK` / `zh-TW`）· `新耶鲁`（`zh-CN`） |
-| **對應引擎** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（內建為 `新耶魯`，亦可於通用 `.cin` 碼表自行匯入） |
+| **對應引擎** | **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)**（macOS）與 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**（Windows 11）（兩者均原生內建為 `新耶魯`，亦可於通用 `.cin` 碼表自行匯入） |
 | **編碼與指令** | UTF-8（無 BOM）、LF（`\n`）、`%selkey 1234567890`、`%auto_compose true`、`%max_keystroke 12`、`%keyname` 嚴格限定 `a..z`（無數字鍵衝突或 `%endkey`） |
 | **收字與鍵數** | `2,488` 個獨立拼鍵 · `27,050` 個不重複單字（含常見 HKSCS 第二平面漢字及多音節單字合文）· `179,651` 項鍵字對應 · 最長拼鍵 `9` 字母 |
 | **檔案大小與 SHA-256** | `1,566,004` 位元組（`~1.49 MiB`）· `96490cf63fdc0b373b754fbd6c2f7742d8b5972221b3bed51484ffe2b99e2b1a` |
@@ -241,7 +257,7 @@ python -m unittest discover -s tests -v
 
 ```text
 NewYale/
-├── NewYale.cin                 # 可重現建置之 UTF-8（無 BOM）、LF KeyKeyWin 碼表
+├── NewYale.cin                 # 可重現建置之 UTF-8（無 BOM）、LF KeyKeyMac / KeyKeyWin 碼表
 ├── build_newyale_cin.py        # Python 3.8+ 純標準庫淨室生成器與 --verify 校驗工具
 ├── docs/
 │   └── assets/                 # 工業設計標誌、主視覺、雙框橫幅、架構圖卡與 24px 質感徽章
@@ -265,7 +281,7 @@ NewYale/
   <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-zh.svg" alt="專屬引擎: KeyKeyWin .cin" height="24" /></a>
 </p>
 
-如果 **「新耶魯」（`NewYale`）** 讓你毋須遷就單一標準、暢快寫出最自然的香港粵語，誠邀在 **[keithligh/NewYale](https://github.com/keithligh/NewYale)** 右上角點按 **Star**（同時支持姊妹 Windows 11 輸入法引擎 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**）。一顆 Star 是讓更多香港及海外粵語用家認識這套淨室碼表的最佳力量；你亦可以追蹤 **[Releases](https://github.com/keithligh/NewYale/releases)**（或 **Watch → Custom → Releases**）獲取音韻更新，或開啟 Issue 分享日常香港拼法與用例。
+如果 **「新耶魯」（`NewYale`）** 讓你毋須遷就單一標準、暢快寫出最自然的香港粵語，誠邀在 **[keithligh/NewYale](https://github.com/keithligh/NewYale)** 右上角點按 **Star**（同時支持姊妹輸入法引擎 macOS 版 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** 與 Windows 11 版 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**）。一顆 Star 是讓更多香港及海外粵語用家認識這套淨室碼表的最佳力量；你亦可以追蹤 **[Releases](https://github.com/keithligh/NewYale/releases)**（或 **Watch → Custom → Releases**）獲取音韻更新，或開啟 Issue 分享日常香港拼法與用例。
 
 ---
 
@@ -273,7 +289,7 @@ NewYale/
 
 新耶魯（`NewYale`）created by **Keith Li**（由 **Keith Li** 原創研發），歡迎追蹤 [LinkedIn](https://www.linkedin.com/in/keithlihk/) 或瀏覽 [keithli.com](https://keithli.com)。
 
-「新耶魯」與姊妹專案 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 一併開源分享，希望讓香港及世界各地粵語用家都能以自己熟悉的拼法暢快書寫。非常歡迎研究、延伸或 Fork 本儲存庫；若再分發或衍生創作，懇請保留上述作者署名以及 [`LICENSE`](LICENSE) 與 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 的授權聲明。
+「新耶魯」與姊妹專案 macOS 版 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** 及 Windows 11 版 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 一併開源分享，希望讓香港及世界各地粵語用家都能以自己熟悉的拼法暢快書寫。非常歡迎研究、延伸或 Fork 本儲存庫；若再分發或衍生創作，懇請保留上述作者署名以及 [`LICENSE`](LICENSE) 與 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 的授權聲明。
 
 ---
 

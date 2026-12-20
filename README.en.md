@@ -3,12 +3,21 @@
   <h1>NewYale &nbsp;·&nbsp; 新耶魯</h1>
   <p>
     <strong>Type Hong Kong Cantonese the way you already spell.</strong><br />
-    A clean-room, multi-habit <strong>Cantonese phonetic <code>.cin</code> table</strong> uniting six everyday Hong Kong spelling traditions plus 1-hop spoken lazy sounds (<code>懶音</code>) with zero tone numbers, crafted for <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong>'s offline dynamic learning.<br />
-    <sub>一套遷就香港人日常拼字習慣的粵語拼音 <code>.cin</code> 碼表，兼容耶魯、香港證件及路牌英拼、劉錫祥、教院、廣東拼法與口語懶音，免打聲調數字，在 KeyKeyWin 即打即有。</sub>
+    A clean-room, multi-habit <strong>Cantonese phonetic <code>.cin</code> table</strong> uniting six everyday Hong Kong spelling traditions plus 1-hop spoken lazy sounds (<code>懶音</code>) with zero tone numbers, crafted for the offline dynamic learning of <strong><a href="https://github.com/keithligh/KeyKeyMac">KeyKeyMac</a></strong> (macOS) and <strong><a href="https://github.com/keithligh/KeyKeyWin">KeyKeyWin</a></strong> (Windows 11).<br />
+    <sub>一套遷就香港人日常拼字習慣的粵語拼音 <code>.cin</code> 碼表，兼容耶魯、香港證件及路牌英拼、劉錫祥、教院、廣東拼法與口語懶音，免打聲調數字，在 KeyKeyMac（macOS）與 KeyKeyWin（Windows 11）即打即有。</sub>
   </p>
 
+  <table>
+    <tr>
+      <td align="center">
+        🍎 <strong>macOS (KeyKeyMac Free Download):</strong> <a href="https://github.com/keithligh/KeyKeyMac">https://github.com/keithligh/KeyKeyMac</a><br />
+        🪟 <strong>Windows (KeyKeyWin Free Download):</strong> <a href="https://github.com/keithligh/KeyKeyWin">https://github.com/keithligh/KeyKeyWin</a>
+      </td>
+    </tr>
+  </table>
+
   <p>
-    <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong>, follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister IME engine: <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a></sub>
+    <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong>, follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister IME engines: <a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a> (macOS) / <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a> (Windows)</sub>
   </p>
 
   <p>
@@ -28,7 +37,7 @@
   <p>
     <a href="#our-story">Our Story</a> &nbsp;·&nbsp;
     <a href="#type-the-way-you-already-spell"><strong>Type Your Way</strong></a> &nbsp;·&nbsp;
-    <a href="#get-started-in-keykeywin">Get Started</a> &nbsp;·&nbsp;
+    <a href="#get-started-on-macos-and-windows">Get Started</a> &nbsp;·&nbsp;
     <a href="#six-hong-kong-spelling-habits">Six Habits</a> &nbsp;·&nbsp;
     <a href="#under-the-hood-clean-room-synthesis">Architecture</a> &nbsp;·&nbsp;
     <a href="#historical-lineage-and-license-firewall">Heritage &amp; Firewall</a> &nbsp;·&nbsp;
@@ -51,7 +60,7 @@
 **`NewYale` (`新耶魯`) exists to honour 「我手寫我口」 (*writing naturally as Hong Kong speaks*) by adapting the table to people, never the reverse:**
 
 - **Accommodate, never simplify:** Rather than enforcing one orthodox standard or patching fragile word lists by hand, `NewYale` synthesizes Hong Kong's living spelling traditions systematically through clean-room phonological rules while keeping the complete table compact (`2,488` keys · `27,050` characters · `179,651` pairs).
-- **Designed to grow smarter in KeyKeyWin:** Overlapping Hong Kong spelling habits naturally share plain `a–z` keys. Paired with its sister engine **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (`use_dynamic_frequency = true`, backed by offline local SQLite WAL), every typist finds their character immediately and watches their own choices rise effortlessly to `#1`.
+- **Designed to grow smarter in KeyKeyMac & KeyKeyWin:** Overlapping Hong Kong spelling habits naturally share plain `a–z` keys. Paired with its sister IME engines **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS) and **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11) (`use_dynamic_frequency = true`, backed by offline local SQLite WAL), every typist finds their character immediately and watches their own choices rise effortlessly to `#1`.
 - **Everyday Hong Kong habits first; LSHK Jyutping accommodated last:** Because far fewer Hong Kong speakers practically type academic Jyutping (`粵拼`) day to day, and because its `j- = /j/` convention (<kbd>jau</kbd> 有, <kbd>jan</kbd> 人, <kbd>ji</kbd> 依) collides directly with everyday Yale and English-style `j-` (<kbd>jau</kbd> 就/走, <kbd>jan</kbd> 真, <kbd>ji</kbd> 知/志), `NewYale` places LSHK Jyutping and EduHK's academic `j-` keys in a dedicated **lowest-priority tier**. Uncontested pure-Jyutping keys (<kbd>zi</kbd>, <kbd>zeon</kbd>, <kbd>heoi</kbd>, <kbd>keoi</kbd>, <kbd>ceot</kbd>) keep their natural Page-1 order, while colliding `j-` keys always protect Page 1 for Yale and everyday Hong Kong habits.
 
 <p align="center">
@@ -62,7 +71,7 @@
 
 ## Type the Way You Already Spell
 
-Every everyday spelling below lands directly on **Page 1 (`#1–#10`)** in `NewYale.cin` with plain `a–z` keys and zero tone numbers, even before KeyKeyWin's dynamic frequency learning begins:
+Every everyday spelling below lands directly on **Page 1 (`#1–#10`)** in `NewYale.cin` with plain `a–z` keys and zero tone numbers, even before KeyKeyMac / KeyKeyWin's dynamic frequency learning begins:
 
 | Target | Everyday Hong Kong Keys That All Find It (Initial Rank) | Traditions United |
 | :---: | :--- | :--- |
@@ -93,15 +102,22 @@ All 7 classic Hong Kong ID-style benchmark characters land on **Page 1 (`#1–#1
 
 ---
 
-## Get Started in KeyKeyWin
+## Get Started on macOS and Windows
 
-### Option 1: Built Into KeyKeyWin Out of the Box
-**[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** ships with **NewYale Cantonese (`新耶魯`)** ready to type. Install KeyKeyWin on Windows 11, press <kbd>Win</kbd> + <kbd>Space</kbd> to select **KeyKey**, and switch to **`新耶魯`** with <kbd>Ctrl</kbd> + <kbd>\</kbd> or the Floating Bar.
+🍎 **macOS (KeyKeyMac Free Download):**
+https://github.com/keithligh/KeyKeyMac
+
+🪟 **Windows (KeyKeyWin Free Download):**
+https://github.com/keithligh/KeyKeyWin
+
+### Option 1: Built Into KeyKeyMac (macOS) and KeyKeyWin (Windows 11) Out of the Box
+- **🍎 macOS ([KeyKeyMac](https://github.com/keithligh/KeyKeyMac), macOS 13+ Apple Silicon & Intel Universal):** Install KeyKeyMac and press <kbd>Control</kbd> + <kbd>Space</kbd> (or the Globe key `🌐`) to select **KeyKey**. Continuous **Smart Cantonese** uses **NewYale** as its default scheme, and the **`新耶魯`** single-character table is also bundled and switchable from the Floating Bar or input menu.
+- **🪟 Windows 11 ([KeyKeyWin](https://github.com/keithligh/KeyKeyWin), `x64` & `WOW64 x86`):** Install KeyKeyWin and press <kbd>Win</kbd> + <kbd>Space</kbd> to select **KeyKey**. Continuous **Smart Cantonese** likewise defaults to **NewYale**, and you can switch to the bundled **`新耶魯`** single-character table anytime via <kbd>Ctrl</kbd> + <kbd>\</kbd> or the Floating Bar.
 
 ### Option 2: Import or Update Directly From This Repository
-1. **1-Click Import (Recommended):** Double-click `NewYale.cin` in Windows Explorer, or open **KeyKeyWin Preferences → Generic `.cin` tables** and import `NewYale.cin`. KeyKeyWin seeds `ComposeWhileTyping = true`, preserves NTFS AppContainer (`ALL APPLICATION PACKAGES`) Read+Execute permissions, and reloads live.
-2. **Manual Copy:** **Copy** (do not move, so NTFS AppContainer inheritance stays intact) `NewYale.cin` into `%APPDATA%\KeyKey\DataTables\Generic\NewYale.cin`, then reload KeyKeyWin.
-3. Choose **`新耶魯`** (`NewYale`) from your KeyKeyWin input menu and start typing naturally.
+1. **🍎 macOS (KeyKeyMac):** Open **KeyKey Preferences (`KeyKeyPreferences.app`) → Generic** and import `NewYale.cin` in one click (or open `NewYale.cin` directly with `KeyKeyPreferences.app`; preferences and personal user data live in `~/Library/Application Support/KeyKey`).
+2. **🪟 Windows 11 (KeyKeyWin):** Double-click `NewYale.cin` in Windows Explorer, or open **KeyKeyWin Preferences → Generic `.cin` tables** and import `NewYale.cin`. KeyKeyWin seeds `ComposeWhileTyping = true`, preserves NTFS AppContainer (`ALL APPLICATION PACKAGES`) Read+Execute permissions, and reloads live (for manual placement, **copy** rather than move `NewYale.cin` into `%APPDATA%\KeyKey\DataTables\Generic\NewYale.cin`).
+3. Choose **`新耶魯`** (`NewYale`) from your KeyKey input menu and start typing naturally (both platforms share identical `.plist` preferences and offline SQLite WAL user-dictionary formats).
 
 ### Everyday Typing Keys
 
@@ -109,12 +125,12 @@ All 7 classic Hong Kong ID-style benchmark characters land on **Page 1 (`#1–#1
 | :--- | :--- |
 | <kbd>a</kbd>–<kbd>z</kbd> | Type any Cantonese syllable naturally without tone numbers (`%auto_compose true` refreshes candidates live on every keystroke) |
 | <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> | Select a candidate immediately while composing; outputs normal digits when idle (zero numeric `%keyname` or `%endkey` conflict) |
-| <kbd>Space</kbd> | Commit the leading/highlighted candidate or advance to the next page (configurable in KeyKeyWin Preferences) |
-| <kbd>?</kbd> / <kbd>*</kbd> | KeyKeyWin wildcards available mid-composition whenever you are unsure of a letter |
-| <kbd>Ctrl</kbd> + <kbd>\</kbd> | Cycle between `新耶魯` and your other enabled KeyKeyWin input methods |
+| <kbd>Space</kbd> | Commit the leading/highlighted candidate or advance to the next page (configurable in KeyKey Preferences) |
+| <kbd>?</kbd> / <kbd>*</kbd> | KeyKey wildcards available mid-composition whenever you are unsure of a letter |
+| <kbd>Ctrl</kbd> + <kbd>\</kbd> | Cycle between `新耶魯` and your other enabled KeyKey input methods |
 
-### Why KeyKeyWin (and Not Static OS Table Loaders)?
-Because `NewYale.cin` intentionally unites overlapping Hong Kong spelling conventions into shared plain `a–z` keys (<kbd>kwan</kbd>, <kbd>pak</kbd>, <kbd>chi</kbd>, <kbd>chun</kbd>), static OS table loaders (such as macOS built-in `.cin` import or Windows Table Text Service) freeze candidate order forever. **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** tracks your selections locally in an offline SQLite WAL database (`use_dynamic_frequency = true`) so the exact characters you type automatically rise to `#1` while natively honoring `%auto_compose true`, `%selkey 1234567890`, and pure `a–z` composition.
+### Why KeyKeyMac & KeyKeyWin (and Not Static OS Table Loaders)?
+Because `NewYale.cin` intentionally unites overlapping Hong Kong spelling conventions into shared plain `a–z` keys (<kbd>kwan</kbd>, <kbd>pak</kbd>, <kbd>chi</kbd>, <kbd>chun</kbd>), static OS table loaders (such as macOS built-in `.cin` import or Windows Table Text Service) freeze candidate order forever. **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS) and **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11) share the same pure-Rust engine and track your selections locally in an offline SQLite WAL database (`use_dynamic_frequency = true`) so the exact characters you type automatically rise to `#1` while natively honoring `%auto_compose true`, `%selkey 1234567890`, and pure `a–z` composition.
 
 ---
 
@@ -138,7 +154,7 @@ Because `NewYale.cin` intentionally unites overlapping Hong Kong spelling conven
   <img src="docs/assets/architecture-overview-en.svg" alt="NewYale Clean-Room Phonological Synthesis and 4-Tier Zero-Interleaving Architecture" width="100%" />
 </p>
 
-Instead of maintaining ad-hoc word patches or exploding every phonetic rule together, `build_newyale_cin.py` runs a clean, deterministic pipeline staying comfortably inside KeyKeyWin's `250,000`-pair budget (`179,651` pairs):
+Instead of maintaining ad-hoc word patches or exploding every phonetic rule together, `build_newyale_cin.py` runs a clean, deterministic pipeline staying comfortably inside KeyKeyMac and KeyKeyWin's `250,000`-pair budget (`179,651` pairs):
 
 - **Bounded Layer A × Layer B Synthesis:** Spoken `懶音` mergers expand strictly one hop (initials across all Layer B renderers; codas `-ng ↔ -n` and `-k ↔ -t` across primary non-Jyutping keys only), while multi-syllable single-character ligatures (`呎`, `吋`, `嗧`, `瓩`) take pure-scheme Cartesian products without cross-mixing schemes.
 - **Explicit 4-Tier Zero-Interleaving Sort:** Every `(key, char)` pair sorts by `(tier, score)` so everyday Hong Kong and Yale BMP/HKSCS entries (`Tier 0`) always precede demoted LSHK Jyutping (`Tier 1`) across all **15 colliding `j-` keys**, and rare CJK extension planes (`Tier 2` / `Tier 3`) never intrude ahead of BMP/HKSCS characters.
@@ -156,7 +172,7 @@ Instead of maintaining ad-hoc word patches or exploding every phonetic rule toge
 | **`2`** | Non-Jyutping non-HKSCS rare-plane (CJK Ext A / Plane-2+ beyond `COMMON_HK_HKSCS_CHARS`) | Strictly follows all BMP/HKSCS entries across all `2,488` keys (`0` BMP-after-rare inversions) |
 | **`3`** | Jyutping / academic-`j` non-HKSCS rare-plane | Strictly follows `tier 2` rare-plane entries with zero interleaving |
 
-- **All 15 Colliding `j-` Keys (`ji`, `jau`, `jan`, `jat`, `jiu`, `je`, `jyu`, `jyun`, `jyut`, `joeng`, `joek`, `jing`, `jin`, `jung`, `juk`):** Yale and everyday Hong Kong BMP entries strictly precede every Jyutping BMP entry. Across all `14` colliding keys with fewer than `256` `tier 0` BMP entries, demoted Jyutping BMP words stay inside KeyKeyWin's `256`-candidate `Space` window; on `ji`, all `274` legitimate non-Jyutping `zi` BMP words precede `依` (`#275`), while `依` remains `#1` on both `yi` and `yee`.
+- **All 15 Colliding `j-` Keys (`ji`, `jau`, `jan`, `jat`, `jiu`, `je`, `jyu`, `jyun`, `jyut`, `joeng`, `joek`, `jing`, `jin`, `jung`, `juk`):** Yale and everyday Hong Kong BMP entries strictly precede every Jyutping BMP entry. Across all `14` colliding keys with fewer than `256` `tier 0` BMP entries, demoted Jyutping BMP words stay inside KeyKeyMac / KeyKeyWin's `256`-candidate `Space` window; on `ji`, all `274` legitimate non-Jyutping `zi` BMP words precede `依` (`#275`), while `依` remains `#1` on both `yi` and `yee`.
 - **Layer A Bounded Offsets:** Bidirectional initial mergers (`-0.60` base offset: `m ↔ ng` excluding `hm`/`hng`, `n- ↔ l-`, `ng- ↔ ∅-` before `a/o/e`, `gw/kw ↔ g/k` before `o`) and bidirectional coda mergers (`-0.85` offset: `-ng ↔ -n`, `-k ↔ -t` on primary `0.0`-offset non-Jyutping keys).
 - **Exact Key-Equivalence Unification (`EQUIVALENT_KEY_GROUPS`):** Takes the best `(tier, score)` candidate union across `ngo`, `or`, `ngoh`, `ngor`, and `oh` and writes the exact same `156`-entry ordered list to every sibling.
 - **Hong Kong Frequency Hygiene:** Rejects `0%`-weighted Rime bound/phantom readings unless empirically attested in YuetYam's ranked head (`SingleRank < 15,000`) or the essential baseline; exempts active Hong Kong colloquial readings (`SingleRank < 15,000`, `>= 20` YuetYam multi-character phrases, CanCLID `>= 5%` tier) from minor-reading penalties while capping 0-YuetYam Rime-only BMP entries at `-7.40`; applies a `-6.58` constituent-morpheme floor at `>= 25` phrases (`麼` stays `#5` on `moh` ahead of `仫`/`耱`); promotes Hong Kong standard glyphs (`床 > 牀`, `群 > 羣`, `撐 > 撑`, `0.05` parity for `恆`/`恒`) and normalizes single-scalar YuetYam benzi forms (`為`/`偽`/`眾`/`呃`/`掂`).
@@ -171,7 +187,7 @@ Instead of maintaining ad-hoc word patches or exploding every phonetic rule toge
 | Artifact Specification | Value |
 | :--- | :--- |
 | **Localized Names** | `NewYale` (`en`) · `新耶魯` (`zh-HK` / `zh-TW`) · `新耶鲁` (`zh-CN`) |
-| **Target Engine** | **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (bundled natively as `新耶魯`, or importable under Generic `.cin` tables) |
+| **Target Engines** | **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS) & **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11) (bundled natively as `新耶魯` on both platforms, or importable under Generic `.cin` tables) |
 | **Encoding & Directives** | UTF-8 (no BOM), LF (`\n`), `%selkey 1234567890`, `%auto_compose true`, `%max_keystroke 12`, `%keyname` strictly `a..z` (zero digit conflicts or `%endkey`) |
 | **Lexicon & Key Scope** | `2,488` distinct keys · `27,050` unique single characters (including common HKSCS Plane-2 glyphs & multi-syllable ligatures) · `179,651` `(key, char)` pairs · max key length `9` |
 | **File Size & SHA-256** | `1,566,004` bytes (`~1.49 MiB`) · `96490cf63fdc0b373b754fbd6c2f7742d8b5972221b3bed51484ffe2b99e2b1a` |
@@ -241,7 +257,7 @@ python -m unittest discover -s tests -v
 
 ```text
 NewYale/
-├── NewYale.cin                 # Deterministically built UTF-8 (no BOM), LF table for KeyKeyWin
+├── NewYale.cin                 # Deterministically built UTF-8 (no BOM), LF table for KeyKeyMac / KeyKeyWin
 ├── build_newyale_cin.py        # Clean-room Python 3.8+ stdlib-only generator & --verify checker
 ├── docs/
 │   └── assets/                 # Architectural icon, hero showcase, Double-Bezel banners, architecture card & 24px badges
@@ -265,7 +281,7 @@ NewYale/
   <a href="https://github.com/keithligh/KeyKeyWin"><img src="docs/assets/badge-sister-en.svg" alt="For KeyKeyWin: Native .cin" height="24" /></a>
 </p>
 
-If **`NewYale` (`新耶魯`)** lets you write Hong Kong Cantonese naturally in the spelling habit you already use, please click **Star** at the top-right of **[keithligh/NewYale](https://github.com/keithligh/NewYale)** (and star its sister Windows 11 IME engine **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)**). A star is the best way to help more Hong Kong and overseas Cantonese speakers discover this clean-room table; you can also follow **[Releases](https://github.com/keithligh/NewYale/releases)** (or **Watch → Custom → Releases**) for phonological updates, or open an Issue to suggest everyday Hong Kong spellings with real usage examples.
+If **`NewYale` (`新耶魯`)** lets you write Hong Kong Cantonese naturally in the spelling habit you already use, please click **Star** at the top-right of **[keithligh/NewYale](https://github.com/keithligh/NewYale)** (and star its sister IME engines **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** for macOS and **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** for Windows 11). A star is the best way to help more Hong Kong and overseas Cantonese speakers discover this clean-room table; you can also follow **[Releases](https://github.com/keithligh/NewYale/releases)** (or **Watch → Custom → Releases**) for phonological updates, or open an Issue to suggest everyday Hong Kong spellings with real usage examples.
 
 ---
 
@@ -273,7 +289,7 @@ If **`NewYale` (`新耶魯`)** lets you write Hong Kong Cantonese naturally in t
 
 NewYale (`新耶魯`) created by **Keith Li**, follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
 
-NewYale is shared openly alongside its sister project **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** so Hong Kong and Cantonese speakers can type naturally in their own voice. You are warmly welcome to study, build upon, or fork this repository; retaining the creator credit above alongside the license notices in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) is very much appreciated.
+NewYale is shared openly alongside its sister projects **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS) and **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11) so Hong Kong and Cantonese speakers can type naturally in their own voice. You are warmly welcome to study, build upon, or fork this repository; retaining the creator credit above alongside the license notices in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) is very much appreciated.
 
 ---
 
