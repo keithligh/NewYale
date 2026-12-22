@@ -1,0 +1,78 @@
+cff-version: 1.2.0
+title: "NewYale (新耶魯): A Clean-Room Multi-Habit Hong Kong Cantonese Phonological Standard and Four-Tier Adaptive Lexicon"
+message: "If you reference NewYale (新耶魯), its clean-room historical-phonological rules, normative specification, or research methodology in academic work, benchmarks, or IME documentation, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: "Li"
+    given-names: "King Wah (Keith)"
+    alias: "李勁華"
+    website: "https://keithli.com"
+repository-code: "https://github.com/keithligh/NewYale"
+url: "https://github.com/keithligh/NewYale"
+license: MIT
+keywords:
+  - cantonese
+  - hong-kong-cantonese
+  - input-method
+  - ime
+  - romanization
+  - yale-romanization
+  - sidney-lau
+  - historical-phonology
+  - computational-linguistics
+  - cin-table
+  - hkscs
+  - newyale
+abstract: >-
+  NewYale (新耶魯) is an original clean-room Hong Kong Cantonese phonological
+  standard and deterministic .cin compiler uniting six everyday Hong Kong
+  spelling traditions (Cantonese Yale, Sidney Lau, two-branch 1859-1947
+  historical missionary and English-style habits, EduHK/ILE, Guangdong
+  Pinyin-influenced Cantonese, and lowest-priority LSHK Jyutping) with bounded
+  single-hop spoken mergers (懶音) under a strict four-tier zero-interleaving
+  total order (Tier 0 < Tier 1 < Tier 2 < Tier 3) and bimodal corpus hygiene.
+  Authored by King Wah (Keith) Li (李勁華). Compiler, phonological rules, and
+  specification are MIT-licensed; generated NewYale.cin is CC-BY-4.0 Adapted
+  Material.
+references:
+  - type: article
+    authors:
+      - family-names: "Kataoka"
+        given-names: "Shin"
+      - family-names: "Lee"
+        given-names: "Cream"
+    title: "A system without a system: Cantonese romanization used in Hong Kong place and personal names"
+    journal: "Hong Kong Journal of Applied Linguistics"
+    volume: 11
+    issue: 1
+    start: 79
+    end: 98
+    year: 2008
+  - type: book
+    authors:
+      - family-names: "Bauer"
+        given-names: "Robert S."
+      - family-names: "Benedict"
+        given-names: "Paul K."
+    title: "Modern Cantonese Phonology"
+    publisher:
+      name: "Mouton de Gruyter"
+    year: 1997
+  - type: article
+    authors:
+      - family-names: "To"
+        given-names: "Carol K. S."
+      - family-names: "McLeod"
+        given-names: "Sharynne"
+      - family-names: "Cheung"
+        given-names: "Pamela S. P."
+    title: "Phonetic variations and sound changes in Hong Kong Cantonese: Diachronic review, synchronic study and implications for speech sound assessment"
+    journal: "Clinical Linguistics & Phonetics"
+    volume: 29
+    issue: 5
+    start: 333
+    end: 353
+    year: 2015
+    doi: "10.3109/02699206.2014.1003329"

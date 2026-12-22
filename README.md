@@ -17,7 +17,7 @@
   </table>
 
   <p>
-    <sub>新耶魯（<code>NewYale</code>）created by <strong>Keith Li</strong>（由 <strong>Keith Li</strong> 原創研發），歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹輸入法引擎：<a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a>（macOS）／ <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>（Windows）</sub>
+    <sub>新耶魯（<code>NewYale</code>）created by <strong>Keith Li</strong>（<strong>李勁華 · King Wah (Keith) Li</strong> 原創研發），歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹專案：<a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a>（macOS）／ <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>（Windows）／ <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a>（啟拼）</sub>
   </p>
 
   <p>
@@ -40,7 +40,9 @@
     <a href="#在-macos-與-windows-即開即用">啟用教學</a> &nbsp;·&nbsp;
     <a href="#六大香港拼法傳統與口語懶音">六大拼法</a> &nbsp;·&nbsp;
     <a href="#底層架構淨室音韻合成與四層排序">底層架構</a> &nbsp;·&nbsp;
+    <a href="#研究方法論與學術規範">研究與規範</a> &nbsp;·&nbsp;
     <a href="#百年音韻傳承與寬鬆授權防火牆">考證與防火牆</a> &nbsp;·&nbsp;
+    <a href="#引用格式">引用格式</a> &nbsp;·&nbsp;
     <a href="#支持新耶魯">支持專案</a> &nbsp;·&nbsp;
     <a href="#作者">作者</a>
   </p>
@@ -197,9 +199,23 @@ https://github.com/keithligh/KeyKeyWin
 
 ---
 
+## 研究方法論與學術規範
+
+**「新耶魯」（`NewYale`）** 並非憑直覺拼湊的臨時拼寫對照表，而是結合**歷史粵語音韻文獻考證**（1859–1977 年兩大傳教士拼法分支與二十世紀中葉英式正字規則；Chalmers, 1859/1870；Eitel, 1877；Dyer Ball, 1883/1888；Meyer & Wempe, 1935/1947；Huang & Kok, 1958；Sidney Lau, 1977；Kataoka & Lee, 2008；Kataoka, 2014；Cheng, 2014）、**當代香港粵語語音與社會音韻學**（`[ou] → -o`、`[oŋ]/[ok]` 聲學音值、港式口語合流與單步 `懶音` 有界擴展；Bauer & Benedict, 1997；Zee, 1999；To, C. K. S., McLeod, & Cheung, 2015；Wetters, 2021；Lau & de Sousa, 2022）、**人機互動無模式認知工學與貝葉斯動態詞頻適應**（Raskin, 2000；Logan, 1988；Salthouse, 1986；Tesler, 2012；Shannon, 1948）、**字形碰撞代數與四層零交錯全序排序**（15 個 `j-` 碰撞鍵零交錯證明）、**雙峰語料法證分析**（`15,000` 順位空帶截斷、`5%` 口語豁免與語素保底）以及**描述詞典學完整性**（Trench, 1857；Landau, 2001）之原創研究與淨室工程標準。
+
+| 學術與技術文獻 | 定位與涵蓋範圍 |
+| :--- | :--- |
+| **[`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md)** | 正式研究方法論專論：六大學科推導、數學不變量、15 個 `j-` 碰撞鍵實證表、雙峰語料法證、溯源矩陣與完整同行評審文獻 |
+| **[`docs/SPECIFICATION.md`](docs/SPECIFICATION.md)** | 正式技術規範：內部音韻樞紐（19 聲母 + 零聲母、64 韻母）、雙層 `Layer A × Layer B` 轉換契約、四層排序、字頻清洗常數與 `.cin` 驗證契約 |
+| **[`docs/COMPLETE_REFERENCE.md`](docs/COMPLETE_REFERENCE.md)** | 單檔完整參考專著：合輯總覽、研究方法論、技術規範、結語、學術引用與完整參考書目 |
+| **[`docs/PORTING_GUIDE.md`](docs/PORTING_GUIDE.md)** | 跨引擎整合與移植指南：`KeyKeyMac`、`KeyKeyWin`、OpenVanilla、LIME HD、Fcitx5、IBus、gcin/hime 與自訂連續解碼引擎整合 |
+| **[`CITATION.cff`](CITATION.cff)** | 標準 Citation File Format 1.2.0 詮釋資料（支援 GitHub 側欄「Cite this repository」一鍵匯出 APA／BibTeX） |
+
+---
+
 ## 百年音韻傳承與寬鬆授權防火牆
 
-將香港歷史傳教士粵語拼音兩大分支（**歐陸元音去音符系**：*歐德理 Eitel* 1877、*波爾 Dyer Ball* 1883/1888，省去尖音符後使 `á`/`a → a`、`ó`/`o → o`、`ú`/`u → u`；以及 **英語二合字母系**：*1888 標準羅馬字*／*湛約翰 Chalmers* 1859–1870、*Meyer–Wempe* 1935/1947，保留 `aa` 與 `a` 分立、`oh`/`o`、`oo/ooi/oon/oot`、`oeh`、舌根／喉音 `-om`/`-op` 及零聲母 `j-`/`w-`），結合二十世紀中葉香港人名／地名元音演變（`-un/-ut`、`-en`、`-eng`、`-ick`、`-eah`）及四層零交錯排序架構，屬 **Keith Li 原創歷史音韻考證與淨室研發成果（`Copyright (c) 2026 Keith Li`）**。
+將香港歷史傳教士粵語拼音兩大分支（**歐陸元音去音符系**：*歐德理 Eitel* 1877、*波爾 Dyer Ball* 1883/1888，省去尖音符後使 `á`/`a → a`、`ó`/`o → o`、`ú`/`u → u`；以及 **英語二合字母系**：*1888 標準羅馬字*／*湛約翰 Chalmers* 1859–1870、*Meyer–Wempe* 1935/1947，保留 `aa` 與 `a` 分立、`oh`/`o`、`oo/ooi/oon/oot`、`oeh`、舌根／喉音 `-om`/`-op` 及零聲母 `j-`/`w-`），結合二十世紀中葉香港人名／地名元音演變（`-un/-ut`、`-en`、`-eng`、`-ick`、`-eah`）及四層零交錯排序架構，屬 **李勁華（King Wah (Keith) Li）原創歷史音韻考證與淨室研發成果（`Copyright (c) 2026 Keith Li`）**。
 
 `build_newyale_cin.py` 內所有音韻轉換器均為 **100% 淨室原創實作**，直接由不受版權限制的語音對應規則作用於下列兩份 SHA-256 鎖定純文字讀音語料，絕無複製任何外部拼寫對照表、人名地名表或第三方 `.cin` 檔案：
 
@@ -229,8 +245,12 @@ https://github.com/keithligh/KeyKeyWin
   - 鄭兆邦（Cheng Siu-pong）（2014），〈港澳兩地的政府粵語拼音〉，《中國語文通訊》93(1): 27–38，香港中文大學。
   - 香港教育大學（EduHK）語文教育中心，《三種粵語拼音方案對照表（耶魯、劉錫祥、Meyer–Wempe）》。
   - Robert S. Bauer & Paul K. Benedict（1997），*Modern Cantonese Phonology*（Berlin / New York: Mouton de Gruyter），考證粵語 `[ou]`、`[oŋ]`（`-ung`）與 `[ok]`（`-uk`）之實際聲學音值。
+  - Eric Zee（1999），*"Chinese (Hong Kong Cantonese)"*，載於 *Handbook of the International Phonetic Association*（pp. 58–60，Cambridge University Press）。
+  - Carol K. S. To（杜潔珊）、Sharynne McLeod ＆ Pamela S. P. Cheung（2015），*"Phonetic variations and sound changes in Hong Kong Cantonese: Diachronic review, synchronic study and implications for speech sound assessment"*，*Clinical Linguistics & Phonetics* 29(5): 333–353（`doi:10.3109/02699206.2014.1003329`）；暨 Yeung（1980）及 Bourgerie（1990）香港粵語社會語音學研究。
   - Ruth Wetters（2021），*"“Kong Girl Phonetics”: Loose Cantonese Romanization in the 2019 Hong Kong Protest Movement"*，*Sino-Platonic Papers* No. 317（Department of East Asian Languages and Civilizations, University of Pennsylvania；SOAS, University of London）。
   - 劉擇明（Chaak Ming Lau）＆ Hilário de Sousa（2022），*"The Influence of Orthographic Repertoire on Written Cantonese across Different Jurisdictions"*，第 35 屆巴黎東亞語言學會議（`JLAO35`）「東亞書寫系統接觸」工作坊論文，巴黎法國國立社會科學高等研究院東亞語言研究所（CRLAO, EHESS，2022 年 7 月 7–9 日）。
+- **人機互動、訊息理論與描述詞典學基礎（完整書目見 [`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md) §10）：**
+  - Claude E. Shannon（1948），*A Mathematical Theory of Communication*；Timothy A. Salthouse（1986）；Gordon D. Logan（1988），*Instance Theory of Automatization*；Jef Raskin（2000），*The Humane Interface*；Larry Tesler（2012）；Richard C. Trench（1857）；Sidney I. Landau（2001），*Dictionaries: The Art and Craft of Lexicography*。
 
 </details>
 
@@ -259,7 +279,12 @@ python -m unittest discover -s tests -v
 NewYale/
 ├── NewYale.cin                 # 可重現建置之 UTF-8（無 BOM）、LF KeyKeyMac / KeyKeyWin 碼表
 ├── build_newyale_cin.py        # Python 3.8+ 純標準庫淨室生成器與 --verify 校驗工具
+├── CITATION.cff                # GitHub 標準學術引用詮釋資料（CFF 1.2.0）
 ├── docs/
+│   ├── RESEARCH_METHODOLOGY.md # 原創研究方法論、歷史音韻考證與數學不變量專論
+│   ├── SPECIFICATION.md        # 正式技術規範與四層排序契約
+│   ├── COMPLETE_REFERENCE.md   # 單檔完整學術與技術參考專著
+│   ├── PORTING_GUIDE.md        # 跨平台與自訂輸入法引擎整合指南
 │   └── assets/                 # 工業設計標誌、主視覺、雙框橫幅、架構圖卡與 24px 質感徽章
 ├── tests/
 │   └── test_newyale_cin.py     # 防火牆、KeyKeyWin .cin 解析、排序與視覺／文件自動化測試
@@ -285,11 +310,33 @@ NewYale/
 
 ---
 
+## 引用格式
+
+如在學術論文、粵語音韻研究、語料評測或輸入法軟件文件中引用 **新耶魯（`NewYale`）** 技術規範、淨室音韻轉換規則或研究方法論專論（[`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md)），請使用以下引用格式（或直接透過本儲存庫根目錄之 [`CITATION.cff`](CITATION.cff) 匯出）：
+
+```text
+李勁華（2026）。《新耶魯（NewYale）：開放式多習慣香港粵語音韻標準與四層零交錯確定性單字碼表》（1.0.0 版）［電腦軟件與技術規範］。https://github.com/keithligh/NewYale
+
+Li, King Wah (Keith). (2026). NewYale (新耶魯): A Clean-Room Multi-Habit Hong Kong Cantonese Phonological Standard and Four-Tier Adaptive Lexicon (Version 1.0.0) [Computer software and specification]. https://github.com/keithligh/NewYale
+```
+
+```bibtex
+@misc{li2026newyale,
+  author       = {Li, King Wah (Keith)},
+  title        = {{NewYale} (新耶魯): A Clean-Room Multi-Habit Hong Kong Cantonese Phonological Standard and Four-Tier Adaptive Lexicon},
+  year         = {2026},
+  howpublished = {\url{https://github.com/keithligh/NewYale}},
+  note         = {Version 1.0.0. Author (Chinese): 李勁華. Original clean-room historical-phonological synthesis, normative specification, and deterministic compiler (MIT and CC-BY-4.0)}
+}
+```
+
+---
+
 ## 作者
 
-新耶魯（`NewYale`）created by **Keith Li**（由 **Keith Li** 原創研發），歡迎追蹤 [LinkedIn](https://www.linkedin.com/in/keithlihk/) 或瀏覽 [keithli.com](https://keithli.com)。
+新耶魯（`NewYale`）created by **Keith Li**（**李勁華 · King Wah (Keith) Li** 原創研發），歡迎追蹤 [LinkedIn](https://www.linkedin.com/in/keithlihk/) 或瀏覽 [keithli.com](https://keithli.com)。
 
-「新耶魯」與姊妹專案 macOS 版 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** 及 Windows 11 版 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 一併開源分享，希望讓香港及世界各地粵語用家都能以自己熟悉的拼法暢快書寫。非常歡迎研究、延伸或 Fork 本儲存庫；若再分發或衍生創作，懇請保留上述作者署名以及 [`LICENSE`](LICENSE) 與 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 的授權聲明。
+「新耶魯」與姊妹專案 macOS 版 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)**、Windows 11 版 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 及繁體漢語拼音標準 **[KeyPinyin（啟拼）](https://github.com/keithligh/KeyPinyin)** 一併開源分享，希望讓香港及世界各地粵語用家都能以自己熟悉的拼法暢快書寫。非常歡迎研究、延伸或 Fork 本儲存庫；若再分發或衍生創作，懇請保留上述作者署名以及 [`LICENSE`](LICENSE) 與 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 的授權聲明。
 
 ---
 

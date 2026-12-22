@@ -17,7 +17,7 @@
   </table>
 
   <p>
-    <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong>, follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister IME engines: <a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a> (macOS) / <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a> (Windows)</sub>
+    <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong> (<strong>King Wah (Keith) Li · 李勁華</strong>), follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister projects: <a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a> (macOS) / <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a> (Windows) / <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a> (啟拼)</sub>
   </p>
 
   <p>
@@ -40,7 +40,9 @@
     <a href="#get-started-on-macos-and-windows">Get Started</a> &nbsp;·&nbsp;
     <a href="#six-hong-kong-spelling-habits">Six Habits</a> &nbsp;·&nbsp;
     <a href="#under-the-hood-clean-room-synthesis">Architecture</a> &nbsp;·&nbsp;
+    <a href="#research-methodology-and-normative-specification">Research &amp; Spec</a> &nbsp;·&nbsp;
     <a href="#historical-lineage-and-license-firewall">Heritage &amp; Firewall</a> &nbsp;·&nbsp;
+    <a href="#how-to-cite">Cite</a> &nbsp;·&nbsp;
     <a href="#support-newyale">Support</a> &nbsp;·&nbsp;
     <a href="#author">Author</a>
   </p>
@@ -197,9 +199,23 @@ Instead of maintaining ad-hoc word patches or exploding every phonetic rule toge
 
 ---
 
+## Research Methodology and Normative Specification
+
+**`NewYale` (`新耶魯`)** is not an ad-hoc table of manual overrides. Every phonological branch, vowel correspondence, single-hop `懶音` bound, tier boundary, bimodal corpus filter, and Hong Kong orthography rule is derived from **1859–1977 historical Cantonese philology** (Chalmers, 1859/1870; Eitel, 1877; Dyer Ball, 1883/1888; Meyer & Wempe, 1935/1947; Huang & Kok, 1958; Sidney Lau, 1977; Kataoka & Lee, 2008; Kataoka, 2014; Cheng, 2014), **synchronic Hong Kong Cantonese acoustic & sociophonetic scholarship** (Bauer & Benedict, 1997; Zee, 1999; To, C. K. S., McLeod, & Cheung, 2015; Wetters, 2021; Lau & de Sousa, 2022), **cognitive-motor HCI & noisy-channel personalization** (Shannon, 1948; Salthouse, 1986; Logan, 1988; Raskin, 2000; Tesler, 2012), **four-tier zero-interleaving `j-` collision algebra**, **bimodal corpus forensics**, and **descriptive lexicography** (Trench, 1857; Landau, 2001):
+
+| Academic & Technical Document | Scope & Authority |
+| :--- | :--- |
+| **[`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md)** | Formal research methodology monograph: 6 disciplinary domains, algebraic invariants, empirical audit of all 15 colliding `j-` keys, bimodal corpus gap proof, mechanism traceability matrix, and complete bibliography |
+| **[`docs/SPECIFICATION.md`](docs/SPECIFICATION.md)** | Normative technical specification: closed internal pivot (`19` overt initials + zero, `64` finals), Layer A × Layer B synthesis contract, 4-tier sort tuple, hygiene constants, and `.cin` verification contract |
+| **[`docs/COMPLETE_REFERENCE.md`](docs/COMPLETE_REFERENCE.md)** | Consolidated single-file monograph uniting overview, formal methodology, normative specification, concluding synthesis, citations, and bibliography |
+| **[`docs/PORTING_GUIDE.md`](docs/PORTING_GUIDE.md)** | Engine integration & porting guide for `KeyKeyMac`, `KeyKeyWin`, OpenVanilla, LIME HD, Fcitx5, IBus, gcin/hime, and custom continuous lattice engines |
+| **[`CITATION.cff`](CITATION.cff)** | Standard Citation File Format 1.2.0 metadata powering GitHub's native "Cite this repository" APA and BibTeX sidebar widget |
+
+---
+
 ## Historical Lineage and License Firewall
 
-Reconciling Hong Kong's two historical missionary romanisation branches (the **Continental-vowel diacritic-stripped branch** of *Eitel* 1877 and *Dyer Ball* 1883/1888, where stripping acute accents merged `á`/`a → a`, `ó`/`o → o`, `ú`/`u → u`; and the **English-digraph branch** of *1888 Standard Romanization* / *Chalmers* 1859–1870 and *Meyer–Wempe* 1935/1947, which preserved `aa` vs. `a`, `oh`/`o`, `oo/ooi/oon/oot`, `oeh`, velar/glottal `-om`/`-op`, and unspelt `j-`/`w-`), together with mid-20th-century Hong Kong personal/place-name correspondences (`-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`) and the 4-tier candidate ranking architecture, is **original historical-phonological research and clean-room synthesis by Keith Li (`Copyright (c) 2026 Keith Li`)**.
+Reconciling Hong Kong's two historical missionary romanisation branches (the **Continental-vowel diacritic-stripped branch** of *Eitel* 1877 and *Dyer Ball* 1883/1888, where stripping acute accents merged `á`/`a → a`, `ó`/`o → o`, `ú`/`u → u`; and the **English-digraph branch** of *1888 Standard Romanization* / *Chalmers* 1859–1870 and *Meyer–Wempe* 1935/1947, which preserved `aa` vs. `a`, `oh`/`o`, `oo/ooi/oon/oot`, `oeh`, velar/glottal `-om`/`-op`, and unspelt `j-`/`w-`), together with mid-20th-century Hong Kong personal/place-name correspondences (`-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`) and the 4-tier candidate ranking architecture, is **original historical-phonological research and clean-room synthesis by King Wah (Keith) Li · 李勁華 (`Copyright (c) 2026 Keith Li`)**.
 
 Every romanisation converter in `build_newyale_cin.py` is written **100% clean-room** from uncopyrightable linguistic sound-to-letter rules applied exclusively to the two SHA-256-pinned plain-text pronunciation datasets below, with zero external lookup tables, ID/name lists, or third-party `.cin` files copied or imported:
 
@@ -229,8 +245,12 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the `#` header inside
   - Cheng Siu-pong (鄭兆邦) (2014), *〈港澳兩地的政府粵語拼音〉*, *Newsletter of Chinese Language (中國語文通訊)* 93(1): 27–38, The Chinese University of Hong Kong (CUHK).
   - The Education University of Hong Kong (EduHK), Centre for Language in Education, *Comparative Chart of Three Romanization Systems (Yale, Sidney Lau, Meyer–Wempe)*.
   - Robert S. Bauer & Paul K. Benedict (1997), *Modern Cantonese Phonology* (Berlin / New York: Mouton de Gruyter), documenting Cantonese acoustic realizations of `[ou]`, `[oŋ]` (`-ung`), and `[ok]` (`-uk`).
+  - Eric Zee (1999), *"Chinese (Hong Kong Cantonese)"*, in *Handbook of the International Phonetic Association* (pp. 58–60, Cambridge University Press).
+  - Carol K. S. To, Sharynne McLeod, & Pamela S. P. Cheung (2015), *"Phonetic variations and sound changes in Hong Kong Cantonese: Diachronic review, synchronic study and implications for speech sound assessment"*, *Clinical Linguistics & Phonetics* 29(5): 333–353 (`doi:10.3109/02699206.2014.1003329`), alongside Yeung (1980) and Bourgerie (1990) on Hong Kong sociophonetic mergers.
   - Ruth Wetters (2021), *"“Kong Girl Phonetics”: Loose Cantonese Romanization in the 2019 Hong Kong Protest Movement"*, *Sino-Platonic Papers* No. 317 (Department of East Asian Languages and Civilizations, University of Pennsylvania; SOAS, University of London).
   - Chaak Ming Lau (劉擇明) & Hilário de Sousa (2022), *"The Influence of Orthographic Repertoire on Written Cantonese across Different Jurisdictions"*, paper presented at the 35th Paris Meeting on East Asian Linguistics (`JLAO35`), Workshop on "East Asian Writing Systems in Contact", CRLAO, EHESS, Paris (7–9 July 2022).
+- **Human-Computer Interaction, Information Theory & Descriptive Lexicography (complete bibliography in [`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md) §10):**
+  - Claude E. Shannon (1948), *A Mathematical Theory of Communication*; Timothy A. Salthouse (1986); Gordon D. Logan (1988), *Instance Theory of Automatization*; Jef Raskin (2000), *The Humane Interface*; Larry Tesler (2012); Richard C. Trench (1857); Sidney I. Landau (2001), *Dictionaries: The Art and Craft of Lexicography*.
 
 </details>
 
@@ -259,7 +279,12 @@ python -m unittest discover -s tests -v
 NewYale/
 ├── NewYale.cin                 # Deterministically built UTF-8 (no BOM), LF table for KeyKeyMac / KeyKeyWin
 ├── build_newyale_cin.py        # Clean-room Python 3.8+ stdlib-only generator & --verify checker
+├── CITATION.cff                # Citation File Format 1.2.0 metadata for GitHub "Cite this repository"
 ├── docs/
+│   ├── RESEARCH_METHODOLOGY.md # Original academic methodology, historical phonology & formal invariants
+│   ├── SPECIFICATION.md        # Normative technical specification & 4-tier ranking contract
+│   ├── COMPLETE_REFERENCE.md   # Single-file complete academic and technical reference monograph
+│   ├── PORTING_GUIDE.md        # Cross-platform and custom IME engine integration guide
 │   └── assets/                 # Architectural icon, hero showcase, Double-Bezel banners, architecture card & 24px badges
 ├── tests/
 │   └── test_newyale_cin.py     # Automated firewall, KeyKeyWin .cin parser, ranking & visual/README tests
@@ -285,11 +310,33 @@ If **`NewYale` (`新耶魯`)** lets you write Hong Kong Cantonese naturally in t
 
 ---
 
+## How to Cite
+
+If you reference **`NewYale` (`新耶魯`)**, its clean-room phonological converters, normative specification, or research methodology monograph ([`docs/RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md)) in academic publications, corpus benchmarks, or downstream IME documentation, please cite (or export directly from [`CITATION.cff`](CITATION.cff)):
+
+```text
+Li, King Wah (Keith). (2026). NewYale (新耶魯): A Clean-Room Multi-Habit Hong Kong Cantonese Phonological Standard and Four-Tier Adaptive Lexicon (Version 1.0.0) [Computer software and specification]. https://github.com/keithligh/NewYale
+
+李勁華（2026）。《新耶魯（NewYale）：開放式多習慣香港粵語音韻標準與四層零交錯確定性單字碼表》（1.0.0 版）［電腦軟件與技術規範］。https://github.com/keithligh/NewYale
+```
+
+```bibtex
+@misc{li2026newyale,
+  author       = {Li, King Wah (Keith)},
+  title        = {{NewYale} (新耶魯): A Clean-Room Multi-Habit Hong Kong Cantonese Phonological Standard and Four-Tier Adaptive Lexicon},
+  year         = {2026},
+  howpublished = {\url{https://github.com/keithligh/NewYale}},
+  note         = {Version 1.0.0. Author (Chinese): 李勁華. Original clean-room historical-phonological synthesis, normative specification, and deterministic compiler (MIT and CC-BY-4.0)}
+}
+```
+
+---
+
 ## Author
 
-NewYale (`新耶魯`) created by **Keith Li**, follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
+NewYale (`新耶魯`) created by **Keith Li** (**King Wah (Keith) Li · 李勁華**), follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
 
-NewYale is shared openly alongside its sister projects **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS) and **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11) so Hong Kong and Cantonese speakers can type naturally in their own voice. You are warmly welcome to study, build upon, or fork this repository; retaining the creator credit above alongside the license notices in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) is very much appreciated.
+NewYale is shared openly alongside its sister projects **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS), **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11), and **[KeyPinyin (`啟拼`)](https://github.com/keithligh/KeyPinyin)** (Traditional Chinese Hanyu Pinyin standard) so Hong Kong and Cantonese speakers can type naturally in their own voice. You are warmly welcome to study, build upon, or fork this repository; retaining the creator credit above alongside the license notices in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) is very much appreciated.
 
 ---
 
