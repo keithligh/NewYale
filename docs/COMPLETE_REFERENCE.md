@@ -283,7 +283,7 @@ Li, King Wah (Keith). (2026). NewYale (新耶魯): A Clean-Room Multi-Habit Hong
 
 ### IV.4 Author and Sister Ecosystem
 
-`NewYale` (`新耶魯`) created by **Keith Li** (**King Wah (Keith) Li · 李勁華**), follow on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
+`NewYale` (`新耶魯`) created by **Keith Li** (King Wah (Keith) Li · 李勁華), follow on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
 
 - **🍎 macOS Engine:** [KeyKeyMac](https://github.com/keithligh/KeyKeyMac) (macOS 13+ Apple Silicon & Intel Universal)
 - **🪟 Windows Engine:** [KeyKeyWin](https://github.com/keithligh/KeyKeyWin) (Windows 11 `x64` & `WOW64 x86`)

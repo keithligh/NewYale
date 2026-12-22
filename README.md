@@ -17,7 +17,7 @@
   </table>
 
   <p>
-    <sub>新耶魯（<code>NewYale</code>）created by <strong>Keith Li</strong>（<strong>李勁華 · King Wah (Keith) Li</strong> 原創研發），歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹專案：<a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a>（macOS）／ <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>（Windows）／ <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a>（啟拼）</sub>
+    <sub>Created by <strong>Keith Li</strong>，歡迎追蹤 <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> 或瀏覽 <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; 姊妹專案：<a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a>（macOS）／ <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a>（Windows）／ <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a>（啟拼）</sub>
   </p>
 
   <p>
@@ -215,7 +215,7 @@ https://github.com/keithligh/KeyKeyWin
 
 ## 百年音韻傳承與寬鬆授權防火牆
 
-將香港歷史傳教士粵語拼音兩大分支（**歐陸元音去音符系**：*歐德理 Eitel* 1877、*波爾 Dyer Ball* 1883/1888，省去尖音符後使 `á`/`a → a`、`ó`/`o → o`、`ú`/`u → u`；以及 **英語二合字母系**：*1888 標準羅馬字*／*湛約翰 Chalmers* 1859–1870、*Meyer–Wempe* 1935/1947，保留 `aa` 與 `a` 分立、`oh`/`o`、`oo/ooi/oon/oot`、`oeh`、舌根／喉音 `-om`/`-op` 及零聲母 `j-`/`w-`），結合二十世紀中葉香港人名／地名元音演變（`-un/-ut`、`-en`、`-eng`、`-ick`、`-eah`）及四層零交錯排序架構，屬 **李勁華（King Wah (Keith) Li）原創歷史音韻考證與淨室研發成果（`Copyright (c) 2026 Keith Li`）**。
+將香港歷史傳教士粵語拼音兩大分支（**歐陸元音去音符系**：*歐德理 Eitel* 1877、*波爾 Dyer Ball* 1883/1888，省去尖音符後使 `á`/`a → a`、`ó`/`o → o`、`ú`/`u → u`；以及 **英語二合字母系**：*1888 標準羅馬字*／*湛約翰 Chalmers* 1859–1870、*Meyer–Wempe* 1935/1947，保留 `aa` 與 `a` 分立、`oh`/`o`、`oo/ooi/oon/oot`、`oeh`、舌根／喉音 `-om`/`-op` 及零聲母 `j-`/`w-`），結合二十世紀中葉香港人名／地名元音演變（`-un/-ut`、`-en`、`-eng`、`-ick`、`-eah`）及四層零交錯排序架構，屬 **Keith Li 原創歷史音韻考證與淨室研發成果（`Copyright (c) 2026 Keith Li`）**。
 
 `build_newyale_cin.py` 內所有音韻轉換器均為 **100% 淨室原創實作**，直接由不受版權限制的語音對應規則作用於下列兩份 SHA-256 鎖定純文字讀音語料，絕無複製任何外部拼寫對照表、人名地名表或第三方 `.cin` 檔案：
 
@@ -334,7 +334,7 @@ Li, King Wah (Keith). (2026). NewYale (新耶魯): A Clean-Room Multi-Habit Hong
 
 ## 作者
 
-新耶魯（`NewYale`）created by **Keith Li**（**李勁華 · King Wah (Keith) Li** 原創研發），歡迎追蹤 [LinkedIn](https://www.linkedin.com/in/keithlihk/) 或瀏覽 [keithli.com](https://keithli.com)。
+新耶魯（`NewYale`）created by **Keith Li**（李勁華，King Wah (Keith) Li），歡迎追蹤 [LinkedIn](https://www.linkedin.com/in/keithlihk/) 或瀏覽 [keithli.com](https://keithli.com)。
 
 「新耶魯」與姊妹專案 macOS 版 **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)**、Windows 11 版 **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** 及繁體漢語拼音標準 **[KeyPinyin（啟拼）](https://github.com/keithligh/KeyPinyin)** 一併開源分享，希望讓香港及世界各地粵語用家都能以自己熟悉的拼法暢快書寫。非常歡迎研究、延伸或 Fork 本儲存庫；若再分發或衍生創作，懇請保留上述作者署名以及 [`LICENSE`](LICENSE) 與 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 的授權聲明。
 

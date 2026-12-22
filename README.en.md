@@ -17,7 +17,7 @@
   </table>
 
   <p>
-    <sub>NewYale (<code>新耶魯</code>) created by <strong>Keith Li</strong> (<strong>King Wah (Keith) Li · 李勁華</strong>), follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister projects: <a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a> (macOS) / <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a> (Windows) / <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a> (啟拼)</sub>
+    <sub>Created by <strong>Keith Li</strong>, follow me on <a href="https://www.linkedin.com/in/keithlihk/">LinkedIn</a> or <a href="https://keithli.com">keithli.com</a> &nbsp;·&nbsp; Sister projects: <a href="https://github.com/keithligh/KeyKeyMac"><strong>KeyKeyMac</strong></a> (macOS) / <a href="https://github.com/keithligh/KeyKeyWin"><strong>KeyKeyWin</strong></a> (Windows) / <a href="https://github.com/keithligh/KeyPinyin"><strong>KeyPinyin</strong></a> (啟拼)</sub>
   </p>
 
   <p>
@@ -215,7 +215,7 @@ Instead of maintaining ad-hoc word patches or exploding every phonetic rule toge
 
 ## Historical Lineage and License Firewall
 
-Reconciling Hong Kong's two historical missionary romanisation branches (the **Continental-vowel diacritic-stripped branch** of *Eitel* 1877 and *Dyer Ball* 1883/1888, where stripping acute accents merged `á`/`a → a`, `ó`/`o → o`, `ú`/`u → u`; and the **English-digraph branch** of *1888 Standard Romanization* / *Chalmers* 1859–1870 and *Meyer–Wempe* 1935/1947, which preserved `aa` vs. `a`, `oh`/`o`, `oo/ooi/oon/oot`, `oeh`, velar/glottal `-om`/`-op`, and unspelt `j-`/`w-`), together with mid-20th-century Hong Kong personal/place-name correspondences (`-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`) and the 4-tier candidate ranking architecture, is **original historical-phonological research and clean-room synthesis by King Wah (Keith) Li · 李勁華 (`Copyright (c) 2026 Keith Li`)**.
+Reconciling Hong Kong's two historical missionary romanisation branches (the **Continental-vowel diacritic-stripped branch** of *Eitel* 1877 and *Dyer Ball* 1883/1888, where stripping acute accents merged `á`/`a → a`, `ó`/`o → o`, `ú`/`u → u`; and the **English-digraph branch** of *1888 Standard Romanization* / *Chalmers* 1859–1870 and *Meyer–Wempe* 1935/1947, which preserved `aa` vs. `a`, `oh`/`o`, `oo/ooi/oon/oot`, `oeh`, velar/glottal `-om`/`-op`, and unspelt `j-`/`w-`), together with mid-20th-century Hong Kong personal/place-name correspondences (`-un/-ut`, `-en`, `-eng`, `-ick`, `-eah`) and the 4-tier candidate ranking architecture, is **original historical-phonological research and clean-room synthesis by Keith Li (`Copyright (c) 2026 Keith Li`)**.
 
 Every romanisation converter in `build_newyale_cin.py` is written **100% clean-room** from uncopyrightable linguistic sound-to-letter rules applied exclusively to the two SHA-256-pinned plain-text pronunciation datasets below, with zero external lookup tables, ID/name lists, or third-party `.cin` files copied or imported:
 
@@ -334,7 +334,7 @@ Li, King Wah (Keith). (2026). NewYale (新耶魯): A Clean-Room Multi-Habit Hong
 
 ## Author
 
-NewYale (`新耶魯`) created by **Keith Li** (**King Wah (Keith) Li · 李勁華**), follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
+NewYale (`新耶魯`) created by **Keith Li** (King Wah (Keith) Li · 李勁華), follow me on [LinkedIn](https://www.linkedin.com/in/keithlihk/) or [keithli.com](https://keithli.com).
 
 NewYale is shared openly alongside its sister projects **[KeyKeyMac](https://github.com/keithligh/KeyKeyMac)** (macOS), **[KeyKeyWin](https://github.com/keithligh/KeyKeyWin)** (Windows 11), and **[KeyPinyin (`啟拼`)](https://github.com/keithligh/KeyPinyin)** (Traditional Chinese Hanyu Pinyin standard) so Hong Kong and Cantonese speakers can type naturally in their own voice. You are warmly welcome to study, build upon, or fork this repository; retaining the creator credit above alongside the license notices in [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) is very much appreciated.
 
